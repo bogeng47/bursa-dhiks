@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Properti — Bursa Dhiks</title>
+<style>
+  :root{
+    --bg:#0B0E11;
+    --panel:#12161C;
+    --panel-2:#171C24;
+    --border:#1E242C;
+    --border-strong:#2A313B;
+    --text:#EAECEF;
+    --muted:#848E9C;
+    --muted-2:#5E6673;
+    --green:#16C784;
+    --red:#EA3943;
+    --amber:#F0B90B;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg)}
+  body{
+    margin:0;
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+  a{color:var(--amber)}
+  button{font-family:inherit}
+
+  /* ---------- Header ---------- */
+  .topbar{
+    border-bottom:1px solid var(--border);
+    background:var(--panel);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:14px 16px;
+    display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:flex-start; gap:10px; min-width:0}
+  .live-dot{
+    width:9px; height:9px; border-radius:50%; background:var(--green); flex:none; margin-top:7px;
+    box-shadow:0 0 0 3px rgba(22,199,132,.15);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @media (prefers-reduced-motion: reduce){ .live-dot{animation:none} }
+  h1{
+    margin:0; font-size:21px; line-height:1.1; font-weight:800; letter-spacing:.06em;
+  }
+  .brand-sub{color:var(--muted); font-size:13px; margin-top:3px}
+  .top-meta{text-align:right; flex:none}
+  .data-per{font-size:13px; color:var(--muted)}
+  .data-per strong{color:var(--text); font-weight:600}
+  .data-per .num{font-size:13px}
+  .note-prop{font-size:12px; color:var(--muted); margin-top:2px}
+  .note-prop b{color:var(--amber); font-weight:600}
+
+  /* ---------- Tape ---------- */
+  .tape{
+    border-bottom:1px solid var(--border);
+    background:#0E1216;
+    overflow:hidden;
+  }
+  .tape-inner{
+    max-width:1180px; margin:0 auto; padding:7px 16px;
+    display:flex; gap:22px; flex-wrap:wrap; font-size:12.5px;
+  }
+  .tape-item{display:inline-flex; gap:6px; align-items:baseline; white-space:nowrap}
+  .tape-item .k{font-weight:700; letter-spacing:.04em}
+  .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1180px; margin:0 auto; padding:16px}
+  .layout{display:grid; grid-template-columns:372px minmax(0,1fr); gap:16px; align-items:start}
+  .stack{display:flex; flex-direction:column; gap:16px; min-width:0}
+  .panel{background:var(--panel); border:1px solid var(--border); border-radius:6px; overflow:hidden}
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:11px 14px; border-bottom:1px solid var(--border);
+  }
+  .panel-head h2{
+    margin:0; font-size:12px; font-weight:700; letter-spacing:.12em; color:var(--text);
+  }
+  .panel-head .hint{font-size:12px; color:var(--muted)}
+  .panel-body{padding:14px}
+
+  /* ---------- Ticker list ---------- */
+  .ticker-list{display:flex; flex-direction:column}
+  .ticker{
+    appearance:none; width:100%; text-align:left; cursor:pointer;
+    background:transparent; border:0; border-bottom:1px solid var(--border);
+    color:var(--text); padding:11px 14px; min-height:62px;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:center;
+  }
+  .ticker:last-child{border-bottom:0}
+  .ticker:hover{background:var(--panel-2)}
+  .ticker:focus-visible{outline:2px solid var(--amber); outline-offset:-2px}
+  .ticker.selected{background:var(--panel-2); box-shadow:inset 3px 0 0 var(--amber)}
+  .t-main{min-width:0}
+  .t-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .t-kode{font-weight:800; font-size:15px; letter-spacing:.03em}
+  .t-nama{color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .t-owner{color:var(--muted-2); font-size:11.5px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .t-right{text-align:right}
+  .t-price{font-size:16px; font-weight:600}
+  .t-chg{font-size:12.5px; font-weight:600; margin-top:1px}
+
+  /* ---------- Chart ---------- */
+  .chart-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap}
+  .chart-title{min-width:0}
+  .chart-kode{font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--muted)}
+  .chart-nama{font-size:19px; font-weight:700; margin-top:1px; line-height:1.2}
+  .chart-owner{font-size:12.5px; color:var(--muted); margin-top:2px; word-break:break-all}
+  .big-price{text-align:right; flex:none}
+  .big-price .val{font-size:32px; font-weight:700; line-height:1}
+  .big-price .chg{font-size:14px; font-weight:700; margin-top:5px}
+  .big-price .vs{font-size:11.5px; color:var(--muted); margin-top:2px}
+
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border);
+    border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-top:14px;
+  }
+  .stat{background:var(--panel); padding:9px 12px; min-width:0}
+  .stat .lbl{font-size:11px; letter-spacing:.08em; color:var(--muted); font-weight:600}
+  .stat .v{font-size:15px; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  .chart-tools{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; flex-wrap:wrap}
+  .chart-tools .ct-lbl{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--muted)}
+  .seg{display:inline-flex; border:1px solid var(--border-strong); border-radius:4px; overflow:hidden}
+  .seg button{
+    appearance:none; background:transparent; border:0; color:var(--muted);
+    font-size:12px; font-weight:700; letter-spacing:.08em; padding:6px 14px; cursor:pointer; min-height:32px;
+  }
+  .seg button.active{background:var(--amber); color:#0B0E11}
+  .seg button:focus-visible{outline:2px solid var(--amber); outline-offset:-2px}
+  .chart-box{margin-top:10px; border:1px solid var(--border); border-radius:4px; background:#0E1216; padding:10px 8px 6px}
+  .chart-box svg{display:block; width:100%; height:auto}
+  .chart-empty{padding:28px 16px 30px; text-align:center}
+  .chart-empty .ep{font-size:34px; font-weight:700}
+  .chart-empty .et{color:var(--muted); font-size:13.5px; margin-top:8px}
+  .minmax{display:flex; justify-content:space-between; gap:10px; padding:6px 4px 2px; font-size:12px; color:var(--muted); flex-wrap:wrap}
+
+  .berita{
+    margin-top:14px; border:1px solid var(--border); border-radius:4px; background:var(--panel-2); padding:12px 14px;
+  }
+  .berita .blbl{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--muted)}
+  .berita .btext{margin-top:5px; font-size:14.5px; line-height:1.5}
+
+  /* ---------- Aktivitas ---------- */
+  .feed{display:flex; flex-direction:column}
+  .feed-row{
+    display:grid; grid-template-columns:86px minmax(0,1fr); gap:10px;
+    padding:10px 14px; border-bottom:1px solid var(--border); align-items:start;
+  }
+  .feed-row:last-child{border-bottom:0}
+  .feed-time{font-size:12px; color:var(--muted); padding-top:2px; white-space:nowrap}
+  .feed-teks{font-size:13.5px; line-height:1.5; word-break:break-word}
+  .badge{
+    display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em;
+    padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px;
+  }
+  .badge.beli{background:rgba(22,199,132,.14); color:var(--green); border:1px solid rgba(22,199,132,.35)}
+  .badge.jual{background:rgba(234,57,67,.12); color:var(--red); border:1px solid rgba(234,57,67,.35)}
+  .feed-empty{padding:18px 14px; color:var(--muted); font-size:13.5px}
+
+  /* ---------- Properti ---------- */
+  .prop-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:1px; background:var(--border)}
+  .prop-card{background:var(--panel); padding:14px}
+  .prop-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .prop-nama{font-weight:700; font-size:15px}
+  .prop-kode{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--amber)}
+  .prop-harga{font-size:20px; font-weight:700; margin-top:8px}
+  .prop-harga .rp{font-size:13px; color:var(--muted); font-weight:500}
+  .prop-sewa{margin-top:6px; font-size:13px; color:var(--muted)}
+  .prop-sewa b{color:var(--text); font-weight:600}
+  .prop-sewa .per{color:var(--muted-2)}
+  .prop-spark{margin-top:10px}
+  .prop-spark svg{display:block; width:100%; height:32px}
+
+  /* ---------- Dividen ---------- */
+  .dividen{margin-top:16px}
+  .div-rules{margin:0; font-size:14px; line-height:1.55}
+  .div-rules b{color:var(--amber); font-weight:600}
+  .div-list{display:flex; flex-direction:column; border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-top:12px}
+  .div-row{
+    display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:4px 14px; align-items:center;
+    padding:10px 12px; border-bottom:1px solid var(--border); background:var(--panel);
+  }
+  .div-row:last-child{border-bottom:0}
+  .div-main{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .div-kode{font-weight:800; letter-spacing:.03em}
+  .div-nama{color:var(--muted); font-size:13px; margin-left:6px}
+  .div-harga{font-size:15px; font-weight:600}
+  .div-persen{font-size:12.5px; color:var(--muted); white-space:nowrap}
+  .div-status{
+    font-size:10.5px; font-weight:800; letter-spacing:.05em; padding:2px 8px; border-radius:3px; white-space:nowrap;
+  }
+  .div-status.ok{background:rgba(22,199,132,.14); color:var(--green); border:1px solid rgba(22,199,132,.35)}
+  .div-status.no{background:transparent; color:var(--muted); border:1px solid var(--border-strong)}
+
+  .foot{
+    max-width:1180px; margin:0 auto; padding:4px 16px 28px;
+    color:var(--muted-2); font-size:12.5px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+  .foot code{font-family:var(--mono); color:var(--muted); background:var(--panel); border:1px solid var(--border); border-radius:3px; padding:1px 5px}
+
+  @media (max-width: 860px){
+    .layout{grid-template-columns:1fr}
+    .top-meta{text-align:left}
+    .topbar-inner{flex-direction:column; gap:8px}
+    .big-price{text-align:left}
+    .big-price .val{font-size:28px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .feed-row{grid-template-columns:74px minmax(0,1fr)}
+    .div-row{grid-template-columns:minmax(0,1fr) auto}
+    .div-status{grid-column:1 / -1; justify-self:start}
+    .div-persen{grid-column:1 / -1}
+    .wrap{padding:12px}
+    .tape-inner{gap:14px}
+  }
+  .nav-prop{ color:var(--amber); text-decoration:none; font-weight:600; font-size:13px; }
+  .nav-prop:hover{ text-decoration:underline; }
+  .ob-wrap{ overflow-x:auto; }
+  table.ob{ width:100%; border-collapse:collapse; font-size:13px; }
+  table.ob th{ text-align:left; color:var(--muted); font-size:11px; letter-spacing:.08em; padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  table.ob td{ padding:7px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  table.ob th.r, table.ob td.r{ text-align:right; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div>
+        <h1>BURSA DHIKS</h1>
+        <div class="brand-sub">Properti grup — harga per snapshot terakhir</div>
+      </div>
+    </div>
+    <div class="top-meta">
+      <div class="data-per">Data per <strong class="num" id="dataPer">—</strong> <span style="color:var(--muted)">WIB</span></div>
+      <a class="nav-prop" href="./">← Halaman Saham</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="panel" aria-label="Properti">
+    <div class="panel-head">
+      <h2 style="color:var(--amber)">PROPERTI</h2>
+      <span class="hint">Harga berubah tiap 12 jam • sewa masuk tiap hari</span>
+    </div>
+    <div class="prop-grid" id="propGrid"></div>
+    <div class="panel-body">
+      <p class="div-rules">Sewa dihitung <b>per penghuni</b>: total sewa per hari = sewa dasar × jumlah penghuni. Jumlah penghuni bisa naik-turun sendiri tiap 12 jam (maks: Kontrakan 5, Kos 8, Ruko 4, Apartemen 10). Beli/jual properti lewat <code style="font-family:var(--mono)">.properti</code> di grup.</p>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  <span>Ketik <code>.properti</code> di grup buat snapshot terbaru</span>
+  <span><a class="nav-prop" href="./">← Balik ke saham</a></span>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var properti = SNAPSHOT.properti || [];
+  var updated = SNAPSHOT.updated || Date.now();
+  function fmtNum(n, dec){
+    return new Intl.NumberFormat('id-ID',{minimumFractionDigits:dec||0, maximumFractionDigits:dec||0}).format(n);
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  try {
+    var tf = new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false });
+    document.getElementById('dataPer').textContent = tf.format(new Date(updated)).replace(/\./g, ':');
+  } catch(e) {
+    document.getElementById('dataPer').textContent = new Date(updated).toLocaleTimeString('id-ID');
+  }
+  function sparklineSVG(hist){
+    var W = 200, H = 32, pad = 3;
+    var prices = hist.map(function(h){ return h.p; });
+    var minP = Math.min.apply(null, prices), maxP = Math.max.apply(null, prices);
+    if (maxP === minP) maxP = minP + 1;
+    var minT = hist[0].t, maxT = hist[hist.length - 1].t;
+    if (maxT === minT) maxT = minT + 1;
+    function X(t){ return pad + (t - minT) / (maxT - minT) * (W - pad * 2); }
+    function Y(p){ return pad + (maxP - p) / (maxP - minP) * (H - pad * 2); }
+    var pts = hist.map(function(h){ return X(h.t).toFixed(1) + ',' + Y(h.p).toFixed(1); }).join(' ');
+    var rising = hist[hist.length - 1].p >= hist[0].p;
+    var color = rising ? '#16C784' : '#EA3943';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  }
+  document.getElementById('propGrid').innerHTML = properti.map(function(pr){
+    var spark = (pr.histori && pr.histori.length >= 2)
+      ? '<div class="prop-spark">' + sparklineSVG(pr.histori) + '</div>' : '';
+    var sewaHtml;
+    if (pr.sewa > 0) {
+      var total = pr.sewa * (pr.penghuni || 0);
+      sewaHtml = 'Sewa <b class="num">Rp ' + fmtNum(pr.sewa) + '</b> <span class="per">/ penghuni</span>' +
+        '<br>Penghuni: <b class="num">' + (pr.penghuni || 0) + '</b> • Total <b class="num">Rp ' + fmtNum(total) + '</b> <span class="per">/ hari</span>';
+    } else {
+      sewaHtml = '<span style="color:var(--muted-2)">Belum ada sewa</span>';
+    }
+    return '<div class="prop-card">' +
+      '<div class="prop-top"><span class="prop-nama">' + esc(pr.nama) + '</span><span class="prop-kode">' + esc(pr.kode) + '</span></div>' +
+      '<div class="prop-harga num"><span class="rp">Rp </span>' + fmtNum(pr.harga) + '</div>' +
+      '<div class="prop-sewa">' + sewaHtml + '</div>' + spark + '</div>';
+  }).join('');
+})();
+</script>
+
+<script>
+// Bursa Dhiks live: cek data.js berkala, reload kalo ada data lebih baru.
+(function(){
+  var upd = (window.SNAPSHOT && window.SNAPSHOT.updated) || 0;
+  function cek(){
+    fetch('data.js?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var m = t.match(/"updated":\s*(\d+)/);
+        if (m && parseInt(m[1], 10) !== upd) location.reload();
+      })
+      .catch(function(){});
+  }
+  setInterval(cek, 30000);
+})();
+</script>
+</body>
+</html>
