@@ -266,7 +266,7 @@
           <h2>SAHAM</h2>
           <span class="hint">Klik buat lihat chart</span>
         </div>
-        <div class="ticker-list" id="tickerList" role="listbox" aria-label="Pilih saham"></div>
+        <div class="ticker-list" id="tickerList" role="listbox" aria-label="Pilih saham"><div style="padding:14px;color:var(--muted)">Memuat data terbaru…</div></div>
       </section>
 
       <section class="panel" aria-label="Aktivitas terakhir">
@@ -359,14 +359,13 @@
   <span>Harga di halaman ini sesuai data per jam di atas</span>
 </footer>
 
-<script src="data.js"></script>
 <script>
-(function(){
+function boot(S){
   "use strict";
-  var saham = SNAPSHOT.saham || [];
-  var properti = SNAPSHOT.properti || [];
-  var aktivitas = SNAPSHOT.aktivitas || [];
-  var updated = SNAPSHOT.updated || Date.now();
+  var saham = S.saham || [];
+  var properti = S.properti || [];
+  var aktivitas = S.aktivitas || [];
+  var updated = S.updated || Date.now();
 
   function fmtNum(n, dec){
     return new Intl.NumberFormat('id-ID',{minimumFractionDigits:dec||0, maximumFractionDigits:dec||0}).format(n);
@@ -417,7 +416,7 @@
   }).join('');
 
   /* Ticker list */
-  var selectedKode = 'DKS';
+  var selectedKode = window.__sel || 'DKS';
   if (!saham.some(function(s){ return s.kode === selectedKode; }) && saham.length) selectedKode = saham[0].kode;
 
   var listEl = document.getElementById('tickerList');
@@ -440,7 +439,7 @@
           '<span class="t-chg num ' + dir + '">' + arrowOf(p) + ' ' + fmtPct(p) + '</span>' +
         '</span>';
       btn.addEventListener('click', function(){
-        selectedKode = s.kode;
+        selectedKode = s.kode; window.__sel = s.kode;
         renderList();
         renderChart();
         if (window.innerWidth <= 860) {
@@ -496,8 +495,8 @@
     };
   }
 
-  var chartMode = 'garis';
-  var chartTF = 7 * 24 * 3600 * 1000;
+  var chartMode = window.__cm || 'garis';
+  var chartTF = window.__tf || 7 * 24 * 3600 * 1000;
   function histTF(hist){
     if (!hist || hist.length < 2) return hist || [];
     var batas = Date.now() - chartTF;
@@ -648,7 +647,7 @@
 
 
   /* Order book — transaksi saham terstruktur */
-  var transaksi = SNAPSHOT.transaksi || [];
+  var transaksi = S.transaksi || [];
   var obBody = document.getElementById('obBody');
   if (!transaksi.length) {
     document.getElementById('obEmpty').hidden = false;
@@ -670,7 +669,7 @@
   var btnGaris = document.getElementById('modeGaris');
   var btnCandle = document.getElementById('modeCandle');
   function setChartMode(m){
-    chartMode = m;
+    chartMode = m; window.__cm = m;
     btnGaris.className = m === 'garis' ? 'active' : '';
     btnCandle.className = m === 'candle' ? 'active' : '';
     renderChart();
@@ -681,7 +680,7 @@
   /* Toggle timeframe */
   var tfBtns = { tf1j: 3600 * 1000, tf3j: 3 * 3600 * 1000, tf1h: 24 * 3600 * 1000, tf7h: 7 * 24 * 3600 * 1000 };
   function setTF(id){
-    chartTF = tfBtns[id];
+    chartTF = tfBtns[id]; window.__tf = chartTF;
     Object.keys(tfBtns).forEach(function(k){ document.getElementById(k).className = k === id ? 'active' : ''; });
     renderChart();
   }
@@ -699,25 +698,40 @@
       '</div>';
   }).join('');
 
+  btnGaris.className = chartMode === 'garis' ? 'active' : '';
+  btnCandle.className = chartMode === 'candle' ? 'active' : '';
+  Object.keys(tfBtns).forEach(function(k){ document.getElementById(k).className = tfBtns[k] === chartTF ? 'active' : ''; });
   renderList();
   renderChart();
-})();
+}
 </script>
 
 <script>
-// Bursa Dhiks live: cek data.js berkala, reload kalo ada data lebih baru.
+// Bursa Dhiks live: ambil data.js segar (tanpa cache) dan render ulang di tempat — tanpa reload.
 (function(){
-  var upd = (window.SNAPSHOT && window.SNAPSHOT.updated) || 0;
-  function cek(){
+  var upd = 0;
+  var lagi = false;
+  function muat(){
+    if (lagi) return;
+    lagi = true;
     fetch('data.js?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.text(); })
       .then(function(t){
-        var m = t.match(/"updated":\s*(\d+)/);
-        if (m && parseInt(m[1], 10) !== upd) location.reload();
+        var j = t.replace(/^\s*var SNAPSHOT\s*=\s*/, '').replace(/;\s*$/, '');
+        var S = JSON.parse(j);
+        if (S && S.updated && S.updated !== upd) {
+          upd = S.updated;
+          window.SNAPSHOT = S;
+          boot(S);
+        }
       })
-      .catch(function(){});
+      .catch(function(){})
+      .then(function(){ lagi = false; });
   }
-  setInterval(cek, 30000);
+  muat();
+  setInterval(muat, 30000);
+  window.addEventListener('pageshow', muat);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) muat(); });
 })();
 </script>
 </body>
