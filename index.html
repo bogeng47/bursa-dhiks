@@ -227,6 +227,13 @@
     .wrap{padding:12px}
     .tape-inner{gap:14px}
   }
+  .nav-prop{ color:var(--amber); text-decoration:none; font-weight:600; font-size:13px; }
+  .nav-prop:hover{ text-decoration:underline; }
+  .ob-wrap{ overflow-x:auto; }
+  table.ob{ width:100%; border-collapse:collapse; font-size:13px; }
+  table.ob th{ text-align:left; color:var(--muted); font-size:11px; letter-spacing:.08em; padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  table.ob td{ padding:7px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  table.ob th.r, table.ob td.r{ text-align:right; }
 </style>
 </head>
 <body>
@@ -236,12 +243,12 @@
     <div class="brand">
       <div>
         <h1>BURSA DHIKS</h1>
-        <div class="brand-sub">Saham &amp; properti grup — harga per snapshot terakhir</div>
+        <div class="brand-sub">Saham grup — harga per snapshot terakhir</div>
       </div>
     </div>
     <div class="top-meta">
       <div class="data-per">Data per <strong class="num" id="dataPer">—</strong> <span style="color:var(--muted)">WIB</span></div>
-      <div class="note-prop">Harga properti berubah tiap <b>12 jam</b></div>
+      <a class="nav-prop" href="properti">🏠 Halaman Properti →</a>
     </div>
   </div>
   <div class="tape" aria-label="Ringkasan harga saham">
@@ -317,16 +324,23 @@
         </div>
       </section>
 
-      <section class="panel" aria-label="Properti">
-        <div class="panel-head">
-          <h2 style="color:var(--amber)">PROPERTI</h2>
-          <span class="hint">Harga berubah tiap 12 jam • sewa masuk tiap hari</span>
-        </div>
-        <div class="prop-grid" id="propGrid"></div>
-      </section>
     </div>
 
   </div>
+
+  <section class="panel" aria-label="Order book transaksi saham">
+    <div class="panel-head">
+      <h2>ORDER BOOK</h2>
+      <span class="hint">Jual-beli saham terakhir — siapa beli/jual berapa duit</span>
+    </div>
+    <div class="panel-body">
+      <div class="ob-wrap"><table class="ob">
+        <thead><tr><th>WAKTU</th><th>PEMAIN</th><th></th><th>SAHAM</th><th class="r">LEMBAR</th><th class="r">HARGA</th><th class="r">TOTAL</th></tr></thead>
+        <tbody id="obBody"></tbody>
+      </table></div>
+      <div class="feed-empty" id="obEmpty" hidden>Belum ada transaksi tercatat.</div>
+    </div>
+  </section>
 
   <section class="panel dividen" aria-label="Dividen">
     <div class="panel-head">
@@ -579,13 +593,17 @@
         stat('TERENDAH', fmtPrice(lo), '') +
         stat('TERTINGGI', fmtPrice(hi), '') +
         stat('SEBELUMNYA', fmtPrice(s.prev), '') +
-        stat('GERAK SESI', fmtPct(sesi), dirOf(sesi));
+        stat('GERAK SESI', fmtPct(sesi), dirOf(sesi)) +
+        stat('SUPPLY', fmtNum(s.supply || 20000000), '') +
+        stat('BEREDAR', fmtNum(s.beredar || 0, 2), '');
     } else {
       statsHtml =
         stat('HARGA SEKARANG', fmtPrice(s.harga), '') +
         stat('SEBELUMNYA', fmtPrice(s.prev), '') +
         stat('PERUBAHAN', fmtPct(p), dir) +
-        stat('TITIK DATA', String(hist.length), '');
+        stat('TITIK DATA', String(hist.length), '') +
+        stat('SUPPLY', fmtNum(s.supply || 20000000), '') +
+        stat('BEREDAR', fmtNum(s.beredar || 0, 2), '');
     }
     document.getElementById('cStats').innerHTML = statsHtml;
 
@@ -628,18 +646,25 @@
     }).join('');
   }
 
-  /* Properti */
-  document.getElementById('propGrid').innerHTML = properti.map(function(pr){
-    var spark = (pr.histori && pr.histori.length >= 2)
-      ? '<div class="prop-spark">' + sparklineSVG(pr.histori) + '</div>' : '';
-    var sewaHtml = pr.sewa > 0
-      ? 'Sewa <b class="num">Rp ' + fmtNum(pr.sewa) + '</b> <span class="per">/ hari</span>'
-      : '<span style="color:var(--muted-2)">Belum ada sewa</span>';
-    return '<div class="prop-card">' +
-      '<div class="prop-top"><span class="prop-nama">' + esc(pr.nama) + '</span><span class="prop-kode">' + esc(pr.kode) + '</span></div>' +
-      '<div class="prop-harga num"><span class="rp">Rp </span>' + fmtNum(pr.harga) + '</div>' +
-      '<div class="prop-sewa">' + sewaHtml + '</div>' + spark + '</div>';
-  }).join('');
+
+  /* Order book — transaksi saham terstruktur */
+  var transaksi = SNAPSHOT.transaksi || [];
+  var obBody = document.getElementById('obBody');
+  if (!transaksi.length) {
+    document.getElementById('obEmpty').hidden = false;
+  } else {
+    obBody.innerHTML = transaksi.map(function(x){
+      var beli = x.aksi === 'beli';
+      return '<tr>' +
+        '<td class="num" style="color:var(--muted)">' + esc(relTime(x.t)) + '</td>' +
+        '<td>' + esc(x.siapa) + '</td>' +
+        '<td><span class="badge ' + (beli ? 'beli' : 'jual') + '">' + (beli ? 'BELI' : 'JUAL') + '</span></td>' +
+        '<td><b>' + esc(x.kode) + '</b></td>' +
+        '<td class="r num">' + fmtNum(x.lembar, 2) + '</td>' +
+        '<td class="r num">' + fmtPrice(x.harga) + '</td>' +
+        '<td class="r num"><b>' + fmtPrice(x.total) + '</b></td></tr>';
+    }).join('');
+  }
 
   /* Toggle jenis chart */
   var btnGaris = document.getElementById('modeGaris');
