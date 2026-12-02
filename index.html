@@ -298,6 +298,16 @@
             </span>
           </div>
 
+          <div class="chart-tools">
+            <span class="ct-lbl">TIMEFRAME</span>
+            <span class="seg" role="group" aria-label="Timeframe chart">
+              <button type="button" id="tf1j">1 JAM</button>
+              <button type="button" id="tf3j">3 JAM</button>
+              <button type="button" id="tf1h">1 HARI</button>
+              <button type="button" id="tf7h" class="active">7 HARI</button>
+            </span>
+          </div>
+
           <div class="chart-box" id="chartBox"></div>
 
           <div class="berita" id="beritaBox" hidden>
@@ -473,6 +483,16 @@
   }
 
   var chartMode = 'garis';
+  var chartTF = 7 * 24 * 3600 * 1000;
+  function histTF(hist){
+    if (!hist || hist.length < 2) return hist || [];
+    var batas = Date.now() - chartTF;
+    var out = hist.filter(function(h){ return h.t >= batas; });
+    if (out.length === 0) return hist.slice(-2);
+    var idx = hist.indexOf(out[0]);
+    if (idx > 0) out.unshift(hist[idx - 1]);
+    return out;
+  }
 
   function buildCandlesSVG(hist){
     var W = 640, H = 210, padL = 10, padR = 10, padT = 14, padB = 18;
@@ -549,7 +569,7 @@
     chgEl.className = 'chg num ' + dir;
     document.getElementById('cVs').textContent = 'dari sebelumnya ' + fmtPrice(s.prev);
 
-    var hist = s.histori || [];
+    var hist = histTF(s.histori || []);
     var statsHtml;
     if (hist.length >= 2) {
       var ps = hist.map(function(h){ return h.p; });
@@ -632,6 +652,15 @@
   }
   btnGaris.addEventListener('click', function(){ setChartMode('garis'); });
   btnCandle.addEventListener('click', function(){ setChartMode('candle'); });
+
+  /* Toggle timeframe */
+  var tfBtns = { tf1j: 3600 * 1000, tf3j: 3 * 3600 * 1000, tf1h: 24 * 3600 * 1000, tf7h: 7 * 24 * 3600 * 1000 };
+  function setTF(id){
+    chartTF = tfBtns[id];
+    Object.keys(tfBtns).forEach(function(k){ document.getElementById(k).className = k === id ? 'active' : ''; });
+    renderChart();
+  }
+  Object.keys(tfBtns).forEach(function(k){ document.getElementById(k).addEventListener('click', function(){ setTF(k); }); });
 
   /* Dividen — syarat dari harga snapshot: >= 1.000 bisa bagi dividen */
   document.getElementById('divList').innerHTML = saham.map(function(s){
