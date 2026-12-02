@@ -229,6 +229,26 @@
   }
   .nav-prop{ color:var(--amber); text-decoration:none; font-weight:600; font-size:13px; }
   .nav-prop:hover{ text-decoration:underline; }
+  /* ---------- Menu hamburger ---------- */
+  .top-meta{position:relative}
+  .menu-btn{
+    background:var(--panel-2); color:var(--text); border:1px solid var(--border-strong);
+    border-radius:6px; font-size:17px; line-height:1; padding:7px 11px; cursor:pointer;
+  }
+  .menu-btn:hover{border-color:var(--amber)}
+  .menu-panel{
+    position:absolute; right:0; top:calc(100% + 8px); min-width:190px; z-index:50;
+    background:var(--panel-2); border:1px solid var(--border-strong); border-radius:8px;
+    box-shadow:0 12px 32px rgba(0,0,0,.5); padding:6px; display:none; text-align:left;
+  }
+  .menu-panel.open{display:block}
+  .menu-panel a{
+    display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:6px;
+    color:var(--text); text-decoration:none; font-size:14px; font-weight:600;
+  }
+  .menu-panel a:hover{background:var(--panel)}
+  .menu-panel a.aktif{color:var(--amber)}
+
   .ob-wrap{ overflow-x:auto; }
   table.ob{ width:100%; border-collapse:collapse; font-size:13px; }
   table.ob th{ text-align:left; color:var(--muted); font-size:11px; letter-spacing:.08em; padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
@@ -248,7 +268,12 @@
     </div>
     <div class="top-meta">
       <div class="data-per">Data per <strong class="num" id="dataPer">—</strong> <span style="color:var(--muted)">WIB</span></div>
-      <a class="nav-prop" href="properti">🏠 Halaman Properti →</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true">☰</button>
+      <nav class="menu-panel" id="menuPanel" aria-label="Menu halaman">
+        <a href="./" class="aktif">📈 Saham</a>
+        <a href="berita">🗞️ Berita</a>
+        <a href="properti">🏠 Properti</a>
+      </nav>
     </div>
   </div>
   <div class="tape" aria-label="Ringkasan harga saham">
@@ -732,6 +757,15 @@ function boot(S){
   setInterval(muat, 30000);
   window.addEventListener('pageshow', muat);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) muat(); });
+})();
+</script>
+<script>
+// Menu hamburger
+(function(){
+  var btn = document.getElementById('menuBtn'), panel = document.getElementById('menuPanel');
+  btn.addEventListener('click', function(e){ e.stopPropagation(); panel.classList.toggle('open'); });
+  document.addEventListener('click', function(e){ if (!panel.contains(e.target)) panel.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') panel.classList.remove('open'); });
 })();
 </script>
 </body>
