@@ -257,7 +257,7 @@
       <h2 style="color:var(--amber)">PROPERTI</h2>
       <span class="hint">Harga berubah tiap 12 jam • sewa masuk tiap hari</span>
     </div>
-    <div class="prop-grid" id="propGrid"></div>
+    <div class="prop-grid" id="propGrid"><div style="padding:14px;color:var(--muted)">Memuat data terbaru…</div></div>
     <div class="panel-body">
       <p class="div-rules">Sewa dihitung <b>per penghuni</b>: total sewa per hari = sewa dasar × jumlah penghuni. Jumlah penghuni bisa naik-turun sendiri tiap 12 jam (maks: Kontrakan 5, Kos 8, Ruko 4, Apartemen 10). Beli/jual properti lewat <code style="font-family:var(--mono)">.properti</code> di grup.</p>
     </div>
@@ -269,12 +269,11 @@
   <span><a class="nav-prop" href="./">← Balik ke saham</a></span>
 </footer>
 
-<script src="data.js"></script>
 <script>
-(function(){
+function boot(S){
   "use strict";
-  var properti = SNAPSHOT.properti || [];
-  var updated = SNAPSHOT.updated || Date.now();
+  var properti = S.properti || [];
+  var updated = S.updated || Date.now();
   function fmtNum(n, dec){
     return new Intl.NumberFormat('id-ID',{minimumFractionDigits:dec||0, maximumFractionDigits:dec||0}).format(n);
   }
@@ -319,23 +318,35 @@
       '<div class="prop-harga num"><span class="rp">Rp </span>' + fmtNum(pr.harga) + '</div>' +
       '<div class="prop-sewa">' + sewaHtml + '</div>' + spark + '</div>';
   }).join('');
-})();
+}
 </script>
 
 <script>
-// Bursa Dhiks live: cek data.js berkala, reload kalo ada data lebih baru.
+// Bursa Dhiks live: ambil data.js segar (tanpa cache) dan render ulang di tempat — tanpa reload.
 (function(){
-  var upd = (window.SNAPSHOT && window.SNAPSHOT.updated) || 0;
-  function cek(){
+  var upd = 0;
+  var lagi = false;
+  function muat(){
+    if (lagi) return;
+    lagi = true;
     fetch('data.js?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.text(); })
       .then(function(t){
-        var m = t.match(/"updated":\s*(\d+)/);
-        if (m && parseInt(m[1], 10) !== upd) location.reload();
+        var j = t.replace(/^\s*var SNAPSHOT\s*=\s*/, '').replace(/;\s*$/, '');
+        var S = JSON.parse(j);
+        if (S && S.updated && S.updated !== upd) {
+          upd = S.updated;
+          window.SNAPSHOT = S;
+          boot(S);
+        }
       })
-      .catch(function(){});
+      .catch(function(){})
+      .then(function(){ lagi = false; });
   }
-  setInterval(cek, 30000);
+  muat();
+  setInterval(muat, 30000);
+  window.addEventListener('pageshow', muat);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) muat(); });
 })();
 </script>
 </body>
