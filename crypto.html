@@ -277,7 +277,9 @@ function boot(S){
       '<div class="stat"><div class="k">HARGA</div><div class="v num">' + fmtTok(sel.harga) + '</div></div>' +
       '<div class="stat"><div class="k">SUPPLY</div><div class="v num">' + fmtTok(sel.supply) + '</div></div>' +
       '<div class="stat"><div class="k">BEREDAR</div><div class="v num">' + fmtTok(sel.beredar) + '</div></div>' +
-      '<div class="stat"><div class="k">POOL PUBLIK</div><div class="v num">' + fmtTok(sel.poolPublik) + '</div></div>' +
+      (sel.jenis === 'stable'
+        ? '<div class="stat"><div class="k">CADANGAN (BACKING)</div><div class="v num">' + fmtTok(sel.cadangan || 0) + '</div></div>'
+        : '<div class="stat"><div class="k">POOL PUBLIK</div><div class="v num">' + fmtTok(sel.poolPublik) + '</div></div>') +
       '<div class="stat"><div class="k">POOL AIRDROP</div><div class="v num">' + fmtTok(sel.poolAirdrop) + '</div></div>' +
       '<div class="stat"><div class="k">OWNER</div><div class="v" style="font-size:14px">' + esc(sel.owner) + '</div></div>' +
       '</div>';
