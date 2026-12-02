@@ -594,7 +594,7 @@
         stat('TERTINGGI', fmtPrice(hi), '') +
         stat('SEBELUMNYA', fmtPrice(s.prev), '') +
         stat('GERAK SESI', fmtPct(sesi), dirOf(sesi)) +
-        stat('SUPPLY', fmtNum(s.supply || 20000000), '') +
+        stat('SUPPLY', fmtNum(s.supply || 3000000), '') +
         stat('BEREDAR', fmtNum(s.beredar || 0, 2), '');
     } else {
       statsHtml =
@@ -602,7 +602,7 @@
         stat('SEBELUMNYA', fmtPrice(s.prev), '') +
         stat('PERUBAHAN', fmtPct(p), dir) +
         stat('TITIK DATA', String(hist.length), '') +
-        stat('SUPPLY', fmtNum(s.supply || 20000000), '') +
+        stat('SUPPLY', fmtNum(s.supply || 3000000), '') +
         stat('BEREDAR', fmtNum(s.beredar || 0, 2), '');
     }
     document.getElementById('cStats').innerHTML = statsHtml;
