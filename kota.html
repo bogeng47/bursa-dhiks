@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kota Dhiks 3D — Properti Member</title>
+<style>
+	:root { --amber: #ffb454; --panel: rgba(11, 16, 26, .86); --line: rgba(255, 180, 84, .28); --txt: #e8edf5; --mut: #93a1b5; }
+	* { margin: 0; padding: 0; box-sizing: border-box; }
+	html, body { height: 100%; overflow: hidden; background: #0d1420; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--txt); }
+	#scene { position: fixed; inset: 0; }
+	#scene canvas { display: block; }
+	.card { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 10px 34px rgba(0,0,0,.45); }
+	#head { top: 14px; left: 14px; padding: 13px 16px; max-width: min(430px, calc(100vw - 28px)); }
+	#head h1 { font-size: 19px; letter-spacing: .4px; }
+	#head h1 .a { color: var(--amber); }
+	#head p { font-size: 12px; color: var(--mut); margin-top: 3px; line-height: 1.45; }
+	#head .stats { display: flex; gap: 14px; margin-top: 9px; }
+	#head .stats div { font-size: 11px; color: var(--mut); }
+	#head .stats b { display: block; font-size: 15px; color: var(--txt); }
+	#members { top: 14px; right: 14px; padding: 11px; width: 218px; max-height: calc(100vh - 120px); overflow-y: auto; }
+	#members h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--amber); margin: 2px 4px 8px; }
+	.mbtn { display: block; width: 100%; text-align: left; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07); color: var(--txt); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; font-size: 12.5px; }
+	.mbtn:hover { border-color: var(--line); background: rgba(255,180,84,.09); }
+	.mbtn small { display: block; color: var(--mut); font-size: 11px; margin-top: 2px; line-height: 1.4; }
+	.mbtn.showroom { border-style: dashed; }
+	#info { left: 14px; bottom: 14px; padding: 13px 16px; width: min(330px, calc(100vw - 28px)); display: none; }
+	#info h3 { font-size: 15px; }
+	#info h3 .a { color: var(--amber); }
+	#info table { width: 100%; font-size: 12.5px; margin-top: 7px; border-collapse: collapse; }
+	#info td { padding: 3px 0; color: var(--mut); }
+	#info td:last-child { text-align: right; color: var(--txt); font-weight: 600; }
+	#info .x { position: absolute; top: 8px; right: 11px; background: none; border: none; color: var(--mut); font-size: 16px; cursor: pointer; }
+	#hint { bottom: 14px; right: 14px; padding: 8px 13px; font-size: 11.5px; color: var(--mut); border-radius: 999px; }
+	#err { position: fixed; inset: auto 14px 70px 14px; padding: 14px 16px; display: none; font-size: 13px; line-height: 1.5; }
+	@media (max-width: 720px) { #members { display: none; } #hint { display: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+	"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+	"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="scene"></div>
+
+<div class="card" id="head">
+	<h1>🏙️ KOTA <span class="a">DHIKS</span> 3D</h1>
+	<p>Peta 3D properti member Hitori Bot — tiap bangunan = properti asli yang kepegang member di bot. Geser buat muter, scroll buat zoom, klik bangunan buat detail.</p>
+	<div class="stats">
+		<div><b id="stOwner">–</b>pemilik</div>
+		<div><b id="stBangunan">–</b>bangunan</div>
+		<div><b id="stNilai">–</b>total nilai pasar</div>
+	</div>
+	<p id="stUpdate" style="margin-top:8px"></p>
+</div>
+
+<div class="card" id="members"><h2>Pemilik Properti</h2><div id="mlist"></div></div>
+
+<div class="card" id="info"><button class="x" id="infoX">✕</button><h3 id="infoTitle"></h3><table id="infoTable"></table></div>
+
+<div class="card" id="hint">🖱️ drag: putar • scroll: zoom • klik bangunan: detail</div>
+<div class="card" id="err"></div>
+
+<script src="kota-data.js"></script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const fmt = (n) => Math.floor(n).toLocaleString("id-ID");
+const errBox = document.getElementById("err");
+function gagal(msg) { errBox.style.display = "block"; errBox.textContent = msg; }
+
+if (typeof KOTA === "undefined") { gagal("Data kota gagal dimuat (kota-data.js). Coba refresh."); throw new Error("no data"); }
+
+const TIPE = {
+	TANAH:     { nama: "Tanah Kavling",     w: 11, d: 11, h: 0.4,  warna: 0x4a7c59, atap: null },
+	KONTRAKAN: { nama: "Kontrakan",         w: 6.5, d: 5.5, h: 3.2, warna: 0xc96f4a, atap: 0x8a3b2a },
+	KOS:       { nama: "Kos-kosan",         w: 7, d: 6, h: 8.5,   warna: 0xb8a888, atap: null },
+	RUKO:      { nama: "Ruko",              w: 7.5, d: 6, h: 6.8,  warna: 0x4a90c2, atap: null },
+	RUMAH:     { nama: "Rumah",             w: 8.5, d: 7, h: 4.6,  warna: 0xe0b56a, atap: 0x9c4a2f },
+	APARTEMEN: { nama: "Apartemen",         w: 9.5, d: 9.5, h: 27, warna: 0x8d9bb5, atap: null },
+	KOSPREM:   { nama: "Kos Eksklusif",     w: 8, d: 7, h: 14,    warna: 0x6fc3df, atap: null },
+	RUKOPREM:  { nama: "Ruko Premium",      w: 8.5, d: 7, h: 11,  warna: 0x7a5fd0, atap: null },
+	APARTPREM: { nama: "Apartemen Premium", w: 10.5, d: 10.5, h: 39, warna: 0xa88f5f, atap: null },
+	KANTOR:    { nama: "Kantor Perusahaan", w: 11, d: 11, h: 47,   warna: 0x3a4a63, atap: null },
+};
+const WARNA_PEMILIK = [0xffb454, 0x6fc3df, 0x9fe870, 0xff8fa3, 0xc39bff, 0xffe066, 0x7ce7c4, 0xff9f68];
+
+let renderer;
+try {
+	renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch (e) { gagal("Browser ini ga dukung WebGL — kota 3D-nya ga bisa jalan di sini."); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById("scene").appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x131c2e);
+scene.fog = new THREE.Fog(0x131c2e, 190, 420);
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 1000);
+camera.position.set(58, 52, 78);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.maxPolarAngle = Math.PI * 0.46;
+controls.minDistance = 18;
+controls.maxDistance = 260;
+controls.target.set(0, 4, 6);
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.55;
+addEventListener("pointerdown", () => { controls.autoRotate = false; }, { once: true });
+
+scene.add(new THREE.HemisphereLight(0x8fa3cc, 0x2a2118, 0.85));
+const moon = new THREE.DirectionalLight(0xffd9a8, 1.5);
+moon.position.set(-70, 95, 45);
+moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048);
+moon.shadow.camera.left = -120; moon.shadow.camera.right = 120;
+moon.shadow.camera.top = 120; moon.shadow.camera.bottom = -120;
+scene.add(moon);
+scene.add(new THREE.AmbientLight(0x33415e, 0.7));
+
+// ---- tekstur jendela (digambar sekali per pola, dipakai ulang) ----
+const texCache = {};
+function texJendela(cols, rows, seed) {
+	const key = cols + "x" + rows + ":" + seed;
+	if (texCache[key]) return texCache[key];
+	const cv = document.createElement("canvas"); cv.width = 128; cv.height = 256;
+	const cx = cv.getContext("2d");
+	cx.fillStyle = "#20262f"; cx.fillRect(0, 0, 128, 256);
+	let s = seed * 7919 + 13;
+	const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+	const cw = 128 / cols, ch = 256 / rows;
+	for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+		const r = rnd();
+		cx.fillStyle = r < 0.42 ? "#ffd9a0" : r < 0.52 ? "#bcd6ff" : "#161c26";
+		cx.fillRect(x * cw + cw * 0.22, y * ch + ch * 0.24, cw * 0.56, ch * 0.5);
+	}
+	const t = new THREE.CanvasTexture(cv);
+	t.colorSpace = THREE.SRGBColorSpace;
+	texCache[key] = t;
+	return t;
+}
+
+// ---- label teks melayang ----
+function labelSprite(teks, { size = 44, color = "#ffffff", bold = true } = {}) {
+	const cv = document.createElement("canvas");
+	const cx = cv.getContext("2d");
+	cx.font = `${bold ? "700" : "400"} ${size}px 'Segoe UI', sans-serif`;
+	const w = Math.ceil(cx.measureText(teks).width) + 30;
+	cv.width = w; cv.height = size + 30;
+	const c2 = cv.getContext("2d");
+	c2.font = `${bold ? "700" : "400"} ${size}px 'Segoe UI', sans-serif`;
+	c2.textAlign = "center"; c2.textBaseline = "middle";
+	c2.shadowColor = "rgba(0,0,0,.85)"; c2.shadowBlur = 10;
+	c2.fillStyle = color;
+	c2.fillText(teks, w / 2, cv.height / 2);
+	const tex = new THREE.CanvasTexture(cv);
+	tex.colorSpace = THREE.SRGBColorSpace;
+	const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+	const H = 3.4;
+	sp.scale.set(H * w / cv.height, H, 1);
+	return sp;
+}
+
+const matPad = new THREE.MeshStandardMaterial({ color: 0x27303f, roughness: 0.95 });
+const matRumput = new THREE.MeshStandardMaterial({ color: 0x39543f, roughness: 1 });
+const matAtap = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 });
+const matTrunk = new THREE.MeshStandardMaterial({ color: 0x5a4230, roughness: 1 });
+const matDaun = new THREE.MeshStandardMaterial({ color: 0x2f6b3a, roughness: 1 });
+
+function pohon() {
+	const g = new THREE.Group();
+	const b = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 1.1, 6), matTrunk); b.position.y = 0.55; g.add(b);
+	const d = new THREE.Mesh(new THREE.ConeGeometry(1.15, 2.6, 7), matDaun); d.position.y = 2.3; d.castShadow = true; g.add(d);
+	return g;
+}
+
+// ---- bangun 1 unit properti ----
+function bangunUnit(kode, seed) {
+	const t = TIPE[kode];
+	const g = new THREE.Group();
+	const pad = new THREE.Mesh(new THREE.BoxGeometry(13, 0.35, 13), kode === "RUMAH" || kode === "TANAH" ? matRumput : matPad);
+	pad.position.y = 0.17; pad.receiveShadow = true; g.add(pad);
+	if (kode === "TANAH") {
+		const papan = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.4, 0.15), new THREE.MeshStandardMaterial({ color: 0xd8cfc0 }));
+		papan.position.set(0, 1.4, -3.4); g.add(papan);
+		const tiang = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.6, 6), matTrunk);
+		tiang.position.set(0, 0.7, -3.4); g.add(tiang);
+		const lb = labelSprite("DIJUAL", { size: 40, color: "#7a4a21" });
+		lb.position.set(0, 1.45, -3.28); lb.scale.multiplyScalar(0.55); g.add(lb);
+		return g;
+	}
+	const cols = Math.max(2, Math.round(t.w / 1.9));
+	const rows = Math.max(1, Math.round(t.h / 2.6));
+	const tex = texJendela(cols, rows, seed);
+	const sisi = new THREE.MeshStandardMaterial({ map: tex, color: t.warna, roughness: 0.82, emissive: 0xffc98a, emissiveMap: tex, emissiveIntensity: 0.55 });
+	const atas = new THREE.MeshStandardMaterial({ color: new THREE.Color(t.warna).multiplyScalar(0.55), roughness: 1 });
+	const body = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h, t.d), [sisi, sisi, atas, atas, sisi, sisi]);
+	body.position.y = 0.35 + t.h / 2;
+	body.castShadow = true; body.receiveShadow = true;
+	g.add(body);
+	if (t.atap) {
+		const atap = new THREE.Mesh(new THREE.ConeGeometry(Math.max(t.w, t.d) * 0.78, t.h * 0.52, 4), matAtap(t.atap));
+		atap.rotation.y = Math.PI / 4;
+		atap.position.y = 0.35 + t.h + t.h * 0.26;
+		atap.castShadow = true;
+		g.add(atap);
+	}
+	if (kode === "RUKO" || kode === "RUKOPREM") {
+		const kanopi = new THREE.Mesh(new THREE.BoxGeometry(t.w * 0.92, 0.22, 2.2), new THREE.MeshStandardMaterial({ color: kode === "RUKOPREM" ? 0xd4af37 : 0xd8574a, roughness: 0.7 }));
+		kanopi.position.set(0, 2.6, t.d / 2 + 1); g.add(kanopi);
+	}
+	if (kode === "KOS") {
+		const tangki = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 1.3, 10), new THREE.MeshStandardMaterial({ color: 0xd96c2c, roughness: 0.8 }));
+		tangki.position.set(t.w / 4, 0.35 + t.h + 0.65, 0); tangki.castShadow = true; g.add(tangki);
+	}
+	if (kode === "KANTOR") {
+		const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 6, 6), matTrunk);
+		ant.position.y = 0.35 + t.h + 3; g.add(ant);
+		const lampu = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff5f56 }));
+		lampu.position.y = 0.35 + t.h + 6; g.add(lampu);
+	}
+	if (kode === "RUMAH" || kode === "KONTRAKAN") {
+		const p = pohon(); p.position.set(t.w / 2 + 1.6, 0.35, t.d / 2 - 0.8); g.add(p);
+	}
+	return g;
+}
+
+// ---- tanah kota + jalan ----
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(560, 560), new THREE.MeshStandardMaterial({ color: 0x11161f, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const matJalan = new THREE.MeshStandardMaterial({ color: 0x1d2534, roughness: 1 });
+const matGaris = new THREE.MeshBasicMaterial({ color: 0x8a6d3b });
+function jalan(z, wdt) {
+	const j = new THREE.Mesh(new THREE.PlaneGeometry(560, wdt), matJalan);
+	j.rotation.x = -Math.PI / 2; j.position.set(0, 0.02, z); j.receiveShadow = true; scene.add(j);
+	const garis = new THREE.Mesh(new THREE.PlaneGeometry(560, 0.28), matGaris);
+	garis.rotation.x = -Math.PI / 2; garis.position.set(0, 0.04, z); scene.add(garis);
+}
+jalan(10, 7);
+function lampuJalan(x, z) {
+	const g = new THREE.Group();
+	const tiang = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 4.6, 6), matTrunk);
+	tiang.position.y = 2.3; g.add(tiang);
+	const bola = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffd9a0 }));
+	bola.position.y = 4.7; g.add(bola);
+	const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: texJendela(1, 1, 3), color: 0xffbf70, transparent: true, opacity: 0.35, depthWrite: false }));
+	glow.scale.set(4.5, 4.5, 1); glow.position.y = 4.7; g.add(glow);
+	g.position.set(x, 0, z); scene.add(g);
+}
+for (let x = -96; x <= 96; x += 24) { lampuJalan(x, 5.8); lampuJalan(x, 14.2); }
+
+// ---- tata kota: kawasan member (data asli) + showroom (contoh tipe) ----
+const CELL = 17;
+const klikTarget = [];
+const fokusMap = {};
+const grupKota = new THREE.Group(); scene.add(grupKota);
+
+function tempatkan(unit, x, z, info) {
+	unit.position.set(x, 0, z);
+	unit.traverse((o) => { if (o.isMesh) { o.userData.info = info; klikTarget.push(o); } });
+	grupKota.add(unit);
+	return unit;
+}
+
+// kawasan member: tiap pemilik satu baris cluster, bangunan per unit
+let totalBangunan = 0, seedG = 11;
+const memberArea = [];
+KOTA.owners.forEach((own, oi) => {
+	const warna = WARNA_PEMILIK[oi % WARNA_PEMILIK.length];
+	const units = [];
+	for (const [kode, n] of Object.entries(own.items)) for (let i = 0; i < n; i++) units.push(kode);
+	const perRow = Math.min(4, Math.max(1, units.length));
+	const rowZ = -14 - oi * 22;
+	let cx = 0;
+	units.forEach((kode, i) => {
+		const col = i % perRow, baris = Math.floor(i / perRow);
+		const x = (col - (perRow - 1) / 2) * CELL;
+		const z = rowZ - baris * CELL;
+		cx += x;
+		tempatkan(bangunUnit(kode, seedG++), x, z, {
+			judul: TIPE[kode].nama, pemilik: own.nama, kode,
+			nilai: KOTA.harga[kode] || 0, penghuni: KOTA.penghuni[kode] ?? 0, contoh: false,
+		});
+		totalBangunan++;
+	});
+	if (units.length) {
+		cx /= units.length;
+		const lb = labelSprite(`${own.nama} — ${units.length} properti`, { color: "#" + warna.toString(16).padStart(6, "0") });
+		lb.position.set(cx, 13.5, rowZ + 2);
+		grupKota.add(lb);
+		const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.35, 40), new THREE.MeshBasicMaterial({ color: warna, transparent: true, opacity: 0.0, side: THREE.DoubleSide }));
+		ring.rotation.x = -Math.PI / 2; ring.position.set(cx, 0.06, rowZ - 4);
+		ring.scale.setScalar(perRow * CELL * 0.52);
+		grupKota.add(ring);
+		fokusMap[own.jid] = { x: cx, z: rowZ - 4, ring };
+		memberArea.push(own);
+	}
+});
+
+// showroom: satu contoh tiap tipe (biar keliatan visi lengkapnya) — ditandai CONTOH
+const showZ = 34;
+Object.keys(TIPE).forEach((kode, i) => {
+	const x = (i - 4.5) * CELL;
+	tempatkan(bangunUnit(kode, 500 + i * 7), x, showZ, {
+		judul: TIPE[kode].nama + " (contoh)", pemilik: "Showroom — belum ada pemilik", kode,
+		nilai: KOTA.harga[kode] || 0, penghuni: KOTA.penghuni[kode] ?? 0, contoh: true,
+	});
+});
+const lbShow = labelSprite("SHOWROOM — contoh semua tipe properti", { color: "#93a1b5", size: 40 });
+lbShow.position.set(0, 16, showZ + 4); grupKota.add(lbShow);
+const lbMember = labelSprite("KAWASAN MEMBER", { color: "#ffb454", size: 40 });
+lbMember.position.set(0, 17, -8); grupKota.add(lbMember);
+for (let i = 0; i < 7; i++) { const p = pohon(); p.position.set(-100 + i * 33 + (i % 3) * 5, 0, 22 + (i % 2) * 3); p.scale.setScalar(1.3); grupKota.add(p); }
+
+// ---- panel UI ----
+document.getElementById("stOwner").textContent = KOTA.owners.length;
+document.getElementById("stBangunan").textContent = totalBangunan;
+document.getElementById("stNilai").textContent = "Rp" + fmt(KOTA.owners.reduce((s, o) => s + o.totalNilai, 0)).replace(/(\.\d{3})(\.\d{3})$/, "$1 jt+").replace(/^Rp(\d{1,3})\.(\d{3})\.(\d{3})$/, (m, a, b) => "Rp" + a + "," + b[0] + " M");
+document.getElementById("stUpdate").textContent = "Data per " + new Date(KOTA.updated).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " — kota nambah rame tiap member beli properti di bot.";
+
+const mlist = document.getElementById("mlist");
+for (const own of KOTA.owners) {
+	const b = document.createElement("button");
+	b.className = "mbtn";
+	const ringkasan = Object.entries(own.items).map(([k, n]) => `${TIPE[k].nama} ×${n}`).join(" • ");
+	b.innerHTML = `🏠 <b></b><small></small>`;
+	b.querySelector("b").textContent = own.nama;
+	b.querySelector("small").textContent = ringkasan + " — total Rp" + fmt(own.totalNilai);
+	b.onclick = () => terbangKe(own.jid);
+	mlist.appendChild(b);
+}
+const bShow = document.createElement("button");
+bShow.className = "mbtn showroom";
+bShow.innerHTML = "🔍 <b>Showroom tipe properti</b><small>Contoh semua tipe bangunan — belum ada pemiliknya</small>";
+bShow.onclick = () => terbangKe("showroom");
+mlist.appendChild(bShow);
+
+// ---- terbang ke lokasi ----
+let anim = null;
+function terbangKe(key) {
+	const f = key === "showroom" ? { x: 0, z: showZ } : fokusMap[key];
+	if (!f) return;
+	anim = {
+		t: 0,
+		fromT: controls.target.clone(), toT: new THREE.Vector3(f.x, 3, f.z),
+		fromC: camera.position.clone(), toC: new THREE.Vector3(f.x + 26, 24, f.z + 34),
+	};
+	controls.autoRotate = false;
+	for (const o of Object.values(fokusMap)) if (o.ring) o.ring.material.opacity = 0;
+	if (f.ring) f.ring.material.opacity = 0.85;
+}
+
+// ---- klik bangunan -> info ----
+const infoBox = document.getElementById("info");
+document.getElementById("infoX").onclick = () => { infoBox.style.display = "none"; };
+const ray = new THREE.Raycaster();
+const ptr = new THREE.Vector2();
+let downPos = null;
+renderer.domElement.addEventListener("pointerdown", (e) => { downPos = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", (e) => {
+	if (!downPos || Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) return;
+	ptr.x = (e.clientX / innerWidth) * 2 - 1;
+	ptr.y = -(e.clientY / innerHeight) * 2 + 1;
+	ray.setFromCamera(ptr, camera);
+	const hit = ray.intersectObjects(klikTarget, false)[0];
+	if (!hit || !hit.object.userData.info) { infoBox.style.display = "none"; return; }
+	const inf = hit.object.userData.info;
+	document.getElementById("infoTitle").innerHTML = "";
+	const h3 = document.getElementById("infoTitle");
+	h3.textContent = inf.judul + " ";
+	const span = document.createElement("span"); span.className = "a"; span.textContent = "(" + inf.kode + ")";
+	h3.appendChild(span);
+	document.getElementById("infoTable").innerHTML =
+		`<tr><td>Pemilik</td><td>${inf.pemilik}</td></tr>` +
+		`<tr><td>Nilai pasar</td><td>Rp${fmt(inf.nilai)}</td></tr>` +
+		`<tr><td>Penghuni NPC</td><td>${inf.penghuni} orang</td></tr>` +
+		(inf.contoh ? `<tr><td>Status</td><td>Contoh — belum ada yang punya</td></tr>` : `<tr><td>Status</td><td>Properti asli member ✅</td></tr>`);
+	infoBox.style.display = "block";
+});
+
+// ---- loop ----
+const clock = new THREE.Clock();
+function tick() {
+	requestAnimationFrame(tick);
+	const dt = Math.min(clock.getDelta(), 0.05);
+	if (anim) {
+		anim.t += dt / 1.15;
+		const k = anim.t >= 1 ? 1 : 1 - Math.pow(1 - anim.t, 3);
+		controls.target.lerpVectors(anim.fromT, anim.toT, k);
+		camera.position.lerpVectors(anim.fromC, anim.toC, k);
+		if (anim.t >= 1) anim = null;
+	}
+	controls.update();
+	renderer.render(scene, camera);
+}
+tick();
+
+addEventListener("resize", () => {
+	camera.aspect = innerWidth / innerHeight;
+	camera.updateProjectionMatrix();
+	renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
