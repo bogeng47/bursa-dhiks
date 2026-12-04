@@ -1,28 +1,28 @@
 var KOTA = {
-	"updated": 1796309654928,
+	"updated": 1796365398168,
 	"harga": {
-		"TANAH": 200000000,
-		"KONTRAKAN": 7501981,
-		"KOS": 15102043,
-		"RUKO": 49873509,
-		"APARTEMEN": 125171780,
-		"KOSPREM": 325789656,
-		"RUKOPREM": 574359972,
-		"APARTPREM": 1572977767,
-		"KANTOR": 5080477037,
-		"RUMAH": 250000000
+		"TANAH": 201297157,
+		"KONTRAKAN": 15161013,
+		"KOS": 7532268,
+		"RUKO": 49926198,
+		"APARTEMEN": 125050529,
+		"KOSPREM": 326570433,
+		"RUKOPREM": 576226934,
+		"APARTPREM": 1583121029,
+		"KANTOR": 5110625225,
+		"RUMAH": 250577796
 	},
 	"penghuni": {
 		"TANAH": 0,
 		"KONTRAKAN": 5,
-		"KOS": 3,
+		"KOS": 1,
 		"RUKO": 4,
-		"APARTEMEN": 6,
+		"APARTEMEN": 7,
 		"KOSPREM": 1,
 		"RUKOPREM": 1,
 		"APARTPREM": 1,
 		"KANTOR": 0,
-		"RUMAH": 1
+		"RUMAH": 3
 	},
 	"owners": [
 		{
@@ -33,7 +33,7 @@ var KOTA = {
 				"KONTRAKAN": 2,
 				"KOS": 1
 			},
-			"totalNilai": 30106006
+			"totalNilai": 37854295
 		}
 	],
 	"listings": []
