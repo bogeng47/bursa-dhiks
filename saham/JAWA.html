@@ -254,8 +254,8 @@
   table.ob th{ text-align:left; color:var(--muted); font-size:11px; letter-spacing:.08em; padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
   table.ob td{ padding:7px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
   table.ob th.r, table.ob td.r{ text-align:r
-  .layout{{grid-template-columns:minmax(0,1fr)}}
-  .backrow{{max-width:1180px;margin:0 auto;padding:14px 16px 0}}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .backrow{max-width:1180px;margin:0 auto;padding:14px 16px 0}
 </style>
 </head>
 <body>
@@ -270,7 +270,7 @@
     </div>
     <div class="top-meta">
       <div class="data-per">Data per <strong class="num" id="dataPer">—</strong> <span style="color:var(--muted)">WIB</span></div>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
       <nav class="menu-panel" id="menuPanel" aria-label="Menu halaman">
         <a href="../saham" class="aktif">📈 Saham</a>
         <a href="../berita">🗞️ Berita</a>
@@ -438,7 +438,8 @@ function boot(S){
     var iw = W - padL - padR, ih = H - padT - padB;
     var prices = hist.map(function(h){ return h.p; });
     prices.push(harga);
-    var minP = Math.min.apply(null, prices), maxP = Math.max.apply(null, prices);
+    var sortedP = prices.slice().sort(function(a,b){ return a - b; });
+    var minP = sortedP[Math.floor(sortedP.length * 0.05)], maxP = sortedP[Math.max(0, Math.ceil(sortedP.length * 0.95) - 1)];
     if (maxP === minP) { maxP = minP + 1; }
     var pad = (maxP - minP) * 0.12;
     minP -= pad; maxP += pad;
@@ -505,8 +506,10 @@ function boot(S){
         lo: Math.min.apply(null, ps)
       });
     }
-    var minP = Math.min.apply(null, candles.map(function(cd){ return cd.lo; }));
-    var maxP = Math.max.apply(null, candles.map(function(cd){ return cd.hi; }));
+    var allP = [];
+    candles.forEach(function(cd){ allP.push(cd.lo, cd.hi); });
+    allP.sort(function(a,b){ return a - b; });
+    var minP = allP[Math.floor(allP.length * 0.05)], maxP = allP[Math.max(0, Math.ceil(allP.length * 0.95) - 1)];
     var rawMin = minP, rawMax = maxP;
     if (maxP === minP) { maxP = minP + 1; }
     var pad = (maxP - minP) * 0.12;
