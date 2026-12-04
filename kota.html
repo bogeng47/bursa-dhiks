@@ -40,6 +40,9 @@
 	.rbtn.keluar { border-color: rgba(255,120,120,.55); }
 	#btnMasuk { margin-top: 10px; width: 100%; background: rgba(255,180,84,.16); border: 1px solid var(--amber); color: var(--txt); border-radius: 10px; padding: 8px; cursor: pointer; font-size: 13px; display: none; font-family: inherit; }
 	#chipMasak { left: 50%; transform: translateX(-50%); top: 14px; padding: 9px 14px; font-size: 12.5px; display: none; z-index: 5; }
+	#aksiPanel { left: 50%; transform: translateX(-50%); bottom: 76px; width: min(430px, calc(100vw - 28px)); padding: 13px 14px; display: none; z-index: 6; max-height: 48vh; overflow-y: auto; }
+	.abtn { display: block; width: 100%; text-align: left; margin-top: 8px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: var(--txt); border-radius: 10px; padding: 9px 11px; cursor: pointer; font-family: inherit; font-size: 13px; line-height: 1.45; }
+	.abtn:hover { border-color: var(--amber); background: rgba(255,180,84,.14); }
 </style>
 <script type="importmap">
 { "imports": {
@@ -71,6 +74,7 @@
 <div class="card" id="hint">🖱️ drag: putar • scroll: zoom • klik: detail • klik 2x: masuk rumah</div>
 <div class="card" id="roombar"></div>
 <div class="card" id="chipMasak">🍳 Ini dapurnya — masak beneran di bot pake <b>.masak</b> (bebas pajak!)</div>
+<div class="card" id="aksiPanel"><div id="aksiJudul"></div><div id="aksiIsi"></div></div>
 <div class="card" id="err"></div>
 
 <script src="kota-data.js"></script>
@@ -416,6 +420,7 @@ renderer.domElement.addEventListener("pointerdown", (e) => { downPos = [e.client
 renderer.domElement.addEventListener("pointerup", (e) => {
 	if (!downPos || Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) return;
 	if (mode3D === "pintu") { ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = -(e.clientY / innerHeight) * 2 + 1; ray.setFromCamera(ptr, camera); const hp = pintuMesh ? ray.intersectObject(pintuMesh, false)[0] : null; if (hp && hp.instanceId !== undefined) tampilDalam(infoDalam, hp.instanceId + 1); return; }
+	if (mode3D === "dalam") { ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = -(e.clientY / innerHeight) * 2 + 1; ray.setFromCamera(ptr, camera); const ha = ray.intersectObjects(aksiTargets, false)[0]; if (ha && ha.object.userData.aksi === "masak") bukaPanelMasak(); else if (ha && ha.object.userData.aksi === "tidur") bukaPanelTidur(); return; }
 	if (mode3D !== "kota") return;
 	ptr.x = (e.clientX / innerWidth) * 2 - 1;
 	ptr.y = -(e.clientY / innerHeight) * 2 + 1;
@@ -544,6 +549,7 @@ function isiRoombar(items) {
 function bersihkanDalam() {
 	for (const g of [grupDalam, grupPintu]) if (g) scene.remove(g);
 	grupDalam = grupPintu = pintuMesh = null;
+	aksiTargets.length = 0; tutupAksi();
 	for (const b of bahanDalam) if (b && b.dispose) b.dispose();
 	bahanDalam.length = 0;
 }
@@ -600,7 +606,7 @@ function bangunInterior(kode) {
 		const lantai = kotak(w - 0.15, 0.14, d - 0.15, warnaLantai, cx, 0.2, 0); g.add(lantai);
 		const dbel = kotak(w - 0.15, 2.7, 0.18, 0xe8e2d4, cx, 1.55, -d / 2); g.add(dbel);
 		const ddep = kotak(w - 0.15, 1.05, 0.18, 0xd9d2c2, cx, 0.72, d / 2); g.add(ddep);
-		for (const [jenis, mx, mz] of isi) { const mb = mebel(jenis); mb.position.set(cx + mx, 0.27, mz); g.add(mb); }
+		for (const [jenis, mx, mz] of isi) { const mb = mebel(jenis); mb.position.set(cx + mx, 0.27, mz); const aksiMb = jenis === "kompor" ? "masak" : jenis === "kasur" ? "tidur" : null; if (aksiMb) mb.traverse((o) => { o.userData.aksi = aksiMb; if (o.isMesh) aksiTargets.push(o); }); g.add(mb); }
 		const lb = labelDalam(nama, { size: 38, color: "#ffd9a0" });
 		lb.position.set(cx, 3.6, -d / 2 + 0.3); lb.scale.multiplyScalar(0.7); g.add(lb);
 		pusat.push({ nama, cx, d });
@@ -627,6 +633,8 @@ function tampilDalam(inf, unit) {
 	const pusat = grupDalam.userData.pusat, totalW = grupDalam.userData.totalW;
 	const lihatSemua = () => { chipMasak.style.display = "none"; terbangKeV(new THREE.Vector3(POS_DALAM.x, 0.8, POS_DALAM.z), new THREE.Vector3(POS_DALAM.x, totalW * 0.52 + 6, POS_DALAM.z + totalW * 0.62 + 7)); };
 	const items = [{ teks: "🏠 Semua", aksi: lihatSemua }];
+	if (pusat.some((r) => r.nama.includes("Dapur"))) items.push({ teks: "🍳 Masak", aksi: bukaPanelMasak });
+	if (DENAH[inf.kode].some((r) => r[4].some((m) => m[0] === "kasur"))) items.push({ teks: "🛏️ Tidur", aksi: bukaPanelTidur });
 	for (const r of pusat) items.push({ teks: r.nama, aksi: () => { chipMasak.style.display = r.nama === "Dapur" ? "block" : "none"; terbangKeV(new THREE.Vector3(POS_DALAM.x + r.cx, 0.8, POS_DALAM.z), new THREE.Vector3(POS_DALAM.x + r.cx, 7.6, POS_DALAM.z + 10.5)); } });
 	if (BANYAK_PINTU[inf.kode]) items.push({ teks: "🚪 Ganti Unit", kelas: "keluar", aksi: () => tampilPintu(inf) });
 	items.push({ teks: "⬅ Keluar", kelas: "keluar", aksi: keluarBangunan });
@@ -648,6 +656,54 @@ renderer.domElement.addEventListener("dblclick", (e) => {
 	if (hit && hit.object.userData.info) masukBangunan(hit.object.userData.info);
 });
 document.getElementById("btnMasuk").onclick = () => masukBangunan(infoKlik);
+
+// ---- AKSI INTERIOR (perintah Dhika 2026-12-04): interior bisa DIPAKE beneran ----
+// Klik kompor -> panel masak; klik kasur -> panel tidur. Tombolnya lompat ke WhatsApp bot
+// (perintah .masak/.tidur/.istirahat udah keisi) — jadi aksinya jalan di web & di WA.
+const BOTWA = "6287864296057";
+const RESEP_WEB = [
+	["nasi-goreng", "Nasi Goreng Spesial", 60, "Beras ×1, Telur ×2, Minyak ×1, Kecap ×1, Bumbu ×1"],
+	["mie-goreng", "Mie Goreng Telur", 45, "Mie ×2, Telur ×1, Kecap ×1"],
+	["sop-ayam", "Sop Ayam", 70, "Ayam ×1, Sayur ×1, Bumbu ×1"],
+	["nasi-ayam", "Nasi Ayam Goreng", 80, "Beras ×1, Ayam ×1, Minyak ×1"],
+	["telur-dadar", "Nasi Telur Dadar", 50, "Beras ×1, Telur ×2, Minyak ×1"],
+];
+let aksiTargets = [];
+const aksiPanel = document.getElementById("aksiPanel"), aksiJudul = document.getElementById("aksiJudul"), aksiIsi = document.getElementById("aksiIsi");
+function linkWA(teks) { return "https://wa.me/" + BOTWA + "?text=" + encodeURIComponent(teks); }
+function tutupAksi() { aksiPanel.style.display = "none"; }
+function kepalaAksi(judul, sub) {
+	aksiJudul.innerHTML = "";
+	const t = document.createElement("div");
+	t.innerHTML = "<b>" + judul + "</b>";
+	const x = document.createElement("span");
+	x.textContent = "✕"; x.style.cssText = "float:right;cursor:pointer;color:var(--mut)";
+	x.onclick = tutupAksi; t.appendChild(x);
+	const s = document.createElement("div");
+	s.style.cssText = "color:var(--mut);font-size:12px;margin-top:2px";
+	s.textContent = sub;
+	aksiJudul.appendChild(t); aksiJudul.appendChild(s);
+	aksiIsi.innerHTML = "";
+}
+function tombolAksi(html, teksWA) {
+	const b = document.createElement("button");
+	b.className = "abtn"; b.innerHTML = html;
+	b.onclick = () => { location.href = linkWA(teksWA); };
+	aksiIsi.appendChild(b);
+}
+function bukaPanelMasak() {
+	kepalaAksi("🍳 Masak di Dapur", "Tap resepnya — lompat ke WA bot, perintahnya udah keisi tinggal kirim. Bahan dari .toko, masak di rumah bebas pajak.");
+	for (const [id, nama, en, bahan] of RESEP_WEB) tombolAksi("👨‍🍳 <b>" + nama + "</b> ⚡+" + en + "<br><span style='color:var(--mut);font-size:11.5px'>" + bahan + "</span>", ".masak " + id);
+	aksiPanel.style.display = "block";
+}
+function bukaPanelTidur() {
+	kepalaAksi("🛏️ Tidur & Istirahat", "Pulihin energi di tempat tinggal lu. Tap pilihannya — lompat ke WA bot, perintahnya udah keisi tinggal kirim.");
+	tombolAksi("😴 <b>Tidur</b> — energi FULL<br><span style='color:var(--mut);font-size:11.5px'>Cooldown 6 jam. Syarat: lagi tinggal/sewa tempat tinggal.</span>", ".tidur");
+	tombolAksi("🛋️ <b>Istirahat</b> — +35 energi<br><span style='color:var(--mut);font-size:11.5px'>Rehat bentar, cooldown 1 jam.</span>", ".istirahat");
+	aksiPanel.style.display = "block";
+}
+chipMasak.style.cursor = "pointer";
+chipMasak.onclick = bukaPanelMasak;
 // ---- loop ----
 const clock = new THREE.Clock();
 let rafId = null, tabAktif = true;
