@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796394629119,
+	"updated": 1796394634296,
 	"apiBase": "https://api.trycloudflare.com",
 	"toko": [
 		{
