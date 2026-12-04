@@ -338,7 +338,7 @@ KOTA.owners.forEach((own, oi) => {
 		const z = rowZ - baris * CELL;
 		cx += x;
 		tempatkan(bangunUnit(kode, seedG++), x, z, {
-			judul: TIPE[kode].nama, pemilik: own.nama, kode,
+			judul: TIPE[kode].nama, pemilik: own.nama, kode, jid: own.jid,
 			nilai: KOTA.harga[kode] || 0, penghuni: KOTA.penghuni[kode] ?? 0, contoh: false,
 		});
 		totalBangunan++;
@@ -420,7 +420,7 @@ renderer.domElement.addEventListener("pointerdown", (e) => { downPos = [e.client
 renderer.domElement.addEventListener("pointerup", (e) => {
 	if (!downPos || Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) return;
 	if (mode3D === "pintu") { ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = -(e.clientY / innerHeight) * 2 + 1; ray.setFromCamera(ptr, camera); const hp = pintuMesh ? ray.intersectObject(pintuMesh, false)[0] : null; if (hp && hp.instanceId !== undefined) tampilDalam(infoDalam, hp.instanceId + 1); return; }
-	if (mode3D === "dalam") { ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = -(e.clientY / innerHeight) * 2 + 1; ray.setFromCamera(ptr, camera); const ha = ray.intersectObjects(aksiTargets, false)[0]; if (ha && ha.object.userData.aksi === "masak") bukaPanelMasak(); else if (ha && ha.object.userData.aksi === "tidur") bukaPanelTidur(); return; }
+	if (mode3D === "dalam") { ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = -(e.clientY / innerHeight) * 2 + 1; ray.setFromCamera(ptr, camera); const ha = ray.intersectObjects(aksiTargets, false)[0]; if (ha && ha.object.userData.aksi === "masak") bukaPanelMasak(); else if (ha && ha.object.userData.aksi === "tidur") bukaPanelTidur(); else if (ha && ha.object.userData.aksi === "toko") bukaPanelToko(infoDalam); return; }
 	if (mode3D !== "kota") return;
 	ptr.x = (e.clientX / innerWidth) * 2 - 1;
 	ptr.y = -(e.clientY / innerHeight) * 2 + 1;
@@ -606,7 +606,7 @@ function bangunInterior(kode) {
 		const lantai = kotak(w - 0.15, 0.14, d - 0.15, warnaLantai, cx, 0.2, 0); g.add(lantai);
 		const dbel = kotak(w - 0.15, 2.7, 0.18, 0xe8e2d4, cx, 1.55, -d / 2); g.add(dbel);
 		const ddep = kotak(w - 0.15, 1.05, 0.18, 0xd9d2c2, cx, 0.72, d / 2); g.add(ddep);
-		for (const [jenis, mx, mz] of isi) { const mb = mebel(jenis); mb.position.set(cx + mx, 0.27, mz); const aksiMb = jenis === "kompor" ? "masak" : jenis === "kasur" ? "tidur" : null; if (aksiMb) mb.traverse((o) => { o.userData.aksi = aksiMb; if (o.isMesh) aksiTargets.push(o); }); g.add(mb); }
+		for (const [jenis, mx, mz] of isi) { const mb = mebel(jenis); mb.position.set(cx + mx, 0.27, mz); const aksiMb = jenis === "kompor" ? "masak" : jenis === "kasur" ? "tidur" : (jenis === "rak" || jenis === "kasir") ? "toko" : null; if (aksiMb) mb.traverse((o) => { o.userData.aksi = aksiMb; if (o.isMesh) aksiTargets.push(o); }); g.add(mb); }
 		const lb = labelDalam(nama, { size: 38, color: "#ffd9a0" });
 		lb.position.set(cx, 3.6, -d / 2 + 0.3); lb.scale.multiplyScalar(0.7); g.add(lb);
 		pusat.push({ nama, cx, d });
@@ -635,6 +635,7 @@ function tampilDalam(inf, unit) {
 	const items = [{ teks: "🏠 Semua", aksi: lihatSemua }];
 	if (pusat.some((r) => r.nama.includes("Dapur"))) items.push({ teks: "🍳 Masak", aksi: bukaPanelMasak });
 	if (DENAH[inf.kode].some((r) => r[4].some((m) => m[0] === "kasur"))) items.push({ teks: "🛏️ Tidur", aksi: bukaPanelTidur });
+	if (inf.kode === "RUKO" || inf.kode === "RUKOPREM") items.push({ teks: "🛒 Belanja", aksi: () => bukaPanelToko(inf) });
 	for (const r of pusat) items.push({ teks: r.nama, aksi: () => { chipMasak.style.display = r.nama === "Dapur" ? "block" : "none"; terbangKeV(new THREE.Vector3(POS_DALAM.x + r.cx, 0.8, POS_DALAM.z), new THREE.Vector3(POS_DALAM.x + r.cx, 7.6, POS_DALAM.z + 10.5)); } });
 	if (BANYAK_PINTU[inf.kode]) items.push({ teks: "🚪 Ganti Unit", kelas: "keluar", aksi: () => tampilPintu(inf) });
 	items.push({ teks: "⬅ Keluar", kelas: "keluar", aksi: keluarBangunan });
@@ -704,6 +705,27 @@ function bukaPanelTidur() {
 }
 chipMasak.style.cursor = "pointer";
 chipMasak.onclick = bukaPanelMasak;
+
+function bukaPanelToko(inf) {
+	const semua = (typeof KOTA !== "undefined" && KOTA.toko) || [];
+	const punya = inf && inf.jid ? semua.filter((t) => t.owner === inf.jid) : [];
+	const lain = semua.filter((t) => !punya.includes(t));
+	const fmtRp = (n) => "Rp" + Math.floor(n || 0).toLocaleString("id-ID");
+	const gambar = (t, label) => {
+		const h = document.createElement("div");
+		h.style.cssText = "margin-top:10px;color:var(--mut);font-size:12px";
+		h.textContent = label;
+		aksiIsi.appendChild(h);
+		if (!t.rak.length) { const k = document.createElement("div"); k.style.cssText = "margin-top:4px;font-size:12.5px"; k.textContent = "Rak masih kosong."; aksiIsi.appendChild(k); }
+		for (const r of t.rak) tombolAksi("🛒 <b>" + r.nama + "</b> — " + fmtRp(r.harga) + "<br><span style='color:var(--mut);font-size:11.5px'>Stok " + r.stok + " • di " + t.nama + " (" + t.kode + ")</span>", ".toko beli " + t.kode + " " + r.id);
+	};
+	kepalaAksi("🛒 Toko & Supermarket", "Tap barangnya — lompat ke WA bot buat beli (transaksinya jalan di bot, barang masuk ke .barang lu).");
+	if (punya.length) for (const t of punya) gambar(t, "🏬 " + t.nama + " — toko punya pemilik bangunan ini:");
+	else { const d = document.createElement("div"); d.style.cssText = "margin-top:6px;font-size:12.5px"; d.textContent = "Pemilik bangunan ini belum buka toko."; aksiIsi.appendChild(d); }
+	if (lain.length) for (const t of lain) gambar(t, "🏬 " + t.nama + " (" + t.perusahaan + "):");
+	if (!semua.length) { const d = document.createElement("div"); d.style.cssText = "margin-top:6px;font-size:12.5px"; d.textContent = "Belum ada toko yang buka. CEO bisa buka lewat: .perusahaan toko buka <nama>"; aksiIsi.appendChild(d); }
+	aksiPanel.style.display = "block";
+}
 // ---- loop ----
 const clock = new THREE.Clock();
 let rafId = null, tabAktif = true;
