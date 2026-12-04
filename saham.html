@@ -291,7 +291,7 @@
       <section class="panel" aria-label="Daftar saham">
         <div class="panel-head">
           <h2>SAHAM</h2>
-          <span class="hint">Klik buat lihat chart</span>
+          <span class="hint">Klik buat halaman detailnya</span>
         </div>
         <div class="ticker-list" id="tickerList" role="listbox" aria-label="Pilih saham"><div style="padding:14px;color:var(--muted)">Memuat data terbaru…</div></div>
       </section>
@@ -466,14 +466,7 @@ function boot(S){
           '<span class="t-chg num ' + dir + '">' + arrowOf(p) + ' ' + fmtPct(p) + '</span>' +
         '</span>';
       btn.addEventListener('click', function(){
-        selectedKode = s.kode; window.__sel = s.kode;
-        renderList();
-        renderChart();
-        if (window.innerWidth <= 860) {
-          var panel = document.getElementById('chartPanel');
-          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        }
+        window.location.href = 'saham/' + s.kode;
       });
       listEl.appendChild(btn);
     });
