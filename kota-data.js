@@ -1,5 +1,21 @@
 var KOTA = {
-	"updated": 1796365398168,
+	"updated": 1796368593966,
+	"toko": [
+		{
+			"kode": "SAWI",
+			"perusahaan": "sawit Lho ya",
+			"nama": "KAMIYA GROUP",
+			"owner": "6285932520697",
+			"rak": [
+				{
+					"id": "nasi-bungkus",
+					"nama": "Nasi Bungkus",
+					"harga": 10000,
+					"stok": 50
+				}
+			]
+		}
+	],
 	"harga": {
 		"TANAH": 201297157,
 		"KONTRAKAN": 15161013,
