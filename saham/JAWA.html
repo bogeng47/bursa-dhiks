@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>JAWA — Bursa Dhiks</title>
+<style>
+  :root{
+    --bg:#0B0E11;
+    --panel:#12161C;
+    --panel-2:#171C24;
+    --border:#1E242C;
+    --border-strong:#2A313B;
+    --text:#EAECEF;
+    --muted:#848E9C;
+    --muted-2:#5E6673;
+    --green:#16C784;
+    --red:#EA3943;
+    --amber:#F0B90B;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg)}
+  body{
+    margin:0;
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+  a{color:var(--amber)}
+  button{font-family:inherit}
+
+  /* ---------- Header ---------- */
+  .topbar{
+    border-bottom:1px solid var(--border);
+    background:var(--panel);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:14px 16px;
+    display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:flex-start; gap:10px; min-width:0}
+  .live-dot{
+    width:9px; height:9px; border-radius:50%; background:var(--green); flex:none; margin-top:7px;
+    box-shadow:0 0 0 3px rgba(22,199,132,.15);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @media (prefers-reduced-motion: reduce){ .live-dot{animation:none} }
+  h1{
+    margin:0; font-size:21px; line-height:1.1; font-weight:800; letter-spacing:.06em;
+  }
+  .brand-sub{color:var(--muted); font-size:13px; margin-top:3px}
+  .top-meta{text-align:right; flex:none}
+  .data-per{font-size:13px; color:var(--muted)}
+  .data-per strong{color:var(--text); font-weight:600}
+  .data-per .num{font-size:13px}
+  .note-prop{font-size:12px; color:var(--muted); margin-top:2px}
+  .note-prop b{color:var(--amber); font-weight:600}
+
+  /* ---------- Tape ---------- */
+  .tape{
+    border-bottom:1px solid var(--border);
+    background:#0E1216;
+    overflow:hidden;
+  }
+  .tape-inner{
+    max-width:1180px; margin:0 auto; padding:7px 16px;
+    display:flex; gap:22px; flex-wrap:wrap; font-size:12.5px;
+  }
+  .tape-item{display:inline-flex; gap:6px; align-items:baseline; white-space:nowrap}
+  .tape-item .k{font-weight:700; letter-spacing:.04em}
+  .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1180px; margin:0 auto; padding:16px}
+  .layout{display:grid; grid-template-columns:372px minmax(0,1fr); gap:16px; align-items:start}
+  .stack{display:flex; flex-direction:column; gap:16px; min-width:0}
+  .panel{background:var(--panel); border:1px solid var(--border); border-radius:6px; overflow:hidden}
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:11px 14px; border-bottom:1px solid var(--border);
+  }
+  .panel-head h2{
+    margin:0; font-size:12px; font-weight:700; letter-spacing:.12em; color:var(--text);
+  }
+  .panel-head .hint{font-size:12px; color:var(--muted)}
+  .panel-body{padding:14px}
+
+  /* ---------- Ticker list ---------- */
+  .ticker-list{display:flex; flex-direction:column}
+  .ticker{
+    appearance:none; width:100%; text-align:left; cursor:pointer;
+    background:transparent; border:0; border-bottom:1px solid var(--border);
+    color:var(--text); padding:11px 14px; min-height:62px;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:center;
+  }
+  .ticker:last-child{border-bottom:0}
+  .ticker:hover{background:var(--panel-2)}
+  .ticker:focus-visible{outline:2px solid var(--amber); outline-offset:-2px}
+  .ticker.selected{background:var(--panel-2); box-shadow:inset 3px 0 0 var(--amber)}
+  .t-main{min-width:0}
+  .t-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .t-kode{font-weight:800; font-size:15px; letter-spacing:.03em}
+  .t-nama{color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .t-owner{color:var(--muted-2); font-size:11.5px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .t-right{text-align:right}
+  .t-price{font-size:16px; font-weight:600}
+  .t-chg{font-size:12.5px; font-weight:600; margin-top:1px}
+
+  /* ---------- Chart ---------- */
+  .chart-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap}
+  .chart-title{min-width:0}
+  .chart-kode{font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--muted)}
+  .chart-nama{font-size:19px; font-weight:700; margin-top:1px; line-height:1.2}
+  .chart-owner{font-size:12.5px; color:var(--muted); margin-top:2px; word-break:break-all}
+  .big-price{text-align:right; flex:none}
+  .big-price .val{font-size:32px; font-weight:700; line-height:1}
+  .big-price .chg{font-size:14px; font-weight:700; margin-top:5px}
+  .big-price .vs{font-size:11.5px; color:var(--muted); margin-top:2px}
+
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border);
+    border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-top:14px;
+  }
+  .stat{background:var(--panel); padding:9px 12px; min-width:0}
+  .stat .lbl{font-size:11px; letter-spacing:.08em; color:var(--muted); font-weight:600}
+  .stat .v{font-size:15px; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  .chart-tools{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; flex-wrap:wrap}
+  .chart-tools .ct-lbl{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--muted)}
+  .seg{display:inline-flex; border:1px solid var(--border-strong); border-radius:4px; overflow:hidden}
+  .seg button{
+    appearance:none; background:transparent; border:0; color:var(--muted);
+    font-size:12px; font-weight:700; letter-spacing:.08em; padding:6px 14px; cursor:pointer; min-height:32px;
+  }
+  .seg button.active{background:var(--amber); color:#0B0E11}
+  .seg button:focus-visible{outline:2px solid var(--amber); outline-offset:-2px}
+  .chart-box{margin-top:10px; border:1px solid var(--border); border-radius:4px; background:#0E1216; padding:10px 8px 6px}
+  .chart-box svg{display:block; width:100%; height:auto}
+  .chart-empty{padding:28px 16px 30px; text-align:center}
+  .chart-empty .ep{font-size:34px; font-weight:700}
+  .chart-empty .et{color:var(--muted); font-size:13.5px; margin-top:8px}
+  .minmax{display:flex; justify-content:space-between; gap:10px; padding:6px 4px 2px; font-size:12px; color:var(--muted); flex-wrap:wrap}
+
+  .berita{
+    margin-top:14px; border:1px solid var(--border); border-radius:4px; background:var(--panel-2); padding:12px 14px;
+  }
+  .berita .blbl{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--muted)}
+  .berita .btext{margin-top:5px; font-size:14.5px; line-height:1.5}
+
+  /* ---------- Aktivitas ---------- */
+  .feed{display:flex; flex-direction:column}
+  .feed-row{
+    display:grid; grid-template-columns:86px minmax(0,1fr); gap:10px;
+    padding:10px 14px; border-bottom:1px solid var(--border); align-items:start;
+  }
+  .feed-row:last-child{border-bottom:0}
+  .feed-time{font-size:12px; color:var(--muted); padding-top:2px; white-space:nowrap}
+  .feed-teks{font-size:13.5px; line-height:1.5; word-break:break-word}
+  .badge{
+    display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em;
+    padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px;
+  }
+  .badge.beli{background:rgba(22,199,132,.14); color:var(--green); border:1px solid rgba(22,199,132,.35)}
+  .badge.jual{background:rgba(234,57,67,.12); color:var(--red); border:1px solid rgba(234,57,67,.35)}
+  .feed-empty{padding:18px 14px; color:var(--muted); font-size:13.5px}
+
+  /* ---------- Properti ---------- */
+  .prop-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:1px; background:var(--border)}
+  .prop-card{background:var(--panel); padding:14px}
+  .prop-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .prop-nama{font-weight:700; font-size:15px}
+  .prop-kode{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--amber)}
+  .prop-harga{font-size:20px; font-weight:700; margin-top:8px}
+  .prop-harga .rp{font-size:13px; color:var(--muted); font-weight:500}
+  .prop-sewa{margin-top:6px; font-size:13px; color:var(--muted)}
+  .prop-sewa b{color:var(--text); font-weight:600}
+  .prop-sewa .per{color:var(--muted-2)}
+  .prop-spark{margin-top:10px}
+  .prop-spark svg{display:block; width:100%; height:32px}
+
+  /* ---------- Dividen ---------- */
+  .dividen{margin-top:16px}
+  .div-rules{margin:0; font-size:14px; line-height:1.55}
+  .div-rules b{color:var(--amber); font-weight:600}
+  .div-list{display:flex; flex-direction:column; border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-top:12px}
+  .div-row{
+    display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:4px 14px; align-items:center;
+    padding:10px 12px; border-bottom:1px solid var(--border); background:var(--panel);
+  }
+  .div-row:last-child{border-bottom:0}
+  .div-main{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .div-kode{font-weight:800; letter-spacing:.03em}
+  .div-nama{color:var(--muted); font-size:13px; margin-left:6px}
+  .div-harga{font-size:15px; font-weight:600}
+  .div-persen{font-size:12.5px; color:var(--muted); white-space:nowrap}
+  .div-status{
+    font-size:10.5px; font-weight:800; letter-spacing:.05em; padding:2px 8px; border-radius:3px; white-space:nowrap;
+  }
+  .div-status.ok{background:rgba(22,199,132,.14); color:var(--green); border:1px solid rgba(22,199,132,.35)}
+  .div-status.no{background:transparent; color:var(--muted); border:1px solid var(--border-strong)}
+
+  .foot{
+    max-width:1180px; margin:0 auto; padding:4px 16px 28px;
+    color:var(--muted-2); font-size:12.5px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+  .foot code{font-family:var(--mono); color:var(--muted); background:var(--panel); border:1px solid var(--border); border-radius:3px; padding:1px 5px}
+
+  @media (max-width: 860px){
+    .layout{grid-template-columns:1fr}
+    .top-meta{text-align:left}
+    .topbar-inner{flex-direction:column; gap:8px}
+    .big-price{text-align:left}
+    .big-price .val{font-size:28px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .feed-row{grid-template-columns:74px minmax(0,1fr)}
+    .div-row{grid-template-columns:minmax(0,1fr) auto}
+    .div-status{grid-column:1 / -1; justify-self:start}
+    .div-persen{grid-column:1 / -1}
+    .wrap{padding:12px}
+    .tape-inner{gap:14px}
+  }
+  .nav-prop{ color:var(--amber); text-decoration:none; font-weight:600; font-size:13px; }
+  .nav-prop:hover{ text-decoration:underline; }
+  /* ---------- Menu hamburger ---------- */
+  .top-meta{position:relative}
+  .menu-btn{
+    background:var(--panel-2); color:var(--text); border:1px solid var(--border-strong);
+    border-radius:6px; font-size:17px; line-height:1; padding:7px 11px; cursor:pointer;
+  }
+  .menu-btn:hover{border-color:var(--amber)}
+  .menu-panel{
+    position:absolute; right:0; top:calc(100% + 8px); min-width:190px; z-index:50;
+    background:var(--panel-2); border:1px solid var(--border-strong); border-radius:8px;
+    box-shadow:0 12px 32px rgba(0,0,0,.5); padding:6px; display:none; text-align:left;
+  }
+  .menu-panel.open{display:block}
+  .menu-panel a{
+    display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:6px;
+    color:var(--text); text-decoration:none; font-size:14px; font-weight:600;
+  }
+  .menu-panel a:hover{background:var(--panel)}
+  .menu-panel a.aktif{color:var(--amber)}
+
+  .ob-wrap{ overflow-x:auto; }
+  table.ob{ width:100%; border-collapse:collapse; font-size:13px; }
+  table.ob th{ text-align:left; color:var(--muted); font-size:11px; letter-spacing:.08em; padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  table.ob td{ padding:7px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  table.ob th.r, table.ob td.r{ text-align:r
+  .layout{{grid-template-columns:minmax(0,1fr)}}
+  .backrow{{max-width:1180px;margin:0 auto;padding:14px 16px 0}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div>
+        <h1>BURSA DHIKS</h1>
+        <div class="brand-sub">Detail saham JAWA — harga per snapshot terakhir</div>
+      </div>
+    </div>
+    <div class="top-meta">
+      <div class="data-per">Data per <strong class="num" id="dataPer">—</strong> <span style="color:var(--muted)">WIB</span></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true">☰</button>
+      <nav class="menu-panel" id="menuPanel" aria-label="Menu halaman">
+        <a href="../saham" class="aktif">📈 Saham</a>
+        <a href="../berita">🗞️ Berita</a>
+        <a href="../properti">🏠 Properti</a>
+        <a href="../crypto">🪙 Crypto</a>
+        <a href="../kota.html">🏙️ Kota 3D</a>
+      </nav>
+    </div>
+  </div>
+  <div class="tape" aria-label="Ringkasan harga saham">
+    <div class="tape-inner" id="tape"></div>
+  </div>
+</header>
+
+<div class="backrow"><a class="nav-prop" href="../saham">← Balik ke semua saham</a></div>
+
+<div class="wrap">
+  <div class="layout">
+    <div class="stack">
+      <section class="panel" id="chartPanel" aria-label="Chart saham">
+        <div class="panel-body">
+          <div class="chart-head">
+            <div class="chart-title">
+              <div class="chart-kode" id="cKode">—</div>
+              <div class="chart-nama" id="cNama">—</div>
+              <div class="chart-owner" id="cOwner">—</div>
+            </div>
+            <div class="big-price">
+              <div class="val num" id="cPrice">—</div>
+              <div class="chg num" id="cChg">—</div>
+              <div class="vs" id="cVs">—</div>
+            </div>
+          </div>
+
+          <div class="stats" id="cStats"></div>
+
+          <div class="chart-tools">
+            <span class="ct-lbl">JENIS CHART</span>
+            <span class="seg" role="group" aria-label="Jenis chart">
+              <button type="button" id="modeGaris" class="active">GARIS</button>
+              <button type="button" id="modeCandle">CANDLE</button>
+            </span>
+          </div>
+
+          <div class="chart-tools">
+            <span class="ct-lbl">TIMEFRAME</span>
+            <span class="seg" role="group" aria-label="Timeframe chart">
+              <button type="button" id="tf1j">1 JAM</button>
+              <button type="button" id="tf3j">3 JAM</button>
+              <button type="button" id="tf1h">1 HARI</button>
+              <button type="button" id="tf7h" class="active">7 HARI</button>
+            </span>
+          </div>
+
+          <div class="chart-box" id="chartBox"></div>
+
+          <div class="berita" id="beritaBox" hidden>
+            <div class="blbl">BERITA TERAKHIR</div>
+            <div class="btext" id="beritaText"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Aktivitas saham ini">
+        <div class="panel-head">
+          <h2>AKTIVITAS JAWA</h2>
+          <span class="hint" id="feedCount"></span>
+        </div>
+        <div class="feed" id="feed"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" aria-label="Order book transaksi saham ini" style="margin-top:16px">
+    <div class="panel-head">
+      <h2>ORDER BOOK JAWA</h2>
+      <span class="hint">Jual-beli saham ini terakhir</span>
+    </div>
+    <div class="panel-body">
+      <div class="ob-wrap"><table class="ob">
+        <thead><tr><th>WAKTU</th><th>PEMAIN</th><th></th><th>SAHAM</th><th class="r">LEMBAR</th><th class="r">HARGA</th><th class="r">TOTAL</th></tr></thead>
+        <tbody id="obBody"></tbody>
+      </table></div>
+      <div class="feed-empty" id="obEmpty" hidden>Belum ada transaksi tercatat buat saham ini.</div>
+    </div>
+  </section>
+
+  <section class="panel dividen" aria-label="Dividen">
+    <div class="panel-head">
+      <h2>DIVIDEN</h2>
+      <span class="hint">Dibayar tiap Minggu</span>
+    </div>
+    <div class="panel-body">
+      <p class="div-rules">Saham yang harganya <b>1.000</b> ke atas bisa bagi dividen tiap <b>Minggu</b>. Persen dividennya ditentukan <b>CEO</b> masing-masing perusahaan, dananya diambil dari <b>kas bot</b>, dan besar bayarannya juga mempertimbangkan kinerja perusahaan.</p>
+      <div class="div-list" id="divList"></div>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  <span>Ketik <code>.saham</code> di grup buat snapshot terbaru</span>
+  <span><a class="nav-prop" href="../saham">← Semua saham</a></span>
+</footer>
+
+<script>
+function boot(S){
+  "use strict";
+  var saham = S.saham || [];
+  var properti = S.properti || [];
+  var aktivitas = S.aktivitas || [];
+  var updated = S.updated || Date.now();
+
+  function fmtNum(n, dec){
+    return new Intl.NumberFormat('id-ID',{minimumFractionDigits:dec||0, maximumFractionDigits:dec||0}).format(n);
+  }
+  function fmtPrice(n){ return fmtNum(Math.round(n)); }
+  function fmtPct(v){
+    var s = Math.abs(v).toFixed(1).replace('.', ',');
+    return (v > 0 ? '+' : v < 0 ? '−' : '') + s + '%';
+  }
+  function pctOf(s){
+    if (!s.prev) return 0;
+    return (s.harga - s.prev) / s.prev * 100;
+  }
+  function dirOf(v){ return v > 0.05 ? 'up' : v < -0.05 ? 'down' : 'flat'; }
+  function arrowOf(v){ return v > 0.05 ? '▲' : v < -0.05 ? '▼' : '●'; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function relTime(t){
+    var diff = Math.max(0, updated - t);
+    var sec = Math.floor(diff / 1000);
+    if (sec < 45) return 'baru saja';
+    var min = Math.floor(sec / 60);
+    if (min < 60) return min + ' mnt lalu';
+    var jam = Math.floor(min / 60);
+    if (jam < 24) return jam + ' jam lalu';
+    var hari = Math.floor(jam / 24);
+    return hari + ' hari lalu';
+  }
+
+  /* Header time — Asia/Jakarta */
+  try {
+    var tf = new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false });
+    document.getElementById('dataPer').textContent = tf.format(new Date(updated)).replace(/\./g, ':');
+  } catch(e) {
+    var d = new Date(updated);
+    document.getElementById('dataPer').textContent = d.toLocaleTimeString('id-ID');
+  }
+
+  /* Tape */
+  document.getElementById('tape').innerHTML = saham.map(function(s){
+    var p = pctOf(s), dir = dirOf(p);
+    return '<span class="tape-item"><span class="k">' + esc(s.kode) + '</span>' +
+      '<span class="num">' + fmtPrice(s.harga) + '</span>' +
+      '<span class="num ' + dir + '">' + arrowOf(p) + ' ' + fmtPct(p) + '</span></span>';
+  }).join('');
+
+  var selectedKode = 'JAWA';
+
+  function buildChartSVG(hist, harga){
+    var W = 640, H = 210, padL = 10, padR = 10, padT = 14, padB = 18;
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var prices = hist.map(function(h){ return h.p; });
+    prices.push(harga);
+    var minP = Math.min.apply(null, prices), maxP = Math.max.apply(null, prices);
+    if (maxP === minP) { maxP = minP + 1; }
+    var pad = (maxP - minP) * 0.12;
+    minP -= pad; maxP += pad;
+    var minT = hist[0].t, maxT = hist[hist.length - 1].t;
+    if (maxT === minT) maxT = minT + 1;
+    function X(t){ return padL + (t - minT) / (maxT - minT) * iw; }
+    function Y(p){ return padT + (maxP - p) / (maxP - minP) * ih; }
+    var pts = hist.map(function(h){ return X(h.t).toFixed(1) + ',' + Y(h.p).toFixed(1); });
+    var rising = hist[hist.length - 1].p >= hist[0].p;
+    var color = rising ? '#16C784' : '#EA3943';
+    var line = pts.join(' ');
+    var area = 'M' + pts[0].replace(',', ' ') +
+      pts.slice(1).map(function(pt){ var a = pt.split(','); return ' L' + a[0] + ' ' + a[1]; }).join('') +
+      ' L' + X(maxT).toFixed(1) + ' ' + (padT + ih) + ' L' + X(minT).toFixed(1) + ' ' + (padT + ih) + ' Z';
+    var dots = hist.map(function(h){
+      return '<circle cx="' + X(h.t).toFixed(1) + '" cy="' + Y(h.p).toFixed(1) + '" r="3.2" fill="#0E1216" stroke="' + color + '" stroke-width="2"/>';
+    }).join('');
+    /* gridlines */
+    var grid = '';
+    for (var i = 1; i <= 3; i++) {
+      var y = (padT + ih * i / 4).toFixed(1);
+      grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#1E242C" stroke-width="1"/>';
+    }
+    var rawMin = Math.min.apply(null, hist.map(function(h){ return h.p; }));
+    var rawMax = Math.max.apply(null, hist.map(function(h){ return h.p; }));
+    return {
+      svg: '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik harga">' +
+        grid +
+        '<path d="' + area + '" fill="' + color + '" opacity="0.09"/>' +
+        '<polyline points="' + line + '" fill="none" stroke="' + color + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' +
+        dots + '</svg>',
+      min: rawMin, max: rawMax,
+      note: hist.length + ' titik harga tercatat'
+    };
+  }
+
+  var chartMode = window.__cm || 'garis';
+  var chartTF = window.__tf || 7 * 24 * 3600 * 1000;
+  function histTF(hist){
+    if (!hist || hist.length < 2) return hist || [];
+    var batas = Date.now() - chartTF;
+    var out = hist.filter(function(h){ return h.t >= batas; });
+    if (out.length === 0) return hist.slice(-2);
+    var idx = hist.indexOf(out[0]);
+    if (idx > 0) out.unshift(hist[idx - 1]);
+    return out;
+  }
+
+  function buildCandlesSVG(hist){
+    var W = 640, H = 210, padL = 10, padR = 10, padT = 14, padB = 18;
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var n = Math.min(hist.length, 16);
+    var candles = [];
+    for (var i = 0; i < n; i++) {
+      var start = Math.floor(i * hist.length / n);
+      var end = Math.floor((i + 1) * hist.length / n);
+      if (end <= start) end = start + 1;
+      var slice = hist.slice(start, end);
+      var ps = slice.map(function(h){ return h.p; });
+      candles.push({
+        o: slice[0].p,
+        c: slice[slice.length - 1].p,
+        hi: Math.max.apply(null, ps),
+        lo: Math.min.apply(null, ps)
+      });
+    }
+    var minP = Math.min.apply(null, candles.map(function(cd){ return cd.lo; }));
+    var maxP = Math.max.apply(null, candles.map(function(cd){ return cd.hi; }));
+    var rawMin = minP, rawMax = maxP;
+    if (maxP === minP) { maxP = minP + 1; }
+    var pad = (maxP - minP) * 0.12;
+    minP -= pad; maxP += pad;
+    function Y(p){ return padT + (maxP - p) / (maxP - minP) * ih; }
+    var grid = '';
+    for (var g = 1; g <= 3; g++) {
+      var gy = (padT + ih * g / 4).toFixed(1);
+      grid += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#1E242C" stroke-width="1"/>';
+    }
+    var slot = iw / n;
+    var bw = Math.max(4, Math.min(22, slot * 0.6));
+    var body = candles.map(function(cd, i){
+      var cx = padL + slot * (i + 0.5);
+      var col = cd.c >= cd.o ? '#16C784' : '#EA3943';
+      var yTop = Math.min(Y(cd.o), Y(cd.c));
+      var hgt = Math.max(1.6, Math.abs(Y(cd.c) - Y(cd.o)));
+      return '<line x1="' + cx.toFixed(1) + '" y1="' + Y(cd.hi).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + Y(cd.lo).toFixed(1) + '" stroke="' + col + '" stroke-width="1.6"/>' +
+        '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" fill="' + col + '"/>';
+    }).join('');
+    return {
+      svg: '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik candlestick">' + grid + body + '</svg>',
+      min: rawMin, max: rawMax,
+      note: n + ' candle dari ' + hist.length + ' titik harga'
+    };
+  }
+
+  function sparklineSVG(hist){
+    var W = 200, H = 32, pad = 3;
+    var prices = hist.map(function(h){ return h.p; });
+    var minP = Math.min.apply(null, prices), maxP = Math.max.apply(null, prices);
+    if (maxP === minP) maxP = minP + 1;
+    var minT = hist[0].t, maxT = hist[hist.length - 1].t;
+    if (maxT === minT) maxT = minT + 1;
+    function X(t){ return pad + (t - minT) / (maxT - minT) * (W - pad * 2); }
+    function Y(p){ return pad + (maxP - p) / (maxP - minP) * (H - pad * 2); }
+    var pts = hist.map(function(h){ return X(h.t).toFixed(1) + ',' + Y(h.p).toFixed(1); }).join(' ');
+    var rising = hist[hist.length - 1].p >= hist[0].p;
+    var color = rising ? '#16C784' : '#EA3943';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  }
+
+
+  function renderChart(){
+    var s = saham.filter(function(x){ return x.kode === selectedKode; })[0];
+    if (!s) return;
+    var p = pctOf(s), dir = dirOf(p);
+    document.getElementById('cKode').textContent = s.kode;
+    document.getElementById('cNama').textContent = s.nama;
+    document.getElementById('cOwner').textContent = 'Pemilik: ' + s.owner;
+    document.getElementById('cPrice').textContent = fmtPrice(s.harga);
+    var chgEl = document.getElementById('cChg');
+    chgEl.textContent = arrowOf(p) + ' ' + fmtPct(p);
+    chgEl.className = 'chg num ' + dir;
+    document.getElementById('cVs').textContent = 'dari sebelumnya ' + fmtPrice(s.prev);
+
+    var hist = histTF(s.histori || []);
+    var statsHtml;
+    if (hist.length >= 2) {
+      var ps = hist.map(function(h){ return h.p; });
+      var lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+      var sesi = ((hist[hist.length-1].p - hist[0].p) / hist[0].p * 100);
+      statsHtml =
+        stat('TERENDAH', fmtPrice(lo), '') +
+        stat('TERTINGGI', fmtPrice(hi), '') +
+        stat('SEBELUMNYA', fmtPrice(s.prev), '') +
+        stat('GERAK SESI', fmtPct(sesi), dirOf(sesi)) +
+        stat('SUPPLY', fmtNum(s.supply || 3000000), '') +
+        stat('BEREDAR', fmtNum(s.beredar || 0, 2), '');
+    } else {
+      statsHtml =
+        stat('HARGA SEKARANG', fmtPrice(s.harga), '') +
+        stat('SEBELUMNYA', fmtPrice(s.prev), '') +
+        stat('PERUBAHAN', fmtPct(p), dir) +
+        stat('TITIK DATA', String(hist.length), '') +
+        stat('SUPPLY', fmtNum(s.supply || 3000000), '') +
+        stat('BEREDAR', fmtNum(s.beredar || 0, 2), '');
+    }
+    document.getElementById('cStats').innerHTML = statsHtml;
+
+    var box = document.getElementById('chartBox');
+    if (hist.length >= 2) {
+      var built = chartMode === 'candle' ? buildCandlesSVG(hist) : buildChartSVG(hist, s.harga);
+      box.innerHTML = built.svg +
+        '<div class="minmax"><span>Terendah <b class="num" style="color:var(--text)">' + fmtPrice(built.min) + '</b></span>' +
+        '<span>' + built.note + '</span>' +
+        '<span>Tertinggi <b class="num" style="color:var(--text)">' + fmtPrice(built.max) + '</b></span></div>';
+    } else {
+      box.innerHTML = '<div class="chart-empty"><div class="ep num">' + fmtPrice(s.harga) + '</div>' +
+        '<div class="et">Histori lagi dikumpulin — chart muncul setelah ada beberapa kali jual-beli.</div></div>';
+    }
+
+    var bBox = document.getElementById('beritaBox');
+    if (s.berita && s.berita.trim()) {
+      bBox.hidden = false;
+      document.getElementById('beritaText').textContent = s.berita;
+    } else {
+      bBox.hidden = true;
+    }
+  }
+  function stat(lbl, v, cls){
+    return '<div class="stat"><div class="lbl">' + esc(lbl) + '</div><div class="v num ' + (cls || '') + '">' + esc(v) + '</div></div>';
+  }
+
+
+  /* Aktivitas — khusus saham ini */
+  var feedEl = document.getElementById('feed');
+  var aktKode = aktivitas.filter(function(a){ return new RegExp('\\b' + selectedKode + '\\b').test(a.teks || ''); });
+  document.getElementById('feedCount').textContent = aktKode.length ? aktKode.length + ' aktivitas' : '';
+  if (!aktKode.length) {
+    feedEl.innerHTML = '<div class="feed-empty">Belum ada aktivitas tercatat buat saham ini.</div>';
+  } else {
+    feedEl.innerHTML = aktKode.map(function(a){
+      var badge = '';
+      if (/\bbeli\b/i.test(a.teks)) badge = '<span class="badge beli">BELI</span>';
+      else if (/\bjual\b/i.test(a.teks)) badge = '<span class="badge jual">JUAL</span>';
+      return '<div class="feed-row"><span class="feed-time num">' + esc(relTime(a.t)) + '</span>' +
+        '<span class="feed-teks">' + badge + esc(a.teks) + '</span></div>';
+    }).join('');
+  }
+
+  /* Order book — khusus saham ini */
+  var transaksi = (S.transaksi || []).filter(function(x){ return x.kode === selectedKode; });
+  var obBody = document.getElementById('obBody');
+  if (!transaksi.length) {
+    document.getElementById('obEmpty').hidden = false;
+  } else {
+    obBody.innerHTML = transaksi.map(function(x){
+      var beli = x.aksi === 'beli';
+      return '<tr>' +
+        '<td class="num" style="color:var(--muted)">' + esc(relTime(x.t)) + '</td>' +
+        '<td>' + esc(x.siapa) + '</td>' +
+        '<td><span class="badge ' + (beli ? 'beli' : 'jual') + '">' + (beli ? 'BELI' : 'JUAL') + '</span></td>' +
+        '<td><b>' + esc(x.kode) + '</b></td>' +
+        '<td class="r num">' + fmtNum(x.lembar, 2) + '</td>' +
+        '<td class="r num">' + fmtPrice(x.harga) + '</td>' +
+        '<td class="r num"><b>' + fmtPrice(x.total) + '</b></td></tr>';
+    }).join('');
+  }
+
+
+  /* Toggle jenis chart */
+  var btnGaris = document.getElementById('modeGaris');
+  var btnCandle = document.getElementById('modeCandle');
+  function setChartMode(m){
+    chartMode = m; window.__cm = m;
+    btnGaris.className = m === 'garis' ? 'active' : '';
+    btnCandle.className = m === 'candle' ? 'active' : '';
+    renderChart();
+  }
+  btnGaris.addEventListener('click', function(){ setChartMode('garis'); });
+  btnCandle.addEventListener('click', function(){ setChartMode('candle'); });
+
+  /* Toggle timeframe */
+  var tfBtns = { tf1j: 3600 * 1000, tf3j: 3 * 3600 * 1000, tf1h: 24 * 3600 * 1000, tf7h: 7 * 24 * 3600 * 1000 };
+  function setTF(id){
+    chartTF = tfBtns[id]; window.__tf = chartTF;
+    Object.keys(tfBtns).forEach(function(k){ document.getElementById(k).className = k === id ? 'active' : ''; });
+    renderChart();
+  }
+  Object.keys(tfBtns).forEach(function(k){ document.getElementById(k).addEventListener('click', function(){ setTF(k); }); });
+
+
+  /* Dividen — saham ini saja */
+  document.getElementById('divList').innerHTML = saham.filter(function(x){ return x.kode === selectedKode; }).map(function(s){
+    var ok = s.harga >= 1000;
+    return '<div class="div-row">' +
+      '<span class="div-main"><span class="div-kode">' + esc(s.kode) + '</span><span class="div-nama">' + esc(s.nama) + '</span></span>' +
+      '<span class="div-harga num">' + fmtPrice(s.harga) + '</span>' +
+      (ok
+        ? '<span class="div-persen">Persen: ditentukan CEO</span><span class="div-status ok">BISA DIVIDEN</span>'
+        : '<span class="div-persen">Persen: —</span><span class="div-status no">BELUM — DI BAWAH 1.000</span>') +
+      '</div>';
+  }).join('');
+
+  btnGaris.className = chartMode === 'garis' ? 'active' : '';
+  btnCandle.className = chartMode === 'candle' ? 'active' : '';
+  Object.keys(tfBtns).forEach(function(k){ document.getElementById(k).className = tfBtns[k] === chartTF ? 'active' : ''; });
+  renderChart();
+
+}
+</script>
+
+<script>
+(function(){
+  var upd = 0;
+  var lagi = false;
+  function muat(){
+    if (lagi) return;
+    lagi = true;
+    fetch('../data.js?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var j = t.replace(/^\s*var SNAPSHOT\s*=\s*/, '').replace(/;\s*$/, '');
+        var S = JSON.parse(j);
+        if (S && S.updated && S.updated !== upd) {
+          upd = S.updated;
+          window.SNAPSHOT = S;
+          boot(S);
+        }
+      })
+      .catch(function(){})
+      .then(function(){ lagi = false; });
+  }
+  muat();
+  setInterval(muat, 30000);
+  window.addEventListener('pageshow', muat);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) muat(); });
+})();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('menuBtn'), panel = document.getElementById('menuPanel');
+  btn.addEventListener('click', function(e){ e.stopPropagation(); panel.classList.toggle('open'); });
+  document.addEventListener('click', function(e){ if (!panel.contains(e.target)) panel.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') panel.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>
