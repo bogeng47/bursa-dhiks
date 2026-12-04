@@ -1,19 +1,13 @@
 var KOTA = {
-	"updated": 1796368593966,
+	"updated": 1796394587694,
+	"apiBase": "https://api.trycloudflare.com",
 	"toko": [
 		{
 			"kode": "SAWI",
 			"perusahaan": "sawit Lho ya",
 			"nama": "KAMIYA GROUP",
 			"owner": "6285932520697",
-			"rak": [
-				{
-					"id": "nasi-bungkus",
-					"nama": "Nasi Bungkus",
-					"harga": 10000,
-					"stok": 50
-				}
-			]
+			"rak": []
 		}
 	],
 	"harga": {
@@ -50,6 +44,15 @@ var KOTA = {
 				"KOS": 1
 			},
 			"totalNilai": 37854295
+		},
+		{
+			"jid": "6288210575589",
+			"nama": "mawas aja",
+			"bot": false,
+			"items": {
+				"KOS": 1
+			},
+			"totalNilai": 7532268
 		}
 	],
 	"listings": []
