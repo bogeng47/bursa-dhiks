@@ -188,6 +188,14 @@
       <div id="evList"><div class="kosong">Memuat data terbaru…</div></div>
     </section>
 
+    <section class="panel" aria-label="Berita pasar dan aktivitas">
+      <div class="panel-head">
+        <h2>BERITA PASAR &amp; AKTIVITAS</h2>
+        <span class="hint">Kabar terbaru dari lantai bursa</span>
+      </div>
+      <div id="newsList"><div class="kosong">Memuat data terbaru…</div></div>
+    </section>
+
   </div>
 </div>
 
@@ -288,6 +296,18 @@ function boot(S){
       st += '<div class="arah">🥩 <b>Staking aktif:</b> ' + esc(String(sel.staking.persen).replace('.', ',')) + '%/minggu • kunci ' + sel.staking.hari + ' hari • sumber: ' + esc(sel.staking.sumber) + '</div>';
     }
     if (sel.arah) st += '<div class="arah">' + esc(sel.arah) + '</div>';
+    /* Grafik harga */
+    if (sel.jenis !== 'stable') {
+      if (sel.histori && sel.histori.length >= 2) {
+        var hVals = sel.histori.map(function(p){ return p.p; });
+        var hMin = Math.min.apply(null, hVals), hMax = Math.max.apply(null, hVals);
+        st += '<div style="padding:12px 14px;border-top:1px solid var(--border)">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)"><span style="font-weight:700;letter-spacing:.06em">GRAFIK HARGA (PER JAM)</span><span class="num">min ' + fmtTok(hMin) + ' • maks ' + fmtTok(hMax) + '</span></div>' +
+          '<canvas id="tokChart" style="width:100%;height:130px;display:block;margin-top:6px"></canvas></div>';
+      } else {
+        st += '<div class="arah">📈 Grafik harga baru mulai direkam per jam — cek lagi nanti ya.</div>';
+      }
+    }
     /* Tokenomics donut */
     var tk = sel.tokenomics || [];
     if (tk.length) {
@@ -314,12 +334,50 @@ function boot(S){
         '<div class="legend">' + legend + '</div></div>';
     }
     detEl.innerHTML = st;
+    gambarChart(sel);
+  }
+
+  function gambarChart(t){
+    var cv = document.getElementById('tokChart');
+    if (!cv || !t.histori || t.histori.length < 2) return;
+    var pts = t.histori;
+    var W = cv.clientWidth || 600, H = 130;
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = W * dpr; cv.height = H * dpr;
+    var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    var vals = pts.map(function(p){ return p.p; });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (max - min < 1e-9) { max += 1; min -= 1; }
+    var pad = (max - min) * 0.12; max += pad; min -= pad;
+    var X = function(i){ return 6 + (W - 12) * i / (pts.length - 1); };
+    var Y = function(v){ return 8 + (H - 16) * (1 - (v - min) / (max - min)); };
+    var naik = vals[vals.length - 1] >= vals[0];
+    var col = naik ? '#16C784' : '#EA3943';
+    ctx.beginPath();
+    pts.forEach(function(p, i){ var x = X(i), y = Y(p.p); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.lineTo(X(pts.length - 1), H); ctx.lineTo(X(0), H); ctx.closePath();
+    var gr = ctx.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, naik ? 'rgba(22,199,132,.25)' : 'rgba(234,57,67,.25)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr; ctx.fill();
   }
 
   /* Event airdrop aktif */
   var evEl = document.getElementById('evList');
-  if (!events.length) {
-    evEl.innerHTML = '<div class="kosong">Belum ada event airdrop yang aktif. Owner token bisa bikin lewat <code>.crypto airdrop</code> di grup.</div>';
+  var jadwalHtml = '';
+  if (S.jadwalHolder) {
+    var jw = S.jadwalHolder;
+    var jtgl = '';
+    try { jtgl = new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }).format(new Date(jw.waktu)).replace(/\./g, ':'); } catch(e) { jtgl = ''; }
+    jadwalHtml = '<div class="ev-item" style="background:rgba(240,185,11,.07)">' +
+      '<div class="ev-top"><span class="kode-badge">⏳ TERJADWAL</span>' +
+      (jw.token ? '<span class="kode-badge">' + esc(jw.token) + '</span>' : '') +
+      '<span style="font-weight:700">🎁 Airdrop Holder</span></div>' +
+      '<div class="ev-teks">Buat pemegang saham <b style="color:var(--text)">' + esc((jw.kodeSaham || []).join(' & ')) + '</b> • ' + esc(jtgl) + ' WIB<br>⏰ Hitung mundur: <b class="num" style="color:var(--amber)" data-cd="' + jw.waktu + '">—</b></div></div>';
+  }
+  if (!events.length && !jadwalHtml) {
+    evEl.innerHTML = jadwalHtml + '<div class="kosong">Belum ada event airdrop yang aktif. Owner token bisa bikin lewat <code>.crypto airdrop</code> di grup.</div>';
   } else {
     evEl.innerHTML = events.map(function(e){
       var modeTxt = e.mode === 'fcfs' ? '⚡ FCFS — siapa cepat dia dapet' : e.mode === 'giveaway' ? '🎲 Giveaway — diundi pas tutup' : '📝 Task — ngerjain task, owner yang ACC';
@@ -330,6 +388,24 @@ function boot(S){
         '<span style="font-weight:700">' + esc(modeTxt) + '</span></div>' +
         '<div class="ev-teks">Hadiah <b style="color:var(--text)">' + fmtTok(e.perOrang) + ' ' + esc(e.kode) + '</b>/orang • sisa kuota <b style="color:var(--text)">' + e.sisa + '/' + e.kuota + '</b> • peserta ' + e.peserta + ' • ⏳ ' + sisaWaktu(e.deadline - updated) + '<br>Ikutan: <code>' + esc(cmd) + '</code></div></div>';
     }).join('');
+    evEl.innerHTML = jadwalHtml + evEl.innerHTML;
+  }
+
+  /* Berita pasar & aktivitas */
+  var nEl = document.getElementById('newsList');
+  if (nEl) {
+    var bb = S.beritaBesar || [], ak = S.aktivitas || [];
+    var nf = null;
+    try { nf = new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }); } catch(e) {}
+    var jam = function(t){ try { return nf.format(new Date(t)).replace(/\./g, ':'); } catch(e) { return ''; } };
+    var nh = '';
+    bb.forEach(function(b){
+      nh += '<div class="ev-item"><div class="ev-top">' + (b.kode ? '<span class="kode-badge">' + esc(b.kode) + '</span>' : '') + '<span style="font-weight:700">🗞️ Berita besar</span><span style="color:var(--muted);font-size:12px">' + jam(b.t) + '</span></div>' + '<div class="ev-teks">' + esc(b.teks) + (b.dampak ? ' <b class="' + (b.dampak >= 0 ? 'up' : 'down') + '">' + (b.dampak >= 0 ? '+' : '') + String(b.dampak).replace('.', ',') + '%</b>' : '') + '</div></div>';
+    });
+    ak.slice(0, 15).forEach(function(a){
+      nh += '<div class="ev-item"><div class="ev-teks">' + esc(a.teks) + ' <span style="color:var(--muted-2);font-size:12px">• ' + jam(a.t) + '</span></div></div>';
+    });
+    nEl.innerHTML = nh || '<div class="kosong">Belum ada berita.</div>';
   }
 }
 </script>
@@ -364,6 +440,25 @@ function boot(S){
 </script>
 
 <script>
+// Hitung mundur jadwal (elemen [data-cd] = timestamp target)
+(function(){
+  function teksCd(ms){
+    if (ms <= 0) return 'SUDAH WAKTUNYA 🎁';
+    var s = Math.floor(ms / 1000);
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600); s -= h * 3600;
+    var m = Math.floor(s / 60); s -= m * 60;
+    return (d ? d + ' hari ' : '') + h + ' jam ' + m + ' mnt ' + s + ' dtk';
+  }
+  function upd(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cd]'), function(el){
+      el.textContent = teksCd(parseInt(el.getAttribute('data-cd'), 10) - Date.now());
+    });
+  }
+  setInterval(upd, 1000);
+  upd();
+})();
+
 // Menu hamburger
 (function(){
   var btn = document.getElementById('menuBtn'), panel = document.getElementById('menuPanel');
