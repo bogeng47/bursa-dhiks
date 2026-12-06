@@ -302,10 +302,9 @@ function jalanV(x, wdt, zTengah, panjang) {
 	const garis = new THREE.Mesh(new THREE.PlaneGeometry(0.28, panjang), matGaris);
 	garis.rotation.x = -Math.PI / 2; garis.position.set(x, 0.04, zTengah); scene.add(garis);
 }
-jalan(-40, 6);
 jalan(56, 6);
-jalanV(-52, 6, 8, 104);
-jalanV(52, 6, 8, 104);
+jalanV(-52, 6, -2, 176);
+jalanV(52, 6, -2, 176);
 function lampuJalan(x, z) {
 	const g = new THREE.Group();
 	const tiang = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 4.6, 6), matTrunk);
@@ -317,8 +316,8 @@ function lampuJalan(x, z) {
 	g.position.set(x, 0, z); scene.add(g);
 }
 for (let x = -96; x <= 96; x += 24) { lampuJalan(x, 5.8); lampuJalan(x, 14.2); }
-for (let x = -96; x <= 96; x += 32) { lampuJalan(x, -36.4); lampuJalan(x, 52.4); }
-for (let z = -28; z <= 44; z += 24) { lampuJalan(-48.4, z); lampuJalan(48.4, z); }
+for (let x = -96; x <= 96; x += 32) { lampuJalan(x, 52.4); }
+for (let z = -76; z <= 44; z += 24) { lampuJalan(-48.4, z); lampuJalan(48.4, z); }
 
 // ---- tata kota: kawasan member + kawasan niaga (semua data asli, di atas kavling) ----
 const CELL = 17;
@@ -340,20 +339,24 @@ function tempatkan(unit, x, z, info) {
 	return unit;
 }
 
-// kawasan member: tiap pemilik satu baris cluster, bangunan per unit
+// kawasan member: tiap pemilik satu kawasan kavling (bangunan + tanah kosong aslinya), digambar berurutan ke utara.
+// Jalan utara digambar SETELAH kawasan terakhir — posisinya ngikutin data, jadi ga pernah ketimpa bangunan.
 let totalBangunan = 0, seedG = 11;
 const memberArea = [];
+let zCursor = -13;
 KOTA.owners.forEach((own, oi) => {
 	const warna = WARNA_PEMILIK[oi % WARNA_PEMILIK.length];
 	const units = [];
-	for (const [kode, n] of Object.entries(own.items)) for (let i = 0; i < n; i++) units.push(kode);
-	const perRow = Math.min(4, Math.max(1, units.length));
-	const rowZ = -14 - oi * 22;
+	for (const [kode, n] of Object.entries(own.items)) { if (kode === "TANAH") continue; for (let i = 0; i < n; i++) units.push(kode); }
+	const tanahKosong = own.items.TANAH || 0;
+	const perRow = 4;
+	const rowsNeed = Math.max(1, Math.ceil((units.length + tanahKosong) / perRow));
+	const rowZ = zCursor;
 	let cx = 0;
 	units.forEach((kode, i) => {
 		const col = i % perRow, baris = Math.floor(i / perRow);
 		const x = (col - (perRow - 1) / 2) * CELL;
-		const z = rowZ - baris * CELL;
+		const z = rowZ - baris * 18;
 		cx += x;
 		kavling(x, z, true);
 		tempatkan(bangunUnit(kode, seedG++), x, z, {
@@ -362,14 +365,14 @@ KOTA.owners.forEach((own, oi) => {
 		});
 		totalBangunan++;
 	});
-	const totalSlot = perRow * 2;
+	const totalSlot = units.length + tanahKosong;
 	for (let s = units.length; s < totalSlot; s++) {
 		const col = s % perRow, baris = Math.floor(s / perRow);
-		kavling((col - (perRow - 1) / 2) * CELL, rowZ - baris * CELL, false);
+		kavling((col - (perRow - 1) / 2) * CELL, rowZ - baris * 18, false);
 	}
-	if (units.length) {
-		cx /= units.length;
-		const lb = labelSprite(`${own.nama} — ${units.length} properti`, { color: "#" + warna.toString(16).padStart(6, "0") });
+	if (units.length || tanahKosong) {
+		cx /= Math.max(1, units.length);
+		const lb = labelSprite(tanahKosong > 0 ? `${own.nama} — ${units.length} bangunan • ${tanahKosong} tanah kosong` : `${own.nama} — ${units.length} properti`, { color: "#" + warna.toString(16).padStart(6, "0") });
 		lb.position.set(cx, 13.5, rowZ + 2);
 		grupKota.add(lb);
 		const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.35, 40), new THREE.MeshBasicMaterial({ color: warna, transparent: true, opacity: 0.0, side: THREE.DoubleSide }));
@@ -379,7 +382,12 @@ KOTA.owners.forEach((own, oi) => {
 		fokusMap[own.jid] = { x: cx, z: rowZ - 4, ring };
 		memberArea.push(own);
 	}
+	zCursor -= rowsNeed * 18 + 8;
 });
+// jalan utara — selalu di belakang kawasan member terakhir
+const jalanUtaraZ = zCursor - 12;
+jalan(jalanUtaraZ, 6);
+for (let x = -96; x <= 96; x += 32) lampuJalan(x, jalanUtaraZ + 3.6);
 
 // kawasan niaga: toko asli punya perusahaan member, berderet di selatan jalan utama
 const niagaZ = 34;
