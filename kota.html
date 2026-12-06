@@ -23,7 +23,6 @@
 	.mbtn { display: block; width: 100%; text-align: left; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07); color: var(--txt); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; font-size: 12.5px; }
 	.mbtn:hover { border-color: var(--line); background: rgba(255,180,84,.09); }
 	.mbtn small { display: block; color: var(--mut); font-size: 11px; margin-top: 2px; line-height: 1.4; }
-	.mbtn.showroom { border-style: dashed; }
 	#info { left: 14px; bottom: 14px; padding: 13px 16px; width: min(330px, calc(100vw - 28px)); display: none; }
 	#info h3 { font-size: 15px; }
 	#info h3 .a { color: var(--amber); }
@@ -56,7 +55,7 @@
 
 <div class="card" id="head">
 	<h1>🏙️ KOTA <span class="a">DHIKS</span> 3D</h1>
-	<p>Peta 3D properti member Hitori Bot — tiap bangunan = properti asli yang kepegang member di bot. Geser buat muter, scroll buat zoom, klik bangunan buat detail, klik 2x bangunan tempat tinggal buat masuk ke dalamnya.</p>
+	<p>Peta 3D Kota Dhiks — tiap bangunan = properti & toko asli yang kepegang member di bot, berdiri di atas kavling tanah kota. Petak gelap bertuliskan kavling kosong = tanah yang belum ada pemiliknya. Geser buat muter, scroll buat zoom, klik bangunan buat detail, klik 2x bangunan buat masuk ke dalamnya.</p>
 	<div class="stats">
 		<div><b id="stOwner">–</b>pemilik</div>
 		<div><b id="stBangunan">–</b>bangunan</div>
@@ -297,6 +296,16 @@ function jalan(z, wdt) {
 	garis.rotation.x = -Math.PI / 2; garis.position.set(0, 0.04, z); scene.add(garis);
 }
 jalan(10, 7);
+function jalanV(x, wdt, zTengah, panjang) {
+	const j = new THREE.Mesh(new THREE.PlaneGeometry(wdt, panjang), matJalan);
+	j.rotation.x = -Math.PI / 2; j.position.set(x, 0.02, zTengah); j.receiveShadow = true; scene.add(j);
+	const garis = new THREE.Mesh(new THREE.PlaneGeometry(0.28, panjang), matGaris);
+	garis.rotation.x = -Math.PI / 2; garis.position.set(x, 0.04, zTengah); scene.add(garis);
+}
+jalan(-40, 6);
+jalan(56, 6);
+jalanV(-52, 6, 8, 104);
+jalanV(52, 6, 8, 104);
 function lampuJalan(x, z) {
 	const g = new THREE.Group();
 	const tiang = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 4.6, 6), matTrunk);
@@ -308,13 +317,22 @@ function lampuJalan(x, z) {
 	g.position.set(x, 0, z); scene.add(g);
 }
 for (let x = -96; x <= 96; x += 24) { lampuJalan(x, 5.8); lampuJalan(x, 14.2); }
+for (let x = -96; x <= 96; x += 32) { lampuJalan(x, -36.4); lampuJalan(x, 52.4); }
+for (let z = -28; z <= 44; z += 24) { lampuJalan(-48.4, z); lampuJalan(48.4, z); }
 
-// ---- tata kota: kawasan member (data asli) + showroom (contoh tipe) ----
+// ---- tata kota: kawasan member + kawasan niaga (semua data asli, di atas kavling) ----
 const CELL = 17;
 const klikTarget = [];
 const fokusMap = {};
 const grupKota = new THREE.Group(); scene.add(grupKota);
 
+const matKavlingIsi = new THREE.MeshStandardMaterial({ color: 0x26334a, roughness: 1 });
+const matKavlingKosong = new THREE.MeshStandardMaterial({ color: 0x171f2c, roughness: 1 });
+function kavling(x, z, isi) {
+	const p = new THREE.Mesh(new THREE.PlaneGeometry(CELL - 2.5, CELL - 2.5), isi ? matKavlingIsi : matKavlingKosong);
+	p.rotation.x = -Math.PI / 2; p.position.set(x, 0.015, z); p.receiveShadow = true; grupKota.add(p);
+	if (!isi) { const lb = labelSprite("kavling kosong", { color: "#5d6b80", size: 26, bold: false }); lb.position.set(x, 2.4, z); grupKota.add(lb); }
+}
 function tempatkan(unit, x, z, info) {
 	unit.position.set(x, 0, z);
 	unit.traverse((o) => { if (o.isMesh) { o.userData.info = info; klikTarget.push(o); } });
@@ -337,12 +355,18 @@ KOTA.owners.forEach((own, oi) => {
 		const x = (col - (perRow - 1) / 2) * CELL;
 		const z = rowZ - baris * CELL;
 		cx += x;
+		kavling(x, z, true);
 		tempatkan(bangunUnit(kode, seedG++), x, z, {
 			judul: TIPE[kode].nama, pemilik: own.nama, kode, jid: own.jid,
 			nilai: KOTA.harga[kode] || 0, penghuni: KOTA.penghuni[kode] ?? 0, contoh: false,
 		});
 		totalBangunan++;
 	});
+	const totalSlot = perRow * 2;
+	for (let s = units.length; s < totalSlot; s++) {
+		const col = s % perRow, baris = Math.floor(s / perRow);
+		kavling((col - (perRow - 1) / 2) * CELL, rowZ - baris * CELL, false);
+	}
 	if (units.length) {
 		cx /= units.length;
 		const lb = labelSprite(`${own.nama} — ${units.length} properti`, { color: "#" + warna.toString(16).padStart(6, "0") });
@@ -357,20 +381,38 @@ KOTA.owners.forEach((own, oi) => {
 	}
 });
 
-// showroom: satu contoh tiap tipe (biar keliatan visi lengkapnya) — ditandai CONTOH
-const showZ = 34;
-Object.keys(TIPE).forEach((kode, i) => {
-	const x = (i - 4.5) * CELL;
-	tempatkan(bangunUnit(kode, 500 + i * 7), x, showZ, {
-		judul: TIPE[kode].nama + " (contoh)", pemilik: "Showroom — belum ada pemilik", kode,
-		nilai: KOTA.harga[kode] || 0, penghuni: KOTA.penghuni[kode] ?? 0, contoh: true,
+// kawasan niaga: toko asli punya perusahaan member, berderet di selatan jalan utama
+const niagaZ = 34;
+const tokoList = (typeof KOTA !== "undefined" && KOTA.toko) || [];
+const slotNiaga = Math.max(6, tokoList.length);
+for (let s = 0; s < slotNiaga; s++) {
+	const x = (s - (slotNiaga - 1) / 2) * CELL;
+	const t = tokoList[s];
+	kavling(x, niagaZ, !!t);
+	if (!t) continue;
+	tempatkan(bangunUnit("RUKO", 700 + s * 13), x, niagaZ, {
+		judul: "🏬 " + t.nama, pemilik: t.perusahaan + " (" + t.kode + ")", kode: "RUKO", jid: t.owner,
+		nilai: KOTA.harga.RUKO || 0, penghuni: 0, contoh: false, toko: true,
 	});
-});
-const lbShow = labelSprite("SHOWROOM — contoh semua tipe properti", { color: "#93a1b5", size: 40 });
-lbShow.position.set(0, 16, showZ + 4); grupKota.add(lbShow);
+	totalBangunan++;
+	const lbT = labelSprite(t.nama, { color: "#7ee2a8", size: 38 });
+	lbT.position.set(x, 10.5, niagaZ + 1); grupKota.add(lbT);
+	fokusMap["toko-" + t.kode] = { x, z: niagaZ };
+}
+if (tokoList.length) {
+	const lbN = labelSprite("KAWASAN NIAGA", { color: "#7ee2a8", size: 40 });
+	lbN.position.set(0, 15, niagaZ + 7); grupKota.add(lbN);
+}
 const lbMember = labelSprite("KAWASAN MEMBER", { color: "#ffb454", size: 40 });
 lbMember.position.set(0, 17, -8); grupKota.add(lbMember);
 for (let i = 0; i < 7; i++) { const p = pohon(); p.position.set(-100 + i * 33 + (i % 3) * 5, 0, 22 + (i % 2) * 3); p.scale.setScalar(1.3); grupKota.add(p); }
+// taman kota di barat — ruang terbukanya kota
+const taman = new THREE.Mesh(new THREE.PlaneGeometry(56, 34), new THREE.MeshStandardMaterial({ color: 0x14301e, roughness: 1 }));
+taman.rotation.x = -Math.PI / 2; taman.position.set(-84, 0.03, 34); taman.receiveShadow = true; grupKota.add(taman);
+const lbTaman = labelSprite("TAMAN KOTA", { color: "#8fce9f", size: 36 });
+lbTaman.position.set(-84, 9, 34); grupKota.add(lbTaman);
+for (let i = 0; i < 6; i++) { const p = pohon(); p.position.set(-104 + (i % 3) * 20, 0, 26 + Math.floor(i / 3) * 16); p.scale.setScalar(1.6); grupKota.add(p); }
+lampuJalan(-62, 22); lampuJalan(-62, 46); lampuJalan(-106, 22); lampuJalan(-106, 46);
 
 // ---- panel UI ----
 document.getElementById("stOwner").textContent = KOTA.owners.length;
@@ -389,16 +431,20 @@ for (const own of KOTA.owners) {
 	b.onclick = () => terbangKe(own.jid);
 	mlist.appendChild(b);
 }
-const bShow = document.createElement("button");
-bShow.className = "mbtn showroom";
-bShow.innerHTML = "🔍 <b>Showroom tipe properti</b><small>Contoh semua tipe bangunan — belum ada pemiliknya</small>";
-bShow.onclick = () => terbangKe("showroom");
-mlist.appendChild(bShow);
+for (const t of tokoList) {
+	const b = document.createElement("button");
+	b.className = "mbtn";
+	b.innerHTML = `🏬 <b></b><small></small>`;
+	b.querySelector("b").textContent = t.nama;
+	b.querySelector("small").textContent = t.perusahaan + " (" + t.kode + ") — toko member, klik buat terbang ke sana";
+	b.onclick = () => terbangKe("toko-" + t.kode);
+	mlist.appendChild(b);
+}
 
 // ---- terbang ke lokasi ----
 let anim = null;
 function terbangKe(key) {
-	const f = key === "showroom" ? { x: 0, z: showZ } : fokusMap[key];
+	const f = fokusMap[key];
 	if (!f) return;
 	anim = {
 		t: 0,
@@ -437,7 +483,7 @@ renderer.domElement.addEventListener("pointerup", (e) => {
 		`<tr><td>Pemilik</td><td>${inf.pemilik}</td></tr>` +
 		`<tr><td>Nilai pasar</td><td>Rp${fmt(inf.nilai)}</td></tr>` +
 		`<tr><td>Penghuni NPC</td><td>${inf.penghuni} orang</td></tr>` +
-		(inf.contoh ? `<tr><td>Status</td><td>Contoh — belum ada yang punya</td></tr>` : `<tr><td>Status</td><td>Properti asli member ✅</td></tr>`);
+		(inf.toko ? `<tr><td>Status</td><td>Toko asli member ✅ — klik 2x buat masuk & belanja</td></tr>` : `<tr><td>Status</td><td>Properti asli member ✅</td></tr>`);
 	infoBox.style.display = "block";
 	infoKlik = inf;
 	document.getElementById("btnMasuk").style.display = BISA_MASUK.includes(inf.kode) ? "block" : "none";
@@ -659,9 +705,9 @@ renderer.domElement.addEventListener("dblclick", (e) => {
 document.getElementById("btnMasuk").onclick = () => masukBangunan(infoKlik);
 
 // ---- AKSI INTERIOR (perintah Dhika 2026-12-04): interior bisa DIPAKE beneran ----
-// Klik kompor -> panel masak; klik kasur -> panel tidur. Tombolnya lompat ke WhatsApp bot
-// (perintah .masak/.tidur/.istirahat udah keisi) — jadi aksinya jalan di web & di WA.
-const BOTWA = "6287864296057";
+// Klik kompor -> panel masak; klik kasur -> panel tidur; klik rak/kasir -> panel toko.
+// [UPDATE 2026-12-04 malam] Tombolnya sekarang jalan LANGSUNG di web (perintah Dhika: JANGAN redirect ke WA).
+// Web manggil API bot pake token personal (ambil dari bot WA: .weblogin, link dikirim ke DM, dibuka sekali).
 const RESEP_WEB = [
 	["nasi-goreng", "Nasi Goreng Spesial", 60, "Beras ×1, Telur ×2, Minyak ×1, Kecap ×1, Bumbu ×1"],
 	["mie-goreng", "Mie Goreng Telur", 45, "Mie ×2, Telur ×1, Kecap ×1"],
@@ -671,7 +717,14 @@ const RESEP_WEB = [
 ];
 let aksiTargets = [];
 const aksiPanel = document.getElementById("aksiPanel"), aksiJudul = document.getElementById("aksiJudul"), aksiIsi = document.getElementById("aksiIsi");
-function linkWA(teks) { return "https://wa.me/" + BOTWA + "?text=" + encodeURIComponent(teks); }
+let TOKEN = "";
+try { TOKEN = localStorage.getItem("kotaToken") || ""; } catch (e) {}
+try {
+	const h = new URLSearchParams(location.hash.slice(1));
+	const k = h.get("k");
+	if (k) { TOKEN = k; try { localStorage.setItem("kotaToken", k); } catch (e) {} history.replaceState(null, "", location.pathname + location.search); }
+} catch (e) {}
+// Transport aksi: jembatan ntfy.sh — bot nyambung KELUAR ke ntfy, web juga; token ga pernah jadi isi pesan (topik = hash token).
 function tutupAksi() { aksiPanel.style.display = "none"; }
 function kepalaAksi(judul, sub) {
 	aksiJudul.innerHTML = "";
@@ -686,21 +739,57 @@ function kepalaAksi(judul, sub) {
 	aksiJudul.appendChild(t); aksiJudul.appendChild(s);
 	aksiIsi.innerHTML = "";
 }
-function tombolAksi(html, teksWA) {
+function infoAksi(teks, ok) {
+	const d = document.createElement("div");
+	d.style.cssText = "margin:8px 0;padding:9px 10px;border-radius:10px;font-size:13px;line-height:1.45;background:var(--panel);border:1px solid " + (ok === false ? "#e05555" : "var(--line)") + ";color:var(--txt)";
+	d.textContent = teks;
+	aksiIsi.prepend(d);
+}
+async function sha256hex(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join(""); }
+async function panggilAksi(payload, btn) {
+	if (!TOKEN) { infoAksi("🔐 Lu belum login web. Chat bot di WA pake perintah .weblogin — link loginnya dikirim ke DM lu. Buka link itu sekali, abis itu tombol di sini langsung jalan.", false); return; }
+	const old = btn ? btn.innerHTML : "";
+	if (btn) { btn.disabled = true; btn.innerHTML = "⏳ Proses..."; }
+	let j = null;
+	try {
+		const reqTopic = "htk-req-" + (await sha256hex(TOKEN)).slice(0, 32);
+		const resTopic = "htk-res-" + Math.random().toString(36).slice(2, 14) + Date.now().toString(36);
+		j = await new Promise((resolve) => {
+			let done = false;
+			const es = new EventSource("https://ntfy.sh/" + resTopic + "/sse");
+			const to = setTimeout(() => { if (!done) { done = true; try { es.close(); } catch (e) {} resolve(null); } }, 20000);
+			es.onmessage = (ev) => {
+				try {
+					const m = JSON.parse(ev.data);
+					if (m.event !== "message" || !m.message) return;
+					const parsed = JSON.parse(m.message);
+					if (!done) { done = true; clearTimeout(to); try { es.close(); } catch (e) {} resolve(parsed); }
+				} catch (e) {}
+			};
+			fetch("https://ntfy.sh/" + reqTopic, { method: "POST", body: JSON.stringify(Object.assign({ res: resTopic }, payload)) }).catch(() => {});
+		});
+	} catch (e) {}
+	if (j) {
+		infoAksi((j.ok ? "✅ " : "⚠️ ") + (j.pesan || "—"), j.ok);
+		if (j.state) infoAksi("⚡ Energi: " + j.state.energi + "/" + j.state.maks + " • 💰 Uang: Rp" + Math.floor(j.state.uang || 0).toLocaleString("id-ID"), true);
+	} else infoAksi("⚠️ Server bot ga jawab (mungkin bot lagi restart) — coba lagi sebentar.", false);
+	if (btn) { btn.disabled = false; btn.innerHTML = old; }
+}
+function tombolAksi(html, payload) {
 	const b = document.createElement("button");
 	b.className = "abtn"; b.innerHTML = html;
-	b.onclick = () => { location.href = linkWA(teksWA); };
+	b.onclick = () => panggilAksi(payload, b);
 	aksiIsi.appendChild(b);
 }
 function bukaPanelMasak() {
-	kepalaAksi("🍳 Masak di Dapur", "Tap resepnya — lompat ke WA bot, perintahnya udah keisi tinggal kirim. Bahan dari .toko, masak di rumah bebas pajak.");
-	for (const [id, nama, en, bahan] of RESEP_WEB) tombolAksi("👨‍🍳 <b>" + nama + "</b> ⚡+" + en + "<br><span style='color:var(--mut);font-size:11.5px'>" + bahan + "</span>", ".masak " + id);
+	kepalaAksi("🍳 Masak di Dapur", "Tap resepnya — langsung dimasak dari web. Bahan dari tas barang lu (belanja di toko), masak di rumah bebas pajak.");
+	for (const [id, nama, en, bahan] of RESEP_WEB) tombolAksi("👨‍🍳 <b>" + nama + "</b> ⚡+" + en + "<br><span style='color:var(--mut);font-size:11.5px'>" + bahan + "</span>", { aksi: "masak", resep: id });
 	aksiPanel.style.display = "block";
 }
 function bukaPanelTidur() {
-	kepalaAksi("🛏️ Tidur & Istirahat", "Pulihin energi di tempat tinggal lu. Tap pilihannya — lompat ke WA bot, perintahnya udah keisi tinggal kirim.");
-	tombolAksi("😴 <b>Tidur</b> — energi FULL<br><span style='color:var(--mut);font-size:11.5px'>Cooldown 6 jam. Syarat: lagi tinggal/sewa tempat tinggal.</span>", ".tidur");
-	tombolAksi("🛋️ <b>Istirahat</b> — +35 energi<br><span style='color:var(--mut);font-size:11.5px'>Rehat bentar, cooldown 1 jam.</span>", ".istirahat");
+	kepalaAksi("🛏️ Tidur & Istirahat", "Pulihin energi di tempat tinggal lu — langsung dari web, ga usah ke WA.");
+	tombolAksi("😴 <b>Tidur</b> — energi FULL<br><span style='color:var(--mut);font-size:11.5px'>Cooldown 6 jam. Syarat: lagi tinggal/sewa tempat tinggal.</span>", { aksi: "tidur" });
+	tombolAksi("🛋️ <b>Istirahat</b> — +35 energi<br><span style='color:var(--mut);font-size:11.5px'>Rehat bentar, cooldown 1 jam.</span>", { aksi: "istirahat" });
 	aksiPanel.style.display = "block";
 }
 chipMasak.style.cursor = "pointer";
@@ -717,13 +806,13 @@ function bukaPanelToko(inf) {
 		h.textContent = label;
 		aksiIsi.appendChild(h);
 		if (!t.rak.length) { const k = document.createElement("div"); k.style.cssText = "margin-top:4px;font-size:12.5px"; k.textContent = "Rak masih kosong."; aksiIsi.appendChild(k); }
-		for (const r of t.rak) tombolAksi("🛒 <b>" + r.nama + "</b> — " + fmtRp(r.harga) + "<br><span style='color:var(--mut);font-size:11.5px'>Stok " + r.stok + " • di " + t.nama + " (" + t.kode + ")</span>", ".toko beli " + t.kode + " " + r.id);
+		for (const r of t.rak) tombolAksi("🛒 <b>" + r.nama + "</b> — " + fmtRp(r.harga) + "<br><span style='color:var(--mut);font-size:11.5px'>Stok " + r.stok + " • di " + t.nama + " (" + t.kode + ")</span>", { aksi: "toko", kode: t.kode, barang: r.id, qty: 1 });
 	};
-	kepalaAksi("🛒 Toko & Supermarket", "Tap barangnya — lompat ke WA bot buat beli (transaksinya jalan di bot, barang masuk ke .barang lu).");
+	kepalaAksi("🛒 Toko & Supermarket", "Tap barangnya — langsung kebeli dari web, barang masuk ke tas barang lu.");
 	if (punya.length) for (const t of punya) gambar(t, "🏬 " + t.nama + " — toko punya pemilik bangunan ini:");
 	else { const d = document.createElement("div"); d.style.cssText = "margin-top:6px;font-size:12.5px"; d.textContent = "Pemilik bangunan ini belum buka toko."; aksiIsi.appendChild(d); }
 	if (lain.length) for (const t of lain) gambar(t, "🏬 " + t.nama + " (" + t.perusahaan + "):");
-	if (!semua.length) { const d = document.createElement("div"); d.style.cssText = "margin-top:6px;font-size:12.5px"; d.textContent = "Belum ada toko yang buka. CEO bisa buka lewat: .perusahaan toko buka <nama>"; aksiIsi.appendChild(d); }
+	if (!semua.length) { const d = document.createElement("div"); d.style.cssText = "margin-top:6px;font-size:12.5px"; d.textContent = "Belum ada toko yang buka. CEO bisa buka lewat WA: .perusahaan toko buka <nama>"; aksiIsi.appendChild(d); }
 	aksiPanel.style.display = "block";
 }
 // ---- loop ----
