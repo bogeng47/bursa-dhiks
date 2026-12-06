@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796562520923,
+	"updated": 1796572243558,
 	"apiBase": "",
 	"toko": [
 		{
@@ -17,29 +17,61 @@ var KOTA = {
 			"rak": []
 		}
 	],
+	"pabrik": [
+		{
+			"kode": "PWSM",
+			"perusahaan": "PWS Maju Sejahtera Tbk.",
+			"owner": "6288210575589",
+			"jenis": "teknologi"
+		},
+		{
+			"kode": "JAWA",
+			"perusahaan": "PT Jawanis Tbk",
+			"owner": "6287864296057",
+			"jenis": "berat"
+		},
+		{
+			"kode": "JAWA",
+			"perusahaan": "PT Jawanis Tbk",
+			"owner": "6287864296057",
+			"jenis": "teknologi"
+		},
+		{
+			"kode": "RBX",
+			"perusahaan": "Roblox Crop",
+			"owner": "628871074057",
+			"jenis": "makanan"
+		},
+		{
+			"kode": "TELC",
+			"perusahaan": "Tel Aviv Corporation",
+			"owner": "6288210575589",
+			"jenis": "makanan"
+		}
+	],
 	"harga": {
-		"TANAH": 204167167,
-		"KONTRAKAN": 15273287,
-		"KOS": 7628765,
-		"RUKO": 50261074,
-		"APARTEMEN": 125009145,
-		"KOSPREM": 328304681,
-		"RUKOPREM": 582239079,
-		"APARTPREM": 1597235947,
-		"KANTOR": 5127417152,
-		"RUMAH": 252031362
+		"TANAH": 204116398,
+		"KONTRAKAN": 15331058,
+		"KOS": 7628490,
+		"RUKO": 50443889,
+		"APARTEMEN": 124866605,
+		"KOSPREM": 329492485,
+		"RUKOPREM": 582698162,
+		"APARTPREM": 1594313361,
+		"KANTOR": 5139966869,
+		"RUMAH": 252437605
 	},
 	"penghuni": {
 		"TANAH": 0,
-		"KONTRAKAN": 3,
-		"KOS": 4,
+		"KONTRAKAN": 2,
+		"KOS": 5,
 		"RUKO": 4,
 		"APARTEMEN": 10,
-		"KOSPREM": 2,
-		"RUKOPREM": 2,
-		"APARTPREM": 4,
+		"KOSPREM": 3,
+		"RUKOPREM": 1,
+		"APARTPREM": 3,
 		"KANTOR": 0,
-		"RUMAH": 3
+		"RUMAH": 2
 	},
 	"owners": [
 		{
@@ -49,7 +81,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 7628765
+			"totalNilai": 7628490
 		},
 		{
 			"jid": "628982005656",
@@ -58,7 +90,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 7628765
+			"totalNilai": 7628490
 		}
 	],
 	"listings": []
