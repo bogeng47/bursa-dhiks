@@ -284,6 +284,31 @@ function bangunUnit(kode, seed) {
 	return g;
 }
 
+// ---- pabrik: gedung industri (badan lebar + cerobong + silo, aksen warna per jenis) ----
+const PABRIK_WARNA = { makanan: 0xd97b2f, berat: 0xa04a5a, teknologi: 0x2f8fae };
+function bangunPabrik(jenis) {
+	const g = new THREE.Group();
+	const pad = new THREE.Mesh(new THREE.BoxGeometry(13, 0.35, 13), matPad);
+	pad.position.y = 0.17; pad.receiveShadow = true; g.add(pad);
+	const warna = PABRIK_WARNA[jenis] || 0x777777;
+	const body = new THREE.Mesh(new THREE.BoxGeometry(11, 4.6, 9), new THREE.MeshStandardMaterial({ color: 0x59636f, roughness: 0.9 }));
+	body.position.y = 0.35 + 2.3; body.castShadow = true; body.receiveShadow = true; g.add(body);
+	const stripe = new THREE.Mesh(new THREE.BoxGeometry(11.12, 1.1, 9.12), new THREE.MeshStandardMaterial({ color: warna, roughness: 0.7 }));
+	stripe.position.y = 0.35 + 3.85; g.add(stripe);
+	const cerobong = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.78, 5.6, 10), new THREE.MeshStandardMaterial({ color: 0x3d454f, roughness: 0.85 }));
+	cerobong.position.set(-3.6, 0.35 + 4.6 + 2.2, -2); cerobong.castShadow = true; g.add(cerobong);
+	const bibir = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.74, 0.5, 10), new THREE.MeshStandardMaterial({ color: warna, roughness: 0.7 }));
+	bibir.position.set(-3.6, 0.35 + 4.6 + 4.95, -2); g.add(bibir);
+	const siloMat = new THREE.MeshStandardMaterial({ color: 0x9aa5b1, roughness: 0.5, metalness: 0.35 });
+	const silo = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 6.4, 12), siloMat);
+	silo.position.set(3.9, 0.35 + 3.2, -2.4); silo.castShadow = true; g.add(silo);
+	const siloTop = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), siloMat);
+	siloTop.position.set(3.9, 0.35 + 6.4, -2.4); g.add(siloTop);
+	const pintu = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3, 0.18), new THREE.MeshStandardMaterial({ color: 0x2c333c, roughness: 0.8 }));
+	pintu.position.set(0.6, 0.35 + 1.5, 4.56); g.add(pintu);
+	return g;
+}
+
 // ---- tanah kota + jalan ----
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(560, 560), new THREE.MeshStandardMaterial({ color: 0x11161f, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -411,6 +436,32 @@ if (tokoList.length) {
 	const lbN = labelSprite("KAWASAN NIAGA", { color: "#7ee2a8", size: 40 });
 	lbN.position.set(0, 15, niagaZ + 7); grupKota.add(lbN);
 }
+// kawasan industri: pabrik asli punya perusahaan, di selatan kawasan niaga
+const industriZ = 76;
+jalan(66, 6);
+for (let x = -96; x <= 96; x += 32) lampuJalan(x, 62.4);
+const pabrikList = (typeof KOTA !== "undefined" && KOTA.pabrik) || [];
+const JENIS_NAMA = { makanan: "Makanan", berat: "Berat", teknologi: "Teknologi" };
+const JENIS_WARNA_LB = { makanan: "#ffb454", berat: "#ff8fa3", teknologi: "#4dd0e1" };
+const slotIndustri = Math.max(6, pabrikList.length);
+for (let s = 0; s < slotIndustri; s++) {
+	const x = (s - (slotIndustri - 1) / 2) * CELL;
+	const pf = pabrikList[s];
+	kavling(x, industriZ, !!pf);
+	if (!pf) continue;
+	tempatkan(bangunPabrik(pf.jenis), x, industriZ, {
+		judul: "🏭 Pabrik " + (JENIS_NAMA[pf.jenis] || pf.jenis), pemilik: pf.perusahaan + " (" + pf.kode + ")", kode: "PABRIK", jid: pf.owner,
+		nilai: 50000000, penghuni: 0, contoh: false, pabrik: true,
+	});
+	totalBangunan++;
+	const lbP = labelSprite(pf.kode + " • " + (JENIS_NAMA[pf.jenis] || pf.jenis), { color: JENIS_WARNA_LB[pf.jenis] || "#ffa94d", size: 38 });
+	lbP.position.set(x, 11.5, industriZ + 1); grupKota.add(lbP);
+	fokusMap["pabrik-" + pf.kode + "-" + s] = { x, z: industriZ };
+}
+if (pabrikList.length) {
+	const lbI = labelSprite("KAWASAN INDUSTRI", { color: "#ffa94d", size: 40 });
+	lbI.position.set(0, 16, industriZ + 7); grupKota.add(lbI);
+}
 const lbMember = labelSprite("KAWASAN MEMBER", { color: "#ffb454", size: 40 });
 lbMember.position.set(0, 17, -8); grupKota.add(lbMember);
 for (let i = 0; i < 7; i++) { const p = pohon(); p.position.set(-100 + i * 33 + (i % 3) * 5, 0, 22 + (i % 2) * 3); p.scale.setScalar(1.3); grupKota.add(p); }
@@ -446,6 +497,17 @@ for (const t of tokoList) {
 	b.querySelector("b").textContent = t.nama;
 	b.querySelector("small").textContent = t.perusahaan + " (" + t.kode + ") — toko member, klik buat terbang ke sana";
 	b.onclick = () => terbangKe("toko-" + t.kode);
+	mlist.appendChild(b);
+}
+
+for (let s = 0; s < pabrikList.length; s++) {
+	const pf = pabrikList[s];
+	const b = document.createElement("button");
+	b.className = "mbtn";
+	b.innerHTML = `🏭 <b></b><small></small>`;
+	b.querySelector("b").textContent = "Pabrik " + pf.kode;
+	b.querySelector("small").textContent = pf.perusahaan + " — pabrik " + (JENIS_NAMA[pf.jenis] || pf.jenis) + ", klik buat terbang ke sana";
+	b.onclick = () => terbangKe("pabrik-" + pf.kode + "-" + s);
 	mlist.appendChild(b);
 }
 
@@ -491,7 +553,7 @@ renderer.domElement.addEventListener("pointerup", (e) => {
 		`<tr><td>Pemilik</td><td>${inf.pemilik}</td></tr>` +
 		`<tr><td>Nilai pasar</td><td>Rp${fmt(inf.nilai)}</td></tr>` +
 		`<tr><td>Penghuni NPC</td><td>${inf.penghuni} orang</td></tr>` +
-		(inf.toko ? `<tr><td>Status</td><td>Toko asli member ✅ — klik 2x buat masuk & belanja</td></tr>` : `<tr><td>Status</td><td>Properti asli member ✅</td></tr>`);
+		(inf.toko ? `<tr><td>Status</td><td>Toko asli member ✅ — klik 2x buat masuk & belanja</td></tr>` : inf.pabrik ? `<tr><td>Status</td><td>Pabrik asli perusahaan member ✅ — produksinya jalan di bot</td></tr>` : `<tr><td>Status</td><td>Properti asli member ✅</td></tr>`);
 	infoBox.style.display = "block";
 	infoKlik = inf;
 	document.getElementById("btnMasuk").style.display = BISA_MASUK.includes(inf.kode) ? "block" : "none";
