@@ -333,6 +333,20 @@ function boot(S){
         '<text x="80" y="94" text-anchor="middle" fill="#848E9C" font-size="10">TOKENOMICS</text></svg>' +
         '<div class="legend">' + legend + '</div></div>';
     }
+    /* Holder terbesar */
+    var hd = sel.holders || [];
+    if (hd.length) {
+      var hrows = '';
+      hd.forEach(function(h, i){
+        var pc = sel.beredar > 0 ? (h.jumlah / sel.beredar * 100) : 0;
+        hrows += '<div class="leg-row"><span class="nm">' + (i + 1) + '. ' + esc(h.nama) + '</span>' +
+          '<span class="num">' + fmtTok(h.jumlah) + ' ' + esc(sel.kode) + '</span>' +
+          '<span class="sisa num">' + esc(pc.toFixed(2).replace('.', ',')) + '% beredar</span></div>';
+      });
+      st += '<div style="padding:12px 14px;border-top:1px solid var(--border)">' +
+        '<div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:6px">\u{1F451} HOLDER TERBESAR</div>' +
+        '<div class="legend">' + hrows + '</div></div>';
+    }
     detEl.innerHTML = st;
     gambarChart(sel);
   }
