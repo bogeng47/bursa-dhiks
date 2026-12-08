@@ -303,9 +303,9 @@
   function refreshWeb(){
     if (!WEB.token) { renderModeNote(); return; }
     webFetch("/api/me").then(function(j){
-      if (j && j.ok) { WEB.me = j; WEB.aktif = true; }
+      if (j && j.ok) { WEB.me = j; WEB.aktif = true; if (j.harga) { for (var kH in j.harga) if (pairs[kH]) pairs[kH].harga = j.harga[kH]; } }
       else { WEB.aktif = false; }
-      renderModeNote(); renderAkun(); renderPosisi(); renderRiwayat();
+      renderModeNote(); renderAll();
     }).catch(function(e){
       if (String(e && e.message) === "401") {
         WEB.token = null; WEB.me = null; WEB.aktif = false;
@@ -723,6 +723,8 @@
   setInterval(refreshData, 30000);
   // kalo lagi offline (tunnel mati), coba nyambung lagi tiap 15 detik — data.js bawa alamat tunnel yang baru
   setInterval(function(){ if (WEB.token && !WEB.aktif) refreshData(); }, 15000);
+  // mode ASLI: tarik harga + posisi live dari jembatan tiap 5 detik (snapshot data.js cuma 1 menit)
+  setInterval(function(){ if (WEB.aktif) refreshWeb(); }, 5000);
 })();
 </script>
 </body>
