@@ -30,6 +30,8 @@
   .brand-sub{color:var(--muted); font-size:13px; margin-top:3px}
   .top-meta{text-align:right; flex:none; position:relative}
   .data-per{font-size:13px; color:var(--muted)}
+  .saldo-pill{display:inline-block; margin-top:7px; background:rgba(22,199,132,.1); border:1px solid rgba(22,199,132,.45); color:var(--text); border-radius:999px; padding:5px 13px; font-size:13.5px}
+  .saldo-pill b{color:var(--green)}
   .menu-btn{background:var(--panel-2); color:var(--text); border:1px solid var(--border-strong); border-radius:6px; font-size:17px; line-height:1; padding:7px 11px; cursor:pointer; margin-top:6px}
   .menu-btn:hover{border-color:var(--amber)}
   .menu-panel{position:absolute; right:0; top:calc(100% + 8px); min-width:190px; z-index:60; background:var(--panel-2); border:1px solid var(--border-strong); border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,.5); padding:6px; display:none; text-align:left}
@@ -158,6 +160,7 @@
     </div>
     <div class="top-meta">
       <div class="data-per">Data per <strong class="num" id="dataPer">—</strong> <span style="color:var(--muted)">WIB</span> • refresh otomatis 30 dtk</div>
+      <div><span class="saldo-pill">💰 Saldo bebas: <b class="num" id="akSaldoTop">—</b></span></div>
       <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
       <nav class="menu-panel" id="menuPanel" aria-label="Menu halaman">
         <a href="saham">📈 Saham</a>
@@ -553,10 +556,12 @@
       var wMargin = wPos.reduce(function(s, x){ return s + x.margin; }, 0);
       var wEq = WEB.me.saldo + wPos.reduce(function(s, x){ return s + x.margin + x.pnl; }, 0);
       document.getElementById("akSaldo").textContent = fmtRp(WEB.me.saldo);
+      document.getElementById("akSaldoTop").textContent = fmtRp(WEB.me.saldo);
       document.getElementById("akMargin").textContent = fmtRp(wMargin);
       document.getElementById("akEquity").textContent = fmtRp(wEq);
     } else {
       document.getElementById("akSaldo").textContent = "—";
+      document.getElementById("akSaldoTop").textContent = "—";
       document.getElementById("akMargin").textContent = "—";
       document.getElementById("akEquity").textContent = "—";
     }
