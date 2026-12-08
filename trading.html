@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Trading Futures — Bursa Dhiks</title>
+<style>
+  :root{
+    --bg:#0B0E11; --panel:#12161C; --panel-2:#171C24; --border:#1E242C; --border-strong:#2A313B;
+    --text:#EAECEF; --muted:#848E9C; --muted-2:#5E6673;
+    --green:#16C784; --red:#EA3943; --amber:#F0B90B;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg)}
+  body{margin:0; color:var(--text); font-family:var(--sans); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased}
+  .num{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+  a{color:var(--amber)}
+  button{font-family:inherit}
+  .topbar{border-bottom:1px solid var(--border); background:var(--panel)}
+  .topbar-inner{max-width:1280px; margin:0 auto; padding:14px 16px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .brand{display:flex; align-items:flex-start; gap:10px; min-width:0}
+  .live-dot{width:9px; height:9px; border-radius:50%; background:var(--green); flex:none; margin-top:7px; box-shadow:0 0 0 3px rgba(22,199,132,.15); animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @media (prefers-reduced-motion: reduce){ .live-dot{animation:none} }
+  h1{margin:0; font-size:21px; line-height:1.1; font-weight:800; letter-spacing:.06em}
+  .brand-sub{color:var(--muted); font-size:13px; margin-top:3px}
+  .top-meta{text-align:right; flex:none; position:relative}
+  .data-per{font-size:13px; color:var(--muted)}
+  .menu-btn{background:var(--panel-2); color:var(--text); border:1px solid var(--border-strong); border-radius:6px; font-size:17px; line-height:1; padding:7px 11px; cursor:pointer; margin-top:6px}
+  .menu-btn:hover{border-color:var(--amber)}
+  .menu-panel{position:absolute; right:0; top:calc(100% + 8px); min-width:190px; z-index:60; background:var(--panel-2); border:1px solid var(--border-strong); border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,.5); padding:6px; display:none; text-align:left}
+  .menu-panel.open{display:block}
+  .menu-panel a{display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:6px; color:var(--text); text-decoration:none; font-size:14px; font-weight:600}
+  .menu-panel a:hover{background:var(--panel)}
+  .menu-panel a.aktif{color:var(--amber)}
+  .tape{border-top:1px solid var(--border); overflow:hidden}
+  .tape-inner{max-width:1280px; margin:0 auto; padding:7px 16px; display:flex; gap:22px; overflow-x:auto; white-space:nowrap; font-size:13px}
+  .tape-item{color:var(--muted)} .tape-item b{color:var(--text); font-weight:600}
+  .up{color:var(--green)} .down{color:var(--red)}
+
+  .wrap{max-width:1280px; margin:0 auto; padding:14px 16px 30px}
+  .layout{display:grid; grid-template-columns:250px minmax(0,1fr) 320px; gap:12px; align-items:start}
+  .panel{background:var(--panel); border:1px solid var(--border); border-radius:10px; overflow:hidden}
+  .panel-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; border-bottom:1px solid var(--border)}
+  .panel-head h2{margin:0; font-size:12px; font-weight:800; letter-spacing:.09em; color:var(--muted)}
+  .panel-body{padding:12px 14px}
+
+  /* daftar pair */
+  .pair-search{width:100%; background:var(--panel-2); border:1px solid var(--border-strong); border-radius:6px; color:var(--text); padding:8px 10px; font-size:13.5px; margin-bottom:8px}
+  .pair-group{font-size:11px; font-weight:800; letter-spacing:.09em; color:var(--muted-2); padding:8px 4px 4px}
+  .pair-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; width:100%; text-align:left; background:transparent; border:0; border-radius:7px; padding:8px 9px; cursor:pointer; color:var(--text)}
+  .pair-row:hover{background:var(--panel-2)}
+  .pair-row.sel{background:var(--panel-2); box-shadow:inset 2px 0 0 var(--amber)}
+  .pair-kode{font-weight:700; font-size:14px}
+  .pair-kode span{color:var(--muted-2); font-weight:500; font-size:12px}
+  .pair-nama{color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pair-harga{font-size:13.5px; text-align:right}
+  .pair-chg{font-size:12px; text-align:right}
+
+  /* chart */
+  .pair-title{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .pair-title .kode{font-size:19px; font-weight:800; letter-spacing:.02em}
+  .pair-title .nama{color:var(--muted); font-size:13px}
+  .big-price{font-size:27px; font-weight:700}
+  .chart-tools{display:flex; gap:6px}
+  .tool-btn{background:var(--panel-2); color:var(--muted); border:1px solid var(--border-strong); border-radius:6px; font-size:12.5px; font-weight:600; padding:5px 10px; cursor:pointer}
+  .tool-btn.active{color:var(--amber); border-color:var(--amber)}
+  .chart-box{padding:10px 8px 4px}
+  .chart-box svg{width:100%; height:auto; display:block}
+  .chart-note{color:var(--muted-2); font-size:12px; padding:0 14px 10px}
+
+  /* tabel posisi */
+  table.pos{width:100%; border-collapse:collapse; font-size:13px}
+  table.pos th{text-align:left; color:var(--muted); font-size:11px; letter-spacing:.07em; padding:7px 10px; border-bottom:1px solid var(--border); white-space:nowrap}
+  table.pos td{padding:8px 10px; border-bottom:1px solid var(--border); white-space:nowrap; vertical-align:top}
+  table.pos th.r, table.pos td.r{text-align:right}
+  .badge{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em; padding:2px 7px; border-radius:4px}
+  .badge.long{background:rgba(22,199,132,.13); color:var(--green); border:1px solid rgba(22,199,132,.4)}
+  .badge.short{background:rgba(234,57,67,.13); color:var(--red); border:1px solid rgba(234,57,67,.4)}
+  .badge.liq{background:rgba(234,57,67,.13); color:var(--red); border:1px solid rgba(234,57,67,.4)}
+  .badge.tutup{background:var(--panel-2); color:var(--muted); border:1px solid var(--border-strong)}
+  .btn-close{background:transparent; color:var(--red); border:1px solid rgba(234,57,67,.5); border-radius:6px; font-size:12.5px; font-weight:700; padding:5px 11px; cursor:pointer}
+  .btn-close:hover{background:rgba(234,57,67,.12)}
+  .kosong{color:var(--muted); font-size:13.5px; padding:14px}
+
+  /* panel order */
+  .akun-row{display:flex; justify-content:space-between; font-size:13.5px; padding:3px 0}
+  .akun-row span{color:var(--muted)}
+  .seg{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:12px 0 4px}
+  .seg button{border-radius:7px; padding:10px 0; font-size:14.5px; font-weight:800; letter-spacing:.03em; cursor:pointer; border:1px solid var(--border-strong); background:var(--panel-2); color:var(--muted)}
+  .seg button.on-long{background:var(--green); border-color:var(--green); color:#06130C}
+  .seg button.on-short{background:var(--red); border-color:var(--red); color:#170608}
+  .lbl{font-size:12px; font-weight:700; letter-spacing:.07em; color:var(--muted); margin:14px 0 6px; display:flex; justify-content:space-between}
+  .lbl b{color:var(--text)}
+  input[type=range]{width:100%; accent-color:var(--amber); margin:2px 0}
+  .chips{display:flex; gap:6px; flex-wrap:wrap}
+  .chip{background:var(--panel-2); color:var(--muted); border:1px solid var(--border-strong); border-radius:6px; font-size:12.5px; font-weight:600; padding:5px 10px; cursor:pointer}
+  .chip:hover{color:var(--text); border-color:var(--amber)}
+  .margin-in{display:flex; align-items:center; background:var(--panel-2); border:1px solid var(--border-strong); border-radius:7px; overflow:hidden}
+  .margin-in input{flex:1; min-width:0; background:transparent; border:0; color:var(--text); font-size:15px; padding:10px 12px; font-family:var(--mono)}
+  .margin-in span{color:var(--muted); font-size:12.5px; padding:0 12px}
+  .info-row{display:flex; justify-content:space-between; font-size:13px; padding:3px 0; color:var(--muted)}
+  .info-row b{color:var(--text); font-weight:600}
+  .btn-open{width:100%; border:0; border-radius:8px; padding:13px 0; font-size:15.5px; font-weight:800; letter-spacing:.03em; cursor:pointer; margin-top:14px}
+  .btn-open.long{background:var(--green); color:#06130C}
+  .btn-open.short{background:var(--red); color:#FFF}
+  .btn-open:disabled{opacity:.45; cursor:not-allowed}
+  .btn-reset{width:100%; background:transparent; color:var(--muted); border:1px solid var(--border-strong); border-radius:7px; padding:8px 0; font-size:13px; font-weight:600; cursor:pointer; margin-top:10px}
+  .btn-reset:hover{color:var(--text); border-color:var(--red)}
+  .sim-note{background:rgba(240,185,11,.08); border:1px solid rgba(240,185,11,.35); color:var(--amber); border-radius:7px; font-size:12.5px; padding:8px 10px; margin-top:12px; line-height:1.5}
+  .err{background:rgba(234,57,67,.1); border:1px solid rgba(234,57,67,.45); color:#FF9AA2; border-radius:7px; font-size:13px; padding:8px 10px; margin-top:10px; display:none}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--panel-2); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:11px 16px; font-size:14px; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; z-index:99; box-shadow:0 12px 32px rgba(0,0,0,.55); max-width:92vw; text-align:center}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .foot{max-width:1280px; margin:0 auto; padding:2px 16px 28px; color:var(--muted-2); font-size:12.5px}
+  @media (max-width: 1020px){ .layout{grid-template-columns:210px minmax(0,1fr)} .order-panel{grid-column:1 / -1} }
+  @media (max-width: 680px){ .layout{grid-template-columns:1fr} .big-price{font-size:23px} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="live-dot" aria-hidden="true"></div>
+      <div>
+        <h1>BURSA DHIKS</h1>
+        <div class="brand-sub">Trading Futures — long/short pake leverage, harga live dari pasar</div>
+      </div>
+    </div>
+    <div class="top-meta">
+      <div class="data-per">Data per <strong class="num" id="dataPer">—</strong> <span style="color:var(--muted)">WIB</span> • refresh otomatis 30 dtk</div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
+      <nav class="menu-panel" id="menuPanel" aria-label="Menu halaman">
+        <a href="saham">📈 Saham</a>
+        <a href="berita">🗞️ Berita</a>
+        <a href="properti">🏠 Properti</a>
+        <a href="crypto">🪙 Crypto</a>
+        <a href="trading.html" class="aktif">📊 Trading</a>
+        <a href="kota.html">🏙️ Kota 3D</a>
+      </nav>
+    </div>
+  </div>
+  <div class="tape" aria-label="Ringkasan harga"><div class="tape-inner" id="tape"></div></div>
+</header>
+
+<div class="wrap">
+  <div class="layout">
+
+    <!-- KIRI: daftar pair -->
+    <section class="panel" aria-label="Daftar pair">
+      <div class="panel-head"><h2>PAIR</h2><span class="num" style="color:var(--muted-2); font-size:12px">/IDR</span></div>
+      <div class="panel-body">
+        <input class="pair-search" id="pairSearch" type="search" placeholder="Cari pair…" autocomplete="off" />
+        <div id="pairList"></div>
+      </div>
+    </section>
+
+    <!-- TENGAH: chart + posisi -->
+    <div style="display:grid; gap:12px; min-width:0">
+      <section class="panel" aria-label="Grafik harga">
+        <div class="panel-head">
+          <div class="pair-title">
+            <span class="kode" id="pairKode">—</span>
+            <span class="nama" id="pairNama">—</span>
+            <span class="big-price num" id="pairHarga">—</span>
+            <span class="num" id="pairChg" style="font-size:14px">—</span>
+          </div>
+          <div class="chart-tools">
+            <button class="tool-btn active" id="btnCandle" type="button">Candle</button>
+            <button class="tool-btn" id="btnLine" type="button">Line</button>
+          </div>
+        </div>
+        <div class="chart-box" id="chartBox"></div>
+        <div class="chart-note" id="chartNote"></div>
+      </section>
+
+      <section class="panel" aria-label="Posisi terbuka">
+        <div class="panel-head"><h2>POSISI TERBUKA</h2><span class="num" id="posCount" style="color:var(--muted); font-size:12.5px"></span></div>
+        <div style="overflow-x:auto"><table class="pos" id="posTable">
+          <thead><tr><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Entry</th><th class="r">Harga kini</th><th class="r">PnL</th><th class="r">Likuidasi</th><th></th></tr></thead>
+          <tbody id="posBody"></tbody>
+        </table></div>
+        <div class="kosong" id="posKosong">Belum ada posisi kebuka. Pilih pair, atur leverage + margin, terus buka Long/Short.</div>
+      </section>
+
+      <section class="panel" aria-label="Riwayat trading">
+        <div class="panel-head"><h2>RIWAYAT</h2></div>
+        <div style="overflow-x:auto"><table class="pos">
+          <thead><tr><th>Waktu</th><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Entry → Keluar</th><th class="r">Hasil</th><th>Status</th></tr></thead>
+          <tbody id="histBody"></tbody>
+        </table></div>
+        <div class="kosong" id="histKosong">Belum ada riwayat.</div>
+      </section>
+    </div>
+
+    <!-- KANAN: order -->
+    <section class="panel order-panel" aria-label="Panel order futures">
+      <div class="panel-head"><h2>FUTURES</h2><span style="color:var(--muted); font-size:12.5px">Cross • /IDR</span></div>
+      <div class="panel-body">
+        <div class="akun-row"><span>Saldo bebas</span><b class="num" id="akSaldo">—</b></div>
+        <div class="akun-row"><span>Margin terpakai</span><b class="num" id="akMargin">—</b></div>
+        <div class="akun-row"><span>Equity (saldo + posisi)</span><b class="num" id="akEquity">—</b></div>
+
+        <div class="seg" role="tablist" aria-label="Arah posisi">
+          <button type="button" id="segLong" class="on-long">LONG 📈</button>
+          <button type="button" id="segShort">SHORT 📉</button>
+        </div>
+
+        <div class="lbl"><span>LEVERAGE</span><b class="num" id="levVal">10x</b></div>
+        <input type="range" id="levRange" min="2" max="50" step="1" value="10" />
+        <div class="chips" id="levChips"></div>
+
+        <div class="lbl"><span>MARGIN</span><b class="num" id="marginVal">Rp 0</b></div>
+        <div class="margin-in"><input id="marginInput" type="text" inputmode="numeric" value="1000000" aria-label="Margin dalam Rupiah" /><span>IDR</span></div>
+        <div class="chips" id="marginChips" style="margin-top:6px"></div>
+
+        <div style="margin-top:14px">
+          <div class="info-row"><span>Harga entry (live)</span><b class="num" id="infEntry">—</b></div>
+          <div class="info-row"><span>Ukuran posisi (margin × lev)</span><b class="num" id="infNotional">—</b></div>
+          <div class="info-row"><span>Jumlah aset</span><b class="num" id="infQty">—</b></div>
+          <div class="info-row"><span>Estimasi harga likuidasi</span><b class="num" id="infLiq" style="color:var(--red)">—</b></div>
+        </div>
+
+        <div class="err" id="orderErr"></div>
+        <button class="btn-open long" id="btnOpen" type="button">BUKA LONG</button>
+        <div class="sim-note">🧪 <b>Mode simulasi web:</b> saldo virtual Rp 100.000.000, posisi kesimpen di browser ini. Belum terhubung ke saldo bot — versi yang motong saldo beneran ada di bot: <b>.futures</b></div>
+        <button class="btn-reset" id="btnReset" type="button">Reset saldo simulasi</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="foot">Harga dari snapshot pasar Bursa Dhiks (saham bergerak per tick pasar, kripto tiap transaksi). Likuidasi otomatis pas rugi nyentuh 90% dari margin. Stablecoin (harga terkunci 1) ga bisa ditradingkan di futures.</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var LS_KEY = "bursaDhiksTradingV1";
+  var LEV_CHIPS = [2, 5, 10, 25, 50];
+  var MIN_MARGIN = 10000, MAX_POS = 5, LIQ_PCT = 0.9, SALDO_AWAL = 100000000;
+
+  var state = loadState();
+  var sel = { kode: null, arah: "long", mode: "candle" };
+  var pairs = {}; // kode -> {kode, nama, jenis, harga, prev, histori}
+
+  function loadState(){
+    try { var s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && typeof s.balance === "number" && Array.isArray(s.positions)) return s; } catch(e){}
+    return { balance: SALDO_AWAL, positions: [], history: [], seq: 0 };
+  }
+  function saveState(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){} }
+
+  function fmtRp(n){ return "Rp " + Math.floor(Math.abs(n)).toLocaleString("id-ID"); }
+  function fmtNum(n){ return (Math.round(n * 100) / 100).toLocaleString("id-ID", { maximumFractionDigits: 2 }); }
+  function fmtHarga(n){ return fmtNum(n); }
+  function fmtWaktu(t){ return new Date(t).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ el.classList.remove("show"); }, 3400);
+  }
+
+  function buildPairs(){
+    pairs = {};
+    (SNAPSHOT.saham || []).forEach(function(s){ pairs[s.kode] = { kode: s.kode, nama: s.nama, jenis: "SAHAM", harga: s.harga, prev: s.prev, histori: s.histori || [] }; });
+    (SNAPSHOT.kripto || []).forEach(function(k){ if (k.jenis === "stable") return; pairs[k.kode] = { kode: k.kode, nama: k.nama, jenis: "KRIPTO", harga: k.harga, prev: k.prev, histori: k.histori || [] }; });
+    if (!sel.kode || !pairs[sel.kode]) sel.kode = pairs["PWSM"] ? "PWSM" : Object.keys(pairs)[0];
+  }
+
+  function chgPct(p){ if (!p || !p.prev) return 0; return (p.harga - p.prev) / p.prev * 100; }
+  function pnlPos(pos, hargaNow){
+    var g = (hargaNow - pos.entry) / pos.entry;
+    return Math.floor(pos.margin * pos.lev * g * (pos.arah === "long" ? 1 : -1));
+  }
+  function liqPrice(pos){
+    var f = LIQ_PCT / pos.lev;
+    return pos.arah === "long" ? pos.entry * (1 - f) : pos.entry * (1 + f);
+  }
+
+  /* ---------- render: tape + daftar pair ---------- */
+  function renderTape(){
+    var html = Object.keys(pairs).map(function(k){
+      var p = pairs[k], c = chgPct(p);
+      return '<span class="tape-item"><b>' + esc(k) + '</b> <span class="num">' + fmtHarga(p.harga) + '</span> <span class="' + (c >= 0 ? "up" : "down") + '">' + (c >= 0 ? "+" : "") + c.toFixed(2) + '%</span></span>';
+    }).join("");
+    document.getElementById("tape").innerHTML = html;
+  }
+  function renderPairs(){
+    var q = (document.getElementById("pairSearch").value || "").toUpperCase();
+    var groups = { SAHAM: [], KRIPTO: [] };
+    Object.keys(pairs).forEach(function(k){ if (!q || k.indexOf(q) >= 0) groups[pairs[k].jenis].push(pairs[k]); });
+    var html = "";
+    ["SAHAM", "KRIPTO"].forEach(function(g){
+      if (!groups[g].length) return;
+      html += '<div class="pair-group">' + (g === "SAHAM" ? "🏢 SAHAM" : "🪙 KRIPTO") + '</div>';
+      groups[g].forEach(function(p){
+        var c = chgPct(p);
+        html += '<button type="button" class="pair-row' + (p.kode === sel.kode ? " sel" : "") + '" data-kode="' + esc(p.kode) + '">' +
+          '<span class="pair-kode">' + esc(p.kode) + '<span>/IDR</span></span>' +
+          '<span class="pair-harga num">' + fmtHarga(p.harga) + '</span>' +
+          '<span class="pair-nama">' + esc(p.nama || "") + '</span>' +
+          '<span class="pair-chg num ' + (c >= 0 ? "up" : "down") + '">' + (c >= 0 ? "+" : "") + c.toFixed(2) + '%</span>' +
+          '</button>';
+      });
+    });
+    document.getElementById("pairList").innerHTML = html || '<div class="kosong">Pair ga ketemu.</div>';
+    Array.prototype.forEach.call(document.querySelectorAll(".pair-row"), function(btn){
+      btn.addEventListener("click", function(){ sel.kode = btn.getAttribute("data-kode"); renderAll(); });
+    });
+  }
+
+  /* ---------- render: chart ---------- */
+  function buildCandles(hist, n){
+    if (!hist.length) return [];
+    var t0 = hist[0].t, t1 = hist[hist.length - 1].t, span = Math.max(1, t1 - t0), bw = span / n;
+    var buckets = [];
+    for (var i = 0; i < n; i++) buckets.push(null);
+    hist.forEach(function(pt){
+      var idx = Math.min(n - 1, Math.floor((pt.t - t0) / bw));
+      var b = buckets[idx];
+      if (!b) buckets[idx] = { o: pt.p, h: pt.p, l: pt.p, c: pt.p };
+      else { b.h = Math.max(b.h, pt.p); b.l = Math.min(b.l, pt.p); b.c = pt.p; }
+    });
+    var last = null, out = [];
+    buckets.forEach(function(b){ if (b) { last = b; out.push(b); } else if (last) out.push({ o: last.c, h: last.c, l: last.c, c: last.c }); });
+    return out;
+  }
+  function renderChart(){
+    var p = pairs[sel.kode];
+    if (!p) return;
+    document.getElementById("pairKode").textContent = p.kode + "/IDR";
+    document.getElementById("pairNama").textContent = (p.jenis === "SAHAM" ? "🏢 " : "🪙 ") + (p.nama || "");
+    var hp = document.getElementById("pairHarga");
+    hp.textContent = fmtHarga(p.harga);
+    var c = chgPct(p), chgEl = document.getElementById("pairChg");
+    chgEl.textContent = (c >= 0 ? "▲ +" : "▼ ") + c.toFixed(2) + "%";
+    chgEl.className = "num " + (c >= 0 ? "up" : "down");
+    hp.className = "big-price num " + (c >= 0 ? "up" : "down");
+
+    var hist = p.histori || [], W = 720, H = 300, PAD = 8;
+    var box = document.getElementById("chartBox"), note = document.getElementById("chartNote");
+    if (hist.length < 2) { box.innerHTML = '<div class="kosong">Histori harga belum cukup buat grafik.</div>'; note.textContent = ""; return; }
+    var prices = hist.map(function(x){ return x.p; });
+    var lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
+    var padV = (hi - lo) * 0.08 || hi * 0.02 || 1; lo -= padV; hi += padV;
+    var X = function(i){ return PAD + (W - 2 * PAD) * (i / (hist.length - 1)); };
+    var Y = function(v){ return H - PAD - (H - 2 * PAD) * ((v - lo) / (hi - lo)); };
+    var grid = "";
+    for (var gi = 1; gi <= 3; gi++){ var gy = (H / 4) * gi; grid += '<line x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke="#1E242C" stroke-width="1"/>'; }
+    var svg = "";
+    if (sel.mode === "candle") {
+      var candles = buildCandles(hist, 48), cw = (W - 2 * PAD) / Math.max(1, candles.length);
+      var body = candles.map(function(cd, i){
+        var cx = PAD + cw * i + cw / 2, bw2 = Math.max(2, cw * 0.62);
+        var colr = cd.c >= cd.o ? "#16C784" : "#EA3943";
+        var yO = Y(cd.o), yC = Y(cd.c), yH = Y(cd.h), yL = Y(cd.l);
+        return '<line x1="' + cx + '" y1="' + yH + '" x2="' + cx + '" y2="' + yL + '" stroke="' + colr + '" stroke-width="1"/>' +
+               '<rect x="' + (cx - bw2 / 2) + '" y="' + Math.min(yO, yC) + '" width="' + bw2 + '" height="' + Math.max(1, Math.abs(yC - yO)) + '" fill="' + colr + '"/>';
+      }).join("");
+      svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik candlestick">' + grid + body + '</svg>';
+      note.textContent = candles.length + " candle dari " + hist.length + " titik harga • rentang " + fmtHarga(Math.min.apply(null, prices)) + " – " + fmtHarga(Math.max.apply(null, prices));
+    } else {
+      var pts = hist.map(function(pt, i){ return X(i).toFixed(1) + "," + Y(pt.p).toFixed(1); }).join(" ");
+      var colr2 = c >= 0 ? "#16C784" : "#EA3943";
+      svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik garis">' + grid +
+            '<polyline points="' + pts + '" fill="none" stroke="' + colr2 + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+      note.textContent = hist.length + " titik harga • rentang " + fmtHarga(Math.min.apply(null, prices)) + " – " + fmtHarga(Math.max.apply(null, prices));
+    }
+    box.innerHTML = svg;
+  }
+
+  /* ---------- render: akun + order ---------- */
+  function marginTerpakai(){ return state.positions.reduce(function(s, p){ return s + p.margin; }, 0); }
+  function equity(){ var e = state.balance; state.positions.forEach(function(pos){ var pr = pairs[pos.kode]; if (pr) e += pos.margin + pnlPos(pos, pr.harga); }); return e; }
+  function parseMargin(){
+    var raw = String(document.getElementById("marginInput").value || "").replace(/[^0-9]/g, "");
+    return raw ? parseInt(raw, 10) : 0;
+  }
+  function renderAkun(){
+    document.getElementById("akSaldo").textContent = fmtRp(state.balance);
+    document.getElementById("akMargin").textContent = fmtRp(marginTerpakai());
+    document.getElementById("akEquity").textContent = fmtRp(equity());
+    var p = pairs[sel.kode], m = parseMargin(), lev = parseInt(document.getElementById("levRange").value, 10);
+    document.getElementById("levVal").textContent = lev + "x";
+    document.getElementById("marginVal").textContent = fmtRp(m);
+    if (p) {
+      var notional = m * lev;
+      document.getElementById("infEntry").textContent = fmtHarga(p.harga);
+      document.getElementById("infNotional").textContent = fmtRp(notional);
+      document.getElementById("infQty").textContent = fmtNum(notional / p.harga) + " " + p.kode;
+      var fake = { arah: sel.arah, lev: lev, entry: p.harga };
+      document.getElementById("infLiq").textContent = fmtHarga(liqPrice(fake));
+    }
+    var btn = document.getElementById("btnOpen");
+    btn.textContent = sel.arah === "long" ? "BUKA LONG " + (p ? p.kode : "") : "BUKA SHORT " + (p ? p.kode : "");
+    btn.className = "btn-open " + sel.arah;
+  }
+
+  /* ---------- render: posisi + riwayat ---------- */
+  function renderPosisi(){
+    var tb = document.getElementById("posBody");
+    document.getElementById("posKosong").style.display = state.positions.length ? "none" : "block";
+    document.getElementById("posCount").textContent = state.positions.length ? state.positions.length + " posisi • maks " + MAX_POS : "";
+    tb.innerHTML = state.positions.map(function(pos){
+      var pr = pairs[pos.kode];
+      var now = pr ? pr.harga : pos.entry;
+      var pnl = pr ? pnlPos(pos, now) : 0;
+      var pct = Math.round(pnl / pos.margin * 1000) / 10;
+      return '<tr><td><b>' + esc(pos.kode) + '</b><span style="color:var(--muted-2)">/IDR</span><div style="color:var(--muted); font-size:12px">' + esc(pos.jenis) + '</div></td>' +
+        '<td><span class="badge ' + pos.arah + '">' + (pos.arah === "long" ? "LONG" : "SHORT") + ' ' + pos.lev + 'x</span></td>' +
+        '<td class="r num">' + fmtRp(pos.margin) + '</td>' +
+        '<td class="r num">' + fmtHarga(pos.entry) + '</td>' +
+        '<td class="r num">' + fmtHarga(now) + '</td>' +
+        '<td class="r num ' + (pnl >= 0 ? "up" : "down") + '"><b>' + (pnl >= 0 ? "+" : "−") + fmtRp(pnl).slice(3) + '</b><div style="font-size:12px">' + (pct >= 0 ? "+" : "") + pct + '%</div></td>' +
+        '<td class="r num" style="color:var(--red)">' + fmtHarga(liqPrice(pos)) + '</td>' +
+        '<td class="r"><button type="button" class="btn-close" data-tutup="' + pos.id + '">Tutup</button></td></tr>';
+    }).join("");
+    Array.prototype.forEach.call(tb.querySelectorAll("[data-tutup]"), function(btn){
+      btn.addEventListener("click", function(){ tutupPosisi(parseInt(btn.getAttribute("data-tutup"), 10), false); });
+    });
+  }
+  function renderRiwayat(){
+    var tb = document.getElementById("histBody");
+    document.getElementById("histKosong").style.display = state.history.length ? "none" : "block";
+    tb.innerHTML = state.history.slice(0, 20).map(function(h){
+      return '<tr><td style="color:var(--muted)">' + fmtWaktu(h.tOut) + '</td>' +
+        '<td><b>' + esc(h.kode) + '</b></td>' +
+        '<td><span class="badge ' + h.arah + '">' + (h.arah === "long" ? "LONG" : "SHORT") + ' ' + h.lev + 'x</span></td>' +
+        '<td class="r num">' + fmtRp(h.margin) + '</td>' +
+        '<td class="r num">' + fmtHarga(h.entry) + ' → ' + fmtHarga(h.exit) + '</td>' +
+        '<td class="r num ' + (h.pnl >= 0 ? "up" : "down") + '"><b>' + (h.pnl >= 0 ? "+" : "−") + fmtRp(h.pnl).slice(3) + '</b></td>' +
+        '<td><span class="badge ' + (h.status === "LIKUIDASI" ? "liq" : "tutup") + '">' + h.status + '</span></td></tr>';
+    }).join("");
+  }
+
+  function renderAll(){ renderTape(); renderPairs(); renderChart(); renderAkun(); renderPosisi(); renderRiwayat(); }
+
+  /* ---------- aksi ---------- */
+  function showErr(msg){ var e = document.getElementById("orderErr"); if (!msg) { e.style.display = "none"; e.textContent = ""; return; } e.style.display = "block"; e.textContent = msg; }
+  function bukaPosisi(){
+    showErr("");
+    var p = pairs[sel.kode]; if (!p) return;
+    var lev = parseInt(document.getElementById("levRange").value, 10);
+    var m = parseMargin();
+    if (!m || m < MIN_MARGIN) return showErr("Margin minimal " + fmtRp(MIN_MARGIN) + ".");
+    if (m > state.balance) return showErr("Saldo bebas kurang — saldo lu " + fmtRp(state.balance) + ".");
+    if (state.positions.length >= MAX_POS) return showErr("Posisi kebuka udah maksimal (" + MAX_POS + "). Tutup dulu salah satu.");
+    state.balance -= m;
+    var pos = { id: ++state.seq, kode: p.kode, jenis: p.jenis, arah: sel.arah, lev: lev, margin: m, entry: p.harga, t: Date.now() };
+    state.positions.push(pos);
+    saveState(); renderAll();
+    toast("📈 Posisi #" + pos.id + " kebuka: " + pos.kode + " " + pos.arah.toUpperCase() + " " + lev + "x @ " + fmtHarga(pos.entry));
+  }
+  function tutupPosisi(id, likuidasi){
+    var idx = state.positions.findIndex(function(x){ return x.id === id; });
+    if (idx < 0) return;
+    var pos = state.positions[idx];
+    var pr = pairs[pos.kode];
+    var exit = pr ? pr.harga : pos.entry;
+    var pnl = pr ? pnlPos(pos, exit) : 0;
+    var payout = likuidasi ? 0 : Math.max(0, pos.margin + pnl);
+    if (likuidasi) pnl = -pos.margin;
+    state.balance += payout;
+    state.positions.splice(idx, 1);
+    state.history.unshift({ id: pos.id, kode: pos.kode, jenis: pos.jenis, arah: pos.arah, lev: pos.lev, margin: pos.margin, entry: pos.entry, exit: exit, pnl: pnl, status: likuidasi ? "LIKUIDASI" : "DITUTUP", tOut: Date.now() });
+    if (state.history.length > 50) state.history = state.history.slice(0, 50);
+    saveState(); renderAll();
+    if (likuidasi) toast("💥 Posisi #" + pos.id + " " + pos.kode + " TERLIKUIDASI di " + fmtHarga(exit) + " — margin hangus.");
+    else toast("Posisi #" + pos.id + " ditutup — PnL " + (pnl >= 0 ? "+" : "−") + fmtRp(pnl).slice(3) + ", balik " + fmtRp(payout) + ".");
+  }
+  function sweepLikuidasi(){
+    var kena = [];
+    state.positions.forEach(function(pos){
+      var pr = pairs[pos.kode]; if (!pr) return;
+      if (pnlPos(pos, pr.harga) <= -Math.floor(pos.margin * LIQ_PCT)) kena.push(pos.id);
+    });
+    kena.forEach(function(id){ tutupPosisi(id, true); });
+  }
+
+  /* ---------- event ---------- */
+  document.getElementById("pairSearch").addEventListener("input", renderPairs);
+  document.getElementById("segLong").addEventListener("click", function(){ sel.arah = "long"; syncSeg(); renderAkun(); });
+  document.getElementById("segShort").addEventListener("click", function(){ sel.arah = "short"; syncSeg(); renderAkun(); });
+  function syncSeg(){
+    document.getElementById("segLong").className = sel.arah === "long" ? "on-long" : "";
+    document.getElementById("segShort").className = sel.arah === "short" ? "on-short" : "";
+  }
+  var levChipsEl = document.getElementById("levChips");
+  levChipsEl.innerHTML = LEV_CHIPS.map(function(l){ return '<button type="button" class="chip" data-lev="' + l + '">' + l + 'x</button>'; }).join("");
+  Array.prototype.forEach.call(levChipsEl.querySelectorAll("[data-lev]"), function(ch){
+    ch.addEventListener("click", function(){ document.getElementById("levRange").value = ch.getAttribute("data-lev"); renderAkun(); });
+  });
+  document.getElementById("levRange").addEventListener("input", renderAkun);
+  var mChips = document.getElementById("marginChips");
+  mChips.innerHTML = [25, 50, 75, 100].map(function(pc){ return '<button type="button" class="chip" data-pct="' + pc + '">' + pc + '%</button>'; }).join("") +
+    [100000, 1000000, 10000000].map(function(v){ return '<button type="button" class="chip" data-amt="' + v + '">' + fmtRp(v).slice(3) + '</button>'; }).join("");
+  Array.prototype.forEach.call(mChips.querySelectorAll("[data-pct]"), function(ch){
+    ch.addEventListener("click", function(){ var pc = parseInt(ch.getAttribute("data-pct"), 10); document.getElementById("marginInput").value = Math.floor(state.balance * pc / 100); renderAkun(); });
+  });
+  Array.prototype.forEach.call(mChips.querySelectorAll("[data-amt]"), function(ch){
+    ch.addEventListener("click", function(){ document.getElementById("marginInput").value = ch.getAttribute("data-amt"); renderAkun(); });
+  });
+  document.getElementById("marginInput").addEventListener("input", renderAkun);
+  document.getElementById("btnOpen").addEventListener("click", bukaPosisi);
+  document.getElementById("btnReset").addEventListener("click", function(){
+    if (!confirm("Reset saldo simulasi ke Rp 100.000.000? Semua posisi + riwayat dihapus.")) return;
+    state = { balance: SALDO_AWAL, positions: [], history: [], seq: 0 };
+    saveState(); renderAll(); toast("Saldo simulasi direset.");
+  });
+  document.getElementById("btnCandle").addEventListener("click", function(){ sel.mode = "candle"; syncMode(); renderChart(); });
+  document.getElementById("btnLine").addEventListener("click", function(){ sel.mode = "line"; syncMode(); renderChart(); });
+  function syncMode(){
+    document.getElementById("btnCandle").className = "tool-btn" + (sel.mode === "candle" ? " active" : "");
+    document.getElementById("btnLine").className = "tool-btn" + (sel.mode === "line" ? " active" : "");
+  }
+  var btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
+  btn.addEventListener("click", function(){ panel.classList.toggle("open"); });
+  document.addEventListener("click", function(e){ if (!panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) panel.classList.remove("open"); });
+
+  function setDataPer(){
+    var el = document.getElementById("dataPer");
+    if (SNAPSHOT.updated) el.textContent = new Date(SNAPSHOT.updated).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+
+  /* ---------- refresh data (snapshot pasar) ---------- */
+  function refreshData(){
+    fetch("data.js?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(txt){
+      var m = txt.match(/\{[\s\S]*\}/);
+      if (!m) return;
+      var snap = JSON.parse(m[0]);
+      window.SNAPSHOT = snap;
+      buildPairs(); sweepLikuidasi(); setDataPer(); renderAll();
+    }).catch(function(){});
+  }
+
+  buildPairs(); setDataPer(); syncSeg(); syncMode(); sweepLikuidasi(); renderAll();
+  setInterval(refreshData, 30000);
+})();
+</script>
+</body>
+</html>
