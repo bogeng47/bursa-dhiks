@@ -83,6 +83,7 @@
   .badge.short{background:rgba(234,57,67,.13); color:var(--red); border:1px solid rgba(234,57,67,.4)}
   .badge.liq{background:rgba(234,57,67,.13); color:var(--red); border:1px solid rgba(234,57,67,.4)}
   .badge.tutup{background:var(--panel-2); color:var(--muted); border:1px solid var(--border-strong)}
+  .btn-close-all{ padding:7px 12px; border-radius:9px; border:1px solid rgba(246,70,93,.55); background:rgba(246,70,93,.12); color:#ff8fa0; font-weight:700; font-size:12px; cursor:pointer; letter-spacing:.02em; margin-left:10px; }
   .btn-close{background:transparent; color:var(--red); border:1px solid rgba(234,57,67,.5); border-radius:6px; font-size:12.5px; font-weight:700; padding:5px 11px; cursor:pointer}
   .btn-close:hover{background:rgba(234,57,67,.12)}
   .kosong{color:var(--muted); font-size:13.5px; padding:14px}
@@ -179,7 +180,7 @@
       </section>
 
       <section class="panel" aria-label="Posisi terbuka">
-        <div class="panel-head"><h2>POSISI TERBUKA</h2><span class="num" id="posCount" style="color:var(--muted); font-size:12.5px"></span></div>
+        <div class="panel-head"><h2>POSISI TERBUKA</h2><span style="display:flex; align-items:center"><span class="num" id="posCount" style="color:var(--muted); font-size:12.5px"></span><button type="button" class="btn-close-all" id="btnCloseAll" style="display:none">Tutup Semua</button></span></div>
         <div style="overflow-x:auto"><table class="pos" id="posTable">
           <thead><tr><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Entry</th><th class="r">Harga kini</th><th class="r">PnL</th><th class="r">Likuidasi</th><th></th></tr></thead>
           <tbody id="posBody"></tbody>
@@ -249,6 +250,8 @@
   var state = loadState();
   var sel = { kode: null, arah: "long", mode: "candle" };
   var pairs = {}; // kode -> {kode, nama, jenis, harga, prev, histori}
+  var liveTick = { kode: null }; // [gerak dikit] pair terpilih yang harganya digeser tiap tick (simulasi aja)
+  var tutupDiam = false; // tutup massal: redam toast per posisi
   var WEB = { token: null, me: null, aktif: false, sibuk: false };
   try { WEB.token = localStorage.getItem("bursaDhiksWebToken") || null; } catch(e){}
   (function(){
@@ -285,6 +288,37 @@
       renderModeNote(); renderAkun(); renderPosisi(); renderRiwayat();
     });
   }
+  function tutupSemuaWeb(){
+    if (WEB.sibuk) return;
+    if (!confirm("Tutup SEMUA posisi ASLI di harga sekarang?")) return;
+    WEB.sibuk = true;
+    webFetch("/api/order", { method: "POST", body: JSON.stringify({ aksi: "tutup-semua" }) }).then(function(j){
+      if (!j || !j.ok || !j.orderId) throw new Error("kirim gagal");
+      pollOrder(j.orderId, function(hasil){
+        WEB.sibuk = false;
+        if (hasil.status === "done") toast("✅ " + (hasil.pesan || "Semua posisi ditutup."));
+        else toast("⚠️ " + (hasil.pesan || "Gagal tutup semua."));
+        refreshWeb();
+      });
+    }).catch(function(){ WEB.sibuk = false; toast("⚠️ Gagal ngirim order tutup-semua — jembatan offline."); });
+  }
+  document.getElementById("btnCloseAll").addEventListener("click", function(){
+    if (WEB.aktif) { tutupSemuaWeb(); return; }
+    if (state.positions.length < 2) return;
+    if (!confirm("Tutup SEMUA " + state.positions.length + " posisi simulasi di harga sekarang?")) return;
+    var ids = state.positions.map(function(x){ return x.id; });
+    var tot = 0;
+    tutupDiam = true;
+    ids.forEach(function(id){
+      var pos = state.positions.find(function(x){ return x.id === id; });
+      var pr = pos ? pairs[pos.kode] : null;
+      if (pos && pr) tot += pnlPos(pos, pr.harga);
+      tutupPosisi(id, false);
+    });
+    tutupDiam = false;
+    renderAll();
+    toast("✅ " + ids.length + " posisi ditutup. Total PnL " + (tot >= 0 ? "+" : "−") + fmtRp(tot).slice(3) + ".");
+  });
   function renderModeNote(){
     var el = document.getElementById("simNote");
     var btnR = document.getElementById("btnReset");
@@ -376,6 +410,7 @@
     (SNAPSHOT.saham || []).forEach(function(s){ pairs[s.kode] = { kode: s.kode, nama: s.nama, jenis: "SAHAM", harga: s.harga, prev: s.prev, histori: s.histori || [] }; });
     (SNAPSHOT.kripto || []).forEach(function(k){ if (k.jenis === "stable") return; pairs[k.kode] = { kode: k.kode, nama: k.nama, jenis: "KRIPTO", harga: k.harga, prev: k.prev, histori: k.histori || [] }; });
     if (!sel.kode || !pairs[sel.kode]) sel.kode = pairs["PWSM"] ? "PWSM" : Object.keys(pairs)[0];
+    liveTick.kode = sel.kode;
   }
 
   function chgPct(p){ if (!p || !p.prev) return 0; return (p.harga - p.prev) / p.prev * 100; }
@@ -416,7 +451,7 @@
     });
     document.getElementById("pairList").innerHTML = html || '<div class="kosong">Pair ga ketemu.</div>';
     Array.prototype.forEach.call(document.querySelectorAll(".pair-row"), function(btn){
-      btn.addEventListener("click", function(){ sel.kode = btn.getAttribute("data-kode"); renderAll(); });
+      btn.addEventListener("click", function(){ sel.kode = btn.getAttribute("data-kode"); liveTick.kode = sel.kode; renderAll(); });
     });
   }
 
@@ -448,7 +483,8 @@
     chgEl.className = "num " + (c >= 0 ? "up" : "down");
     hp.className = "big-price num " + (c >= 0 ? "up" : "down");
 
-    var hist = p.histori || [], W = 720, H = 300, PAD = 8;
+    var hist = (p.histori || []).slice(), W = 720, H = 300, PAD = 8;
+    if (!WEB.aktif && liveTick.kode === p.kode) hist.push({ p: p.harga });
     var box = document.getElementById("chartBox"), note = document.getElementById("chartNote");
     if (hist.length < 2) { box.innerHTML = '<div class="kosong">Histori harga belum cukup buat grafik.</div>'; note.textContent = ""; return; }
     var prices = hist.map(function(x){ return x.p; });
@@ -524,6 +560,7 @@
       document.getElementById("posKosong").style.display = psW.length ? "none" : "block";
       document.getElementById("posKosong").textContent = "Belum ada posisi kebuka (mode asli). Pilih pair, atur leverage + margin, terus buka Long/Short.";
       document.getElementById("posCount").textContent = psW.length ? psW.length + " posisi • maks " + MAX_POS : "";
+      document.getElementById("btnCloseAll").style.display = psW.length >= 2 ? "" : "none";
       tbW.innerHTML = psW.map(function(pos){
         var pct = Math.round(pos.pnl / pos.margin * 1000) / 10;
         return '<tr><td><b>' + esc(pos.kode) + '</b><span style="color:var(--muted-2)">/IDR</span><div style="color:var(--muted); font-size:12px">' + esc(pos.jenis) + '</div></td>' +
@@ -543,6 +580,7 @@
     var tb = document.getElementById("posBody");
     document.getElementById("posKosong").style.display = state.positions.length ? "none" : "block";
     document.getElementById("posCount").textContent = state.positions.length ? state.positions.length + " posisi • maks " + MAX_POS : "";
+    document.getElementById("btnCloseAll").style.display = state.positions.length >= 2 ? "" : "none";
     tb.innerHTML = state.positions.map(function(pos){
       var pr = pairs[pos.kode];
       var now = pr ? pr.harga : pos.entry;
@@ -616,8 +654,10 @@
     state.history.unshift({ id: pos.id, kode: pos.kode, jenis: pos.jenis, arah: pos.arah, lev: pos.lev, margin: pos.margin, entry: pos.entry, exit: exit, pnl: pnl, status: likuidasi ? "LIKUIDASI" : "DITUTUP", tOut: Date.now() });
     if (state.history.length > 50) state.history = state.history.slice(0, 50);
     saveState(); renderAll();
-    if (likuidasi) toast("💥 Posisi #" + pos.id + " " + pos.kode + " TERLIKUIDASI di " + fmtHarga(exit) + " — margin hangus.");
-    else toast("Posisi #" + pos.id + " ditutup — PnL " + (pnl >= 0 ? "+" : "−") + fmtRp(pnl).slice(3) + ", balik " + fmtRp(payout) + ".");
+    if (!tutupDiam) {
+      if (likuidasi) toast("💥 Posisi #" + pos.id + " " + pos.kode + " TERLIKUIDASI di " + fmtHarga(exit) + " — margin hangus.");
+      else toast("Posisi #" + pos.id + " ditutup — PnL " + (pnl >= 0 ? "+" : "−") + fmtRp(pnl).slice(3) + ", balik " + fmtRp(payout) + ".");
+    }
   }
   function sweepLikuidasi(){
     var kena = [];
@@ -693,6 +733,14 @@
 
   buildPairs(); setDataPer(); syncSeg(); syncMode(); sweepLikuidasi(); renderAll(); renderModeNote(); refreshWeb();
   setInterval(refreshData, 30000);
+  // [gerak dikit] tick 2,5 detik: geser harga pair terpilih dikit-dikit — MODE SIMULASI aja (mode asli = data beneran dari bot)
+  setInterval(function(){
+    if (WEB.aktif) return;
+    var p = pairs[sel.kode]; if (!p) return;
+    p.harga = Math.max(1, p.harga * (1 + (Math.random() - 0.5) * 0.0012));
+    sweepLikuidasi();
+    renderChart(); renderPairs(); renderPosisi(); renderAkun();
+  }, 2500);
 })();
 </script>
 </body>
