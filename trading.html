@@ -227,7 +227,7 @@
 
         <div class="err" id="orderErr"></div>
         <button class="btn-open long" id="btnOpen" type="button">BUKA LONG</button>
-        <div class="sim-note">🧪 <b>Mode simulasi web:</b> saldo virtual Rp 100.000.000, posisi kesimpen di browser ini. Belum terhubung ke saldo bot — versi yang motong saldo beneran ada di bot: <b>.futures</b></div>
+        <div class="sim-note" id="simNote">🧪 <b>Mode simulasi web:</b> saldo virtual Rp 100.000.000, posisi kesimpen di browser ini. Belum terhubung ke saldo bot — versi yang motong saldo beneran ada di bot: <b>.futures</b></div>
         <button class="btn-reset" id="btnReset" type="button">Reset saldo simulasi</button>
       </div>
     </section>
@@ -249,6 +249,109 @@
   var state = loadState();
   var sel = { kode: null, arah: "long", mode: "candle" };
   var pairs = {}; // kode -> {kode, nama, jenis, harga, prev, histori}
+  var WEB = { token: null, me: null, aktif: false, sibuk: false };
+  try { WEB.token = localStorage.getItem("bursaDhiksWebToken") || null; } catch(e){}
+  (function(){
+    var mHash = String(location.hash || "").match(/masuk=([a-f0-9]{32,})/);
+    if (mHash) {
+      WEB.token = mHash[1];
+      try { localStorage.setItem("bursaDhiksWebToken", WEB.token); } catch(e){}
+      try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+      setTimeout(function(){ toast("🌐 Login web berhasil — mode ASLI aktif."); }, 600);
+    }
+  })();
+  function bridgeBase(){ var u = (window.SNAPSHOT && SNAPSHOT.bridgeUrl) || ""; return u ? String(u).replace(/\/+$/, "") : null; }
+  function webFetch(path, opts){
+    var base = bridgeBase();
+    if (!base || !WEB.token) return Promise.reject(new Error("offline"));
+    opts = opts || {};
+    opts.headers = Object.assign({}, opts.headers || {}, { "Authorization": "Bearer " + WEB.token, "Content-Type": "application/json" });
+    return fetch(base + path, opts).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ if (r.status === 401) { throw new Error("401"); } return j; });
+    });
+  }
+  function refreshWeb(){
+    if (!WEB.token) { renderModeNote(); return; }
+    webFetch("/api/me").then(function(j){
+      if (j && j.ok) { WEB.me = j; WEB.aktif = true; }
+      else { WEB.aktif = false; }
+      renderModeNote(); renderAkun(); renderPosisi(); renderRiwayat();
+    }).catch(function(e){
+      if (String(e && e.message) === "401") {
+        WEB.token = null; WEB.me = null; WEB.aktif = false;
+        try { localStorage.removeItem("bursaDhiksWebToken"); } catch(err){}
+        toast("Sesi web kedaluwarsa — login ulang lewat .web di bot.");
+      } else WEB.aktif = false;
+      renderModeNote(); renderAkun(); renderPosisi(); renderRiwayat();
+    });
+  }
+  function renderModeNote(){
+    var el = document.getElementById("simNote");
+    var btnR = document.getElementById("btnReset");
+    if (WEB.aktif && WEB.me) {
+      el.innerHTML = "🟢 <b>Mode ASLI (web)</b> — kehubung sebagai <b>" + esc(WEB.me.nama || WEB.me.jid || "") + "</b>. Saldo & posisi di halaman ini ASLI dari bot, order dieksekusi bot ±2–5 detik.";
+      btnR.textContent = "Logout dari web";
+    } else if (WEB.token) {
+      el.innerHTML = "⚠️ <b>Jembatan lagi offline</b> — sementara nampilin mode simulasi. Order ASLI ga bisa jalan sekarang; di bot tetep bisa: <b>.futures</b>";
+      btnR.textContent = "Logout dari web";
+    } else {
+      el.innerHTML = "🧪 <b>Mode simulasi web:</b> saldo virtual Rp 100.000.000, posisi kesimpen di browser ini. 🔑 Punya akun bot? Ketik <b>.web</b> di WA bot buat login & trading pake saldo ASLI di halaman ini.";
+      btnR.textContent = "Reset saldo simulasi";
+    }
+  }
+  function pollOrder(orderId, selesai){
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      webFetch("/api/order/" + orderId).then(function(j){
+        if (j && j.status && j.status !== "pending") { clearInterval(iv); selesai(j); }
+        else if (tries >= 25) { clearInterval(iv); selesai({ status: "timeout", pesan: "Order belum kebalas 25 detik — cek posisi lu bentar lagi." }); }
+      }).catch(function(){ if (tries >= 25) { clearInterval(iv); selesai({ status: "timeout", pesan: "Jembatan putus pas nunggu hasil order." }); } });
+    }, 1000);
+  }
+  function bukaPosisiWeb(){
+    if (WEB.sibuk) return;
+    showErr("");
+    var p = pairs[sel.kode]; if (!p || !WEB.me) return;
+    var lev = parseInt(document.getElementById("levRange").value, 10);
+    var m = parseMargin();
+    if (!m || m < MIN_MARGIN) return showErr("Margin minimal " + fmtRp(MIN_MARGIN) + ".");
+    if (m > WEB.me.saldo) return showErr("Saldo asli kurang — saldo lu " + fmtRp(WEB.me.saldo) + ".");
+    if ((WEB.me.posisi || []).length >= MAX_POS) return showErr("Posisi kebuka udah maksimal (" + MAX_POS + "). Tutup dulu salah satu.");
+    WEB.sibuk = true;
+    var btn = document.getElementById("btnOpen");
+    btn.disabled = true; btn.textContent = "Mengirim order…";
+    webFetch("/api/order", { method: "POST", body: JSON.stringify({ aksi: "buka", kode: p.kode, arah: sel.arah, lev: lev, margin: m }) }).then(function(j){
+      if (!j || !j.ok || !j.orderId) throw new Error("kirim gagal");
+      pollOrder(j.orderId, function(hasil){
+        WEB.sibuk = false; btn.disabled = false;
+        if (hasil.status === "done") toast("📈 " + (hasil.pesan || "Posisi kebuka."));
+        else if (hasil.status === "gagal") showErr(hasil.pesan || "Order ditolak bot.");
+        else toast(hasil.pesan || "Order timeout.");
+        refreshWeb();
+      });
+    }).catch(function(){
+      WEB.sibuk = false; btn.disabled = false;
+      showErr("Gagal ngirim order — jembatan lagi offline / sesi habis. Coba lagi atau login ulang (.web).");
+    });
+  }
+  function tutupPosisiWeb(id){
+    if (WEB.sibuk) return;
+    WEB.sibuk = true;
+    webFetch("/api/order", { method: "POST", body: JSON.stringify({ aksi: "tutup", posId: id }) }).then(function(j){
+      if (!j || !j.ok || !j.orderId) throw new Error("kirim gagal");
+      pollOrder(j.orderId, function(hasil){
+        WEB.sibuk = false;
+        if (hasil.status === "done") toast("✅ " + (hasil.pesan || "Posisi ditutup."));
+        else if (hasil.status === "gagal") toast("⚠️ " + (hasil.pesan || "Gagal nutup posisi."));
+        else toast(hasil.pesan || "Order timeout.");
+        refreshWeb();
+      });
+    }).catch(function(){
+      WEB.sibuk = false;
+      toast("⚠️ Gagal ngirim order tutup — jembatan offline.");
+    });
+  }
 
   function loadState(){
     try { var s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && typeof s.balance === "number" && Array.isArray(s.positions)) return s; } catch(e){}
@@ -385,9 +488,18 @@
     return raw ? parseInt(raw, 10) : 0;
   }
   function renderAkun(){
-    document.getElementById("akSaldo").textContent = fmtRp(state.balance);
-    document.getElementById("akMargin").textContent = fmtRp(marginTerpakai());
-    document.getElementById("akEquity").textContent = fmtRp(equity());
+    if (WEB.aktif && WEB.me) {
+      var wPos = WEB.me.posisi || [];
+      var wMargin = wPos.reduce(function(s, x){ return s + x.margin; }, 0);
+      var wEq = WEB.me.saldo + wPos.reduce(function(s, x){ return s + x.margin + x.pnl; }, 0);
+      document.getElementById("akSaldo").textContent = fmtRp(WEB.me.saldo);
+      document.getElementById("akMargin").textContent = fmtRp(wMargin);
+      document.getElementById("akEquity").textContent = fmtRp(wEq);
+    } else {
+      document.getElementById("akSaldo").textContent = fmtRp(state.balance);
+      document.getElementById("akMargin").textContent = fmtRp(marginTerpakai());
+      document.getElementById("akEquity").textContent = fmtRp(equity());
+    }
     var p = pairs[sel.kode], m = parseMargin(), lev = parseInt(document.getElementById("levRange").value, 10);
     document.getElementById("levVal").textContent = lev + "x";
     document.getElementById("marginVal").textContent = fmtRp(m);
@@ -406,6 +518,28 @@
 
   /* ---------- render: posisi + riwayat ---------- */
   function renderPosisi(){
+    if (WEB.aktif && WEB.me) {
+      var tbW = document.getElementById("posBody");
+      var psW = WEB.me.posisi || [];
+      document.getElementById("posKosong").style.display = psW.length ? "none" : "block";
+      document.getElementById("posKosong").textContent = "Belum ada posisi kebuka (mode asli). Pilih pair, atur leverage + margin, terus buka Long/Short.";
+      document.getElementById("posCount").textContent = psW.length ? psW.length + " posisi • maks " + MAX_POS : "";
+      tbW.innerHTML = psW.map(function(pos){
+        var pct = Math.round(pos.pnl / pos.margin * 1000) / 10;
+        return '<tr><td><b>' + esc(pos.kode) + '</b><span style="color:var(--muted-2)">/IDR</span><div style="color:var(--muted); font-size:12px">' + esc(pos.jenis) + '</div></td>' +
+          '<td><span class="badge ' + pos.arah + '">' + (pos.arah === "long" ? "LONG" : "SHORT") + ' ' + pos.lev + 'x</span></td>' +
+          '<td class="r num">' + fmtRp(pos.margin) + '</td>' +
+          '<td class="r num">' + fmtHarga(pos.entry) + '</td>' +
+          '<td class="r num">' + fmtHarga(pos.hargaNow) + '</td>' +
+          '<td class="r num ' + (pos.pnl >= 0 ? "up" : "down") + '"><b>' + (pos.pnl >= 0 ? "+" : "−") + fmtRp(pos.pnl).slice(3) + '</b><div style="font-size:12px">' + (pct >= 0 ? "+" : "") + pct + '%</div></td>' +
+          '<td class="r num" style="color:var(--red)">' + fmtHarga(pos.likuidasi) + '</td>' +
+          '<td class="r"><button type="button" class="btn-close" data-tutup="' + pos.id + '">Tutup</button></td></tr>';
+      }).join("");
+      Array.prototype.forEach.call(tbW.querySelectorAll("[data-tutup]"), function(btn){
+        btn.addEventListener("click", function(){ tutupPosisi(parseInt(btn.getAttribute("data-tutup"), 10), false); });
+      });
+      return;
+    }
     var tb = document.getElementById("posBody");
     document.getElementById("posKosong").style.display = state.positions.length ? "none" : "block";
     document.getElementById("posCount").textContent = state.positions.length ? state.positions.length + " posisi • maks " + MAX_POS : "";
@@ -428,6 +562,13 @@
     });
   }
   function renderRiwayat(){
+    if (WEB.aktif) {
+      document.getElementById("histBody").innerHTML = "";
+      var hk = document.getElementById("histKosong");
+      hk.style.display = "block";
+      hk.textContent = "Riwayat versi web belum ditampilin di sini — notif posisi ditutup selalu masuk ke DM WA lu dari bot.";
+      return;
+    }
     var tb = document.getElementById("histBody");
     document.getElementById("histKosong").style.display = state.history.length ? "none" : "block";
     tb.innerHTML = state.history.slice(0, 20).map(function(h){
@@ -446,6 +587,7 @@
   /* ---------- aksi ---------- */
   function showErr(msg){ var e = document.getElementById("orderErr"); if (!msg) { e.style.display = "none"; e.textContent = ""; return; } e.style.display = "block"; e.textContent = msg; }
   function bukaPosisi(){
+    if (WEB.aktif) { bukaPosisiWeb(); return; }
     showErr("");
     var p = pairs[sel.kode]; if (!p) return;
     var lev = parseInt(document.getElementById("levRange").value, 10);
@@ -460,6 +602,7 @@
     toast("📈 Posisi #" + pos.id + " kebuka: " + pos.kode + " " + pos.arah.toUpperCase() + " " + lev + "x @ " + fmtHarga(pos.entry));
   }
   function tutupPosisi(id, likuidasi){
+    if (WEB.aktif && !likuidasi) { tutupPosisiWeb(id); return; }
     var idx = state.positions.findIndex(function(x){ return x.id === id; });
     if (idx < 0) return;
     var pos = state.positions[idx];
@@ -503,7 +646,7 @@
   mChips.innerHTML = [25, 50, 75, 100].map(function(pc){ return '<button type="button" class="chip" data-pct="' + pc + '">' + pc + '%</button>'; }).join("") +
     [100000, 1000000, 10000000].map(function(v){ return '<button type="button" class="chip" data-amt="' + v + '">' + fmtRp(v).slice(3) + '</button>'; }).join("");
   Array.prototype.forEach.call(mChips.querySelectorAll("[data-pct]"), function(ch){
-    ch.addEventListener("click", function(){ var pc = parseInt(ch.getAttribute("data-pct"), 10); document.getElementById("marginInput").value = Math.floor(state.balance * pc / 100); renderAkun(); });
+    ch.addEventListener("click", function(){ var pc = parseInt(ch.getAttribute("data-pct"), 10); document.getElementById("marginInput").value = Math.floor((WEB.aktif && WEB.me ? WEB.me.saldo : state.balance) * pc / 100); renderAkun(); });
   });
   Array.prototype.forEach.call(mChips.querySelectorAll("[data-amt]"), function(ch){
     ch.addEventListener("click", function(){ document.getElementById("marginInput").value = ch.getAttribute("data-amt"); renderAkun(); });
@@ -511,6 +654,13 @@
   document.getElementById("marginInput").addEventListener("input", renderAkun);
   document.getElementById("btnOpen").addEventListener("click", bukaPosisi);
   document.getElementById("btnReset").addEventListener("click", function(){
+    if (WEB.token) {
+      WEB.token = null; WEB.me = null; WEB.aktif = false;
+      try { localStorage.removeItem("bursaDhiksWebToken"); } catch(e){}
+      renderModeNote(); renderAll();
+      toast("Logout web selesai — balik ke mode simulasi. Cabut sesi permanen: ketik .web lagi di bot (link lama mati).");
+      return;
+    }
     if (!confirm("Reset saldo simulasi ke Rp 100.000.000? Semua posisi + riwayat dihapus.")) return;
     state = { balance: SALDO_AWAL, positions: [], history: [], seq: 0 };
     saveState(); renderAll(); toast("Saldo simulasi direset.");
@@ -537,11 +687,11 @@
       if (!m) return;
       var snap = JSON.parse(m[0]);
       window.SNAPSHOT = snap;
-      buildPairs(); sweepLikuidasi(); setDataPer(); renderAll();
+      buildPairs(); sweepLikuidasi(); setDataPer(); renderAll(); refreshWeb();
     }).catch(function(){});
   }
 
-  buildPairs(); setDataPer(); syncSeg(); syncMode(); sweepLikuidasi(); renderAll();
+  buildPairs(); setDataPer(); syncSeg(); syncMode(); sweepLikuidasi(); renderAll(); renderModeNote(); refreshWeb();
   setInterval(refreshData, 30000);
 })();
 </script>
