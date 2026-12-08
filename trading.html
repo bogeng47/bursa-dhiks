@@ -351,7 +351,7 @@
       el.innerHTML = "🟢 <b>Mode ASLI (web)</b> — kehubung sebagai <b>" + esc(WEB.me.nama || WEB.me.jid || "") + "</b>. Saldo & posisi di halaman ini ASLI dari bot, order dieksekusi bot ±2–5 detik.";
       btnR.textContent = "Logout dari web"; btnR.style.display = "";
     } else if (WEB.token) {
-      el.innerHTML = "⚠️ <b>Jembatan lagi offline</b> — sementara nampilin mode simulasi. Order ASLI ga bisa jalan sekarang; di bot tetep bisa: <b>.futures</b>";
+      el.innerHTML = "⚠️ <b>Jembatan lagi offline</b> — halaman nyambung ulang sendiri tiap 15 detik, tunggu bentar. Order ASLI belum bisa jalan; di bot tetep bisa: <b>.futures</b>";
       btnR.textContent = "Logout dari web"; btnR.style.display = "";
     } else {
       el.innerHTML = "🔒 <b>Mode ASLI aja</b> — halaman ini udah ga ada simulasi. Ketik <b>.web</b> di WA bot, terus buka link login dari DM buat trading pake saldo beneran.";
@@ -613,7 +613,7 @@
     document.getElementById("histBody").innerHTML = "";
     var hk = document.getElementById("histKosong");
     hk.style.display = "block";
-    hk.textContent = WEB.aktif ? "Riwayat versi web belum ditampilin di sini — notif posisi ditutup selalu masuk ke DM WA lu dari bot." : "Login dulu pake .web di bot — halaman ini mode ASLI aja, ga ada simulasi.";
+    hk.textContent = WEB.aktif ? "Riwayat versi web belum ditampilin di sini — notif posisi ditutup selalu masuk ke DM WA lu dari bot." : (WEB.token ? "Jembatan lagi offline — riwayat belum bisa dimuat. Notif posisi ditutup selalu masuk ke DM WA lu dari bot." : "Login dulu pake .web di bot — halaman ini mode ASLI aja, ga ada simulasi.");
   }
 
   function renderAll(){ renderTape(); renderPairs(); renderChart(); renderAkun(); renderPosisi(); renderRiwayat(); }
