@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796810764733,
+	"updated": 1796812770391,
 	"apiBase": "",
 	"toko": [],
 	"pabrik": [
@@ -17,16 +17,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 100335874,
-		"KONTRAKAN": 3016829,
-		"KOS": 1505090,
-		"RUKO": 10013131,
-		"APARTEMEN": 25126758,
-		"KOSPREM": 65361476,
-		"RUKOPREM": 115446346,
-		"APARTPREM": 316414946,
-		"KANTOR": 1018292471,
-		"RUMAH": 250126719
+		"TANAH": 101912542,
+		"KONTRAKAN": 3060347,
+		"KOS": 1525723,
+		"RUKO": 10256030,
+		"APARTEMEN": 25575425,
+		"KOSPREM": 66375115,
+		"RUKOPREM": 116979342,
+		"APARTPREM": 317426616,
+		"KANTOR": 1038790207,
+		"RUMAH": 252903275
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -48,7 +48,16 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 100335874
+			"totalNilai": 101912542
+		},
+		{
+			"jid": "628871456162",
+			"nama": "Kizora",
+			"bot": false,
+			"items": {
+				"TANAH": 1
+			},
+			"totalNilai": 101912542
 		},
 		{
 			"jid": "6285932520697",
@@ -57,7 +66,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 100335874
+			"totalNilai": 101912542
 		},
 		{
 			"jid": "6288210575589",
@@ -66,7 +75,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 100335874
+			"totalNilai": 101912542
 		},
 		{
 			"jid": "6285720161856",
@@ -75,7 +84,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 100335874
+			"totalNilai": 101912542
 		}
 	],
 	"listings": []
