@@ -1,29 +1,8 @@
 var KOTA = {
-	"updated": 1796572243558,
+	"updated": 1796810764733,
 	"apiBase": "",
-	"toko": [
-		{
-			"kode": "PWSM",
-			"perusahaan": "PWS Maju Sejahtera Tbk.",
-			"nama": "Warteg Lokal",
-			"owner": "6288210575589",
-			"rak": []
-		},
-		{
-			"kode": "BGN",
-			"perusahaan": "Badan Gooner Nasional",
-			"nama": "Nasi Padang",
-			"owner": "628982005656",
-			"rak": []
-		}
-	],
+	"toko": [],
 	"pabrik": [
-		{
-			"kode": "PWSM",
-			"perusahaan": "PWS Maju Sejahtera Tbk.",
-			"owner": "6288210575589",
-			"jenis": "teknologi"
-		},
 		{
 			"kode": "JAWA",
 			"perusahaan": "PT Jawanis Tbk",
@@ -35,62 +14,68 @@ var KOTA = {
 			"perusahaan": "PT Jawanis Tbk",
 			"owner": "6287864296057",
 			"jenis": "teknologi"
-		},
-		{
-			"kode": "RBX",
-			"perusahaan": "Roblox Crop",
-			"owner": "628871074057",
-			"jenis": "makanan"
-		},
-		{
-			"kode": "TELC",
-			"perusahaan": "Tel Aviv Corporation",
-			"owner": "6288210575589",
-			"jenis": "makanan"
 		}
 	],
 	"harga": {
-		"TANAH": 204116398,
-		"KONTRAKAN": 15331058,
-		"KOS": 7628490,
-		"RUKO": 50443889,
-		"APARTEMEN": 124866605,
-		"KOSPREM": 329492485,
-		"RUKOPREM": 582698162,
-		"APARTPREM": 1594313361,
-		"KANTOR": 5139966869,
-		"RUMAH": 252437605
+		"TANAH": 100335874,
+		"KONTRAKAN": 3016829,
+		"KOS": 1505090,
+		"RUKO": 10013131,
+		"APARTEMEN": 25126758,
+		"KOSPREM": 65361476,
+		"RUKOPREM": 115446346,
+		"APARTPREM": 316414946,
+		"KANTOR": 1018292471,
+		"RUMAH": 250126719
 	},
 	"penghuni": {
 		"TANAH": 0,
-		"KONTRAKAN": 2,
+		"KONTRAKAN": 4,
 		"KOS": 5,
 		"RUKO": 4,
 		"APARTEMEN": 10,
-		"KOSPREM": 3,
-		"RUKOPREM": 1,
-		"APARTPREM": 3,
+		"KOSPREM": 7,
+		"RUKOPREM": 2,
+		"APARTPREM": 4,
 		"KANTOR": 0,
 		"RUMAH": 2
 	},
 	"owners": [
 		{
+			"jid": "628871074057",
+			"nama": "DikaSukaTomboy",
+			"bot": false,
+			"items": {
+				"TANAH": 1
+			},
+			"totalNilai": 100335874
+		},
+		{
+			"jid": "6285932520697",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"TANAH": 1
+			},
+			"totalNilai": 100335874
+		},
+		{
 			"jid": "6288210575589",
 			"nama": "mawas aja",
 			"bot": false,
 			"items": {
-				"KOS": 1
+				"TANAH": 1
 			},
-			"totalNilai": 7628490
+			"totalNilai": 100335874
 		},
 		{
-			"jid": "628982005656",
-			"nama": "Rad_S",
+			"jid": "6285720161856",
+			"nama": "Kamiya",
 			"bot": false,
 			"items": {
-				"KOS": 1
+				"TANAH": 1
 			},
-			"totalNilai": 7628490
+			"totalNilai": 100335874
 		}
 	],
 	"listings": []
