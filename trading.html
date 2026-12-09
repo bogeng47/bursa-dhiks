@@ -277,7 +277,7 @@
   "use strict";
   var LS_KEY = "bursaDhiksTradingV1";
   var LEV_CHIPS = [2, 5, 10, 25, 50];
-  var MIN_MARGIN = 10000, MAX_MARGIN = 50000000, MAX_POS = 5, LIQ_PCT = 0.9, SALDO_AWAL = 100000000;
+  var MIN_MARGIN = 10000, MAX_POS = 5, LIQ_PCT = 0.9, SALDO_AWAL = 100000000;
 
   var state = loadState();
   var sel = { kode: null, arah: "long", mode: "candle", tf: 0 };
@@ -384,7 +384,6 @@
     var m = parseMargin();
     if (!m || m < MIN_MARGIN) return showErr("Margin minimal " + fmtRp(MIN_MARGIN) + ".");
     if (m > WEB.me.saldo) return showErr("Saldo asli kurang — saldo lu " + fmtRp(WEB.me.saldo) + ".");
-    if (m > MAX_MARGIN) return showErr("Margin maksimal " + fmtRp(MAX_MARGIN) + " per posisi.");
     if ((WEB.me.posisi || []).length >= MAX_POS) return showErr("Posisi kebuka udah maksimal (" + MAX_POS + "). Tutup dulu salah satu.");
     WEB.sibuk = true;
     var btn = document.getElementById("btnOpen");
@@ -614,7 +613,6 @@
     btn.textContent = sel.arah === "long" ? "BUKA LONG " + (p ? p.kode : "") : "BUKA SHORT " + (p ? p.kode : "");
     btn.className = "btn-open " + sel.arah;
     btn.disabled = !WEB.aktif;
-    if (WEB.aktif && m > MAX_MARGIN) { btn.disabled = true; btn.textContent = "MARGIN MAKS " + fmtRp(MAX_MARGIN); }
   }
 
   /* ---------- render: posisi + riwayat ---------- */
@@ -709,9 +707,8 @@
   document.getElementById("levRange").addEventListener("input", renderAkun);
   var mChips = document.getElementById("marginChips");
   mChips.innerHTML = [25, 50, 75, 100].map(function(pc){ return '<button type="button" class="chip" data-pct="' + pc + '">' + pc + '%</button>'; }).join("") +
-    [100000, 1000000, 10000000, 50000000].map(function(v){ return '<button type="button" class="chip" data-amt="' + v + '">' + fmtRp(v).slice(3) + '</button>'; }).join("");
   Array.prototype.forEach.call(mChips.querySelectorAll("[data-pct]"), function(ch){
-    ch.addEventListener("click", function(){ var pc = parseInt(ch.getAttribute("data-pct"), 10); document.getElementById("marginInput").value = Math.min(MAX_MARGIN, Math.floor((WEB.me ? WEB.me.saldo : 0) * pc / 100)); renderAkun(); });
+    ch.addEventListener("click", function(){ var pc = parseInt(ch.getAttribute("data-pct"), 10); document.getElementById("marginInput").value = Math.floor((WEB.me ? WEB.me.saldo : 0) * pc / 100); renderAkun(); });
   });
   Array.prototype.forEach.call(mChips.querySelectorAll("[data-amt]"), function(ch){
     ch.addEventListener("click", function(){ document.getElementById("marginInput").value = ch.getAttribute("data-amt"); renderAkun(); });
