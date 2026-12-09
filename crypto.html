@@ -485,5 +485,45 @@ function boot(S){
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') panel.classList.remove('open'); });
 })();
 </script>
+
+<script>
+// ---- LIVE STREAM (ide Dhika 2026-12-09): harga gerak per detik langsung dari bot lewat jembatan (SSE /api/market-stream, fallback polling /api/market). Snapshot GitHub tetap jadi sumber histori/berita & cadangan.
+(function(){
+  var lastBoot = 0, timerP = null;
+  function base(){ var S = window.SNAPSHOT; return (S && S.bridgeUrl) ? String(S.bridgeUrl).replace(/\/+$/, "") : null; }
+  function renderNanti(){
+    var sisa = 5000 - (Date.now() - lastBoot);
+    if (sisa <= 0) { lastBoot = Date.now(); if (window.boot) { try { window.boot(window.SNAPSHOT); } catch (e) {} } return; }
+    if (!timerP) timerP = setTimeout(function(){ timerP = null; lastBoot = Date.now(); if (window.boot) { try { window.boot(window.SNAPSHOT); } catch (e) {} } }, sisa);
+  }
+  function apply(d){
+    if (!d || !window.SNAPSHOT) return;
+    var S = window.SNAPSHOT, berubah = false;
+    if (d.saham && S.saham) S.saham.forEach(function(s){ if (d.saham[s.kode] != null && d.saham[s.kode] !== s.harga) { s.harga = d.saham[s.kode]; berubah = true; } });
+    if (d.properti && S.properti) S.properti.forEach(function(p){ if (d.properti[p.kode] != null && d.properti[p.kode] !== p.harga) { p.harga = d.properti[p.kode]; berubah = true; } });
+    if (d.kripto && S.kripto) S.kripto.forEach(function(t){ var k = t.ticker || t.kode; if (d.kripto[k] != null && d.kripto[k] !== t.harga) { t.harga = d.kripto[k]; berubah = true; } });
+    if (berubah) renderNanti();
+  }
+  async function stream(){
+    var b = base(); if (!b) return false;
+    try {
+      var r = await fetch(b + "/api/market-stream"); if (!r.ok || !r.body) return false;
+      var reader = r.body.getReader(), dec = new TextDecoder(), buf = "";
+      while (true) {
+        var x = await reader.read(); if (x.done) break;
+        buf += dec.decode(x.value, { stream: true });
+        var blok = buf.split("\n\n"); buf = blok.pop();
+        for (var i = 0; i < blok.length; i++) { var ln = blok[i].split("\n").find(function(l){ return l.indexOf("data: ") === 0; }); if (ln) { try { apply(JSON.parse(ln.slice(6))); } catch (e) {} } }
+      }
+    } catch (e) {}
+    return false;
+  }
+  async function poll(){
+    var b = base(); if (!b) return;
+    try { var r = await fetch(b + "/api/market"); if (r.ok) apply(await r.json()); } catch (e) {}
+  }
+  (async function(){ var ok = await stream(); while (!ok) { await poll(); await new Promise(function(res){ setTimeout(res, 2000); }); ok = await stream(); } })();
+})();
+</script>
 </body>
 </html>
