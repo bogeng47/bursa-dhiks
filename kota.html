@@ -37,6 +37,11 @@
 	.rbtn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: var(--txt); border-radius: 999px; padding: 7px 13px; cursor: pointer; font-size: 12.5px; font-family: inherit; }
 	.rbtn:hover, .rbtn.aktif { border-color: var(--amber); background: rgba(255,180,84,.16); }
 	.rbtn.keluar { border-color: rgba(255,120,120,.55); }
+	#pasarBox { margin-top: 9px; border-top: 1px dashed rgba(255,255,255,.12); padding-top: 8px; }
+	#pasarHead { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--amber); margin-bottom: 5px; }
+	#pasarIsi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; max-height: 148px; overflow-y: auto; }
+	.prow { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; font-size: 11.5px; color: var(--mut); border-bottom: 1px dashed rgba(255,255,255,.06); }
+	.prow b { color: var(--txt); font-variant-numeric: tabular-nums; font-weight: 600; }
 	#btnMasuk { margin-top: 10px; width: 100%; background: rgba(255,180,84,.16); border: 1px solid var(--amber); color: var(--txt); border-radius: 10px; padding: 8px; cursor: pointer; font-size: 13px; display: none; font-family: inherit; }
 	#chipMasak { left: 50%; transform: translateX(-50%); top: 14px; padding: 9px 14px; font-size: 12.5px; display: none; z-index: 5; }
 	#aksiPanel { left: 50%; transform: translateX(-50%); bottom: 76px; width: min(430px, calc(100vw - 28px)); padding: 13px 14px; display: none; z-index: 6; max-height: 48vh; overflow-y: auto; }
@@ -63,6 +68,7 @@
 	</div>
 	<p id="stUpdate" style="margin-top:8px"></p>
 	<p id="stJam" style="margin-top:2px"></p>
+	<div id="pasarBox"><div id="pasarHead">💹 Harga Pasar Kota <span id="pasarLive" style="color:#ff9d8a;text-transform:none;letter-spacing:0">menyambung…</span></div><div id="pasarIsi"></div></div>
 </div>
 
 <div class="card" id="members"><h2>Pemilik Properti</h2><div id="mlist"></div></div>
@@ -76,6 +82,7 @@
 <div class="card" id="aksiPanel"><div id="aksiJudul"></div><div id="aksiIsi"></div></div>
 <div class="card" id="err"></div>
 
+<script src="data.js"></script>
 <script src="kota-data.js"></script>
 <script type="module">
 import * as THREE from "three";
@@ -357,10 +364,12 @@ function kavling(x, z, isi) {
 	p.rotation.x = -Math.PI / 2; p.position.set(x, 0.015, z); p.receiveShadow = true; grupKota.add(p);
 	if (!isi) { const lb = labelSprite("kavling kosong", { color: "#5d6b80", size: 26, bold: false }); lb.position.set(x, 2.4, z); grupKota.add(lb); }
 }
+const SEMUA_INFO = [];
 function tempatkan(unit, x, z, info) {
 	unit.position.set(x, 0, z);
 	unit.traverse((o) => { if (o.isMesh) { o.userData.info = info; klikTarget.push(o); } });
 	grupKota.add(unit);
+	SEMUA_INFO.push(info);
 	return unit;
 }
 
@@ -561,6 +570,66 @@ renderer.domElement.addEventListener("pointerup", (e) => {
 
 terapkanWaktu();
 setInterval(terapkanWaktu, 60000);
+
+// ---- LIVE PASAR KOTA (perintah Dhika 2026-12-09): harga properti & kendaraan gerak PER DETIK dari bot lewat jembatan (SSE /api/market-stream, fallback polling /api/market) ----
+const bridgeBaseK = () => (window.SNAPSHOT && SNAPSHOT.bridgeUrl) ? String(SNAPSHOT.bridgeUrl).replace(/\/+$/, "") : null;
+const pasarIsi = document.getElementById("pasarIsi");
+const selPasar = {};
+const prevPasar = {};
+function selBaru(key, nama) {
+	const r = document.createElement("div"); r.className = "prow";
+	const a = document.createElement("span"); a.textContent = nama;
+	const b = document.createElement("b"); b.textContent = "–";
+	r.appendChild(a); r.appendChild(b); pasarIsi.appendChild(r);
+	selPasar[key] = b;
+}
+for (const [kode, t] of Object.entries(TIPE)) selBaru("P:" + kode, t.nama);
+for (const [kode, nama] of [["SEPEDA", "Sepeda (pasar)"], ["MOTOR", "Motor (pasar)"], ["MOBIL", "Mobil (pasar)"]]) selBaru("K:" + kode, nama);
+selBaru("BENSIN", "Bensin /liter");
+let liveNyala = false;
+function catatSel(key, val) {
+	const el = selPasar[key]; if (!el || val == null) return;
+	const lama = prevPasar[key];
+	el.textContent = "Rp" + fmt(val);
+	el.style.color = lama == null || val === lama ? "" : val > lama ? "#7ee2a8" : "#ff9d8a";
+	prevPasar[key] = val;
+}
+function updatePasar(d) {
+	if (!d) return;
+	if (d.properti) { Object.assign(KOTA.harga, d.properti); for (const inf of SEMUA_INFO) if (KOTA.harga[inf.kode] != null) inf.nilai = KOTA.harga[inf.kode]; for (const [k, v] of Object.entries(d.properti)) catatSel("P:" + k, v); }
+	if (d.kendaraan) for (const [k, v] of Object.entries(d.kendaraan)) catatSel("K:" + k, v);
+	if (d.bensin) catatSel("BENSIN", d.bensin);
+	try { document.getElementById("stNilai").textContent = "Rp" + fmt(KOTA.owners.reduce((s, o) => s + Object.entries(o.items || {}).reduce((s2, [k2, n2]) => s2 + (KOTA.harga[k2] || 0) * n2, 0), 0)).replace(/(\.\d{3})(\.\d{3})$/, "$1 jt+").replace(/^Rp(\d{1,3})\.(\d{3})\.(\d{3})$/, (m, a, b) => "Rp" + a + "," + b[0] + " M"); } catch (e) {}
+	if (infoKlik && infoBox.style.display === "block") {
+		document.getElementById("infoTable").innerHTML =
+			`<tr><td>Pemilik</td><td>${infoKlik.pemilik}</td></tr>` +
+			`<tr><td>Nilai pasar</td><td>Rp${fmt(infoKlik.nilai)}</td></tr>` +
+			`<tr><td>Penghuni NPC</td><td>${infoKlik.penghuni} orang</td></tr>` +
+			(infoKlik.toko ? `<tr><td>Status</td><td>Toko asli member ✅ — klik 2x buat masuk & belanja</td></tr>` : infoKlik.pabrik ? `<tr><td>Status</td><td>Pabrik asli perusahaan member ✅ — produksinya jalan di bot</td></tr>` : `<tr><td>Status</td><td>Properti asli member ✅</td></tr>`);
+	}
+	if (!liveNyala) { liveNyala = true; const pl = document.getElementById("pasarLive"); pl.textContent = "🔴 LIVE"; pl.style.color = "#7ee2a8"; }
+	document.getElementById("stUpdate").textContent = "🔴 LIVE — harga pasar kota gerak per detik • " + new Date(d.ts || Date.now()).toLocaleTimeString("id-ID");
+}
+async function streamPasar() {
+	const base = bridgeBaseK(); if (!base) return false;
+	try {
+		const r = await fetch(base + "/api/market-stream");
+		if (!r.ok || !r.body) return false;
+		const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+		while (true) {
+			const { done, value } = await reader.read(); if (done) break;
+			buf += dec.decode(value, { stream: true });
+			const blok = buf.split("\n\n"); buf = blok.pop();
+			for (const b of blok) { const ln = b.split("\n").find((x) => x.indexOf("data: ") === 0); if (ln) { try { updatePasar(JSON.parse(ln.slice(6))); } catch (e) {} } }
+		}
+	} catch (e) {}
+	return false;
+}
+async function pollPasar() {
+	const base = bridgeBaseK(); if (!base) return;
+	try { const r = await fetch(base + "/api/market"); if (r.ok) updatePasar(await r.json()); } catch (e) {}
+}
+(async () => { let jalan = await streamPasar(); while (!jalan) { await pollPasar(); await new Promise((res) => setTimeout(res, 2000)); jalan = await streamPasar(); } })();
 
 // ---- INTERIOR RUMAH 3D (perintah Dhika 2026-12-04) ----
 // Masuk rumah: KLIK 2x bangunannya (atau tombol "Masuk ke dalam" di panel info).
