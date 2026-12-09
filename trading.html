@@ -68,7 +68,7 @@
   .pair-title .kode{font-size:19px; font-weight:800; letter-spacing:.02em}
   .pair-title .nama{color:var(--muted); font-size:13px}
   .big-price{font-size:27px; font-weight:700}
-  .chart-tools{display:flex; gap:6px}
+  .chart-tools{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
   .tool-btn{background:var(--panel-2); color:var(--muted); border:1px solid var(--border-strong); border-radius:6px; font-size:12.5px; font-weight:600; padding:5px 10px; cursor:pointer}
   .tool-btn.active{color:var(--amber); border-color:var(--amber)}
   .chart-box{padding:10px 8px 4px}
@@ -198,6 +198,11 @@
             <span class="num" id="pairChg" style="font-size:14px">—</span>
           </div>
           <div class="chart-tools">
+            <button class="tool-btn" type="button" data-tf="3600000">1J</button>
+            <button class="tool-btn" type="button" data-tf="10800000">3J</button>
+            <button class="tool-btn" type="button" data-tf="86400000">1H</button>
+            <button class="tool-btn" type="button" data-tf="604800000">7H</button>
+            <button class="tool-btn active" type="button" data-tf="0">Semua</button>
             <button class="tool-btn active" id="btnCandle" type="button">Candle</button>
             <button class="tool-btn" id="btnLine" type="button">Line</button>
           </div>
@@ -275,7 +280,7 @@
   var MIN_MARGIN = 10000, MAX_POS = 5, LIQ_PCT = 0.9, SALDO_AWAL = 100000000;
 
   var state = loadState();
-  var sel = { kode: null, arah: "long", mode: "candle" };
+  var sel = { kode: null, arah: "long", mode: "candle", tf: 0 };
   var pairs = {}; // kode -> {kode, nama, jenis, harga, prev, histori}
   var liveTick = { kode: null }; // [gerak dikit] pair terpilih yang harganya digeser tiap tick (simulasi aja)
   var tutupDiam = false; // tutup massal: redam toast per posisi
@@ -511,7 +516,9 @@
     chgEl.className = "num " + (c >= 0 ? "up" : "down");
     hp.className = "big-price num " + (c >= 0 ? "up" : "down");
 
-    var hist = (p.histori || []).slice(), W = 720, H = 300, PAD = 8;
+    var histAll = (p.histori || []).slice(), W = 720, H = 300, PAD = 8;
+    var hist = histAll, tfLbl = "";
+    if (sel.tf > 0 && histAll.length > 2) { var tCut = histAll[histAll.length - 1].t - sel.tf; var hf = histAll.filter(function(x){ return x.t >= tCut; }); if (hf.length >= 2) { hist = hf; tfLbl = " • TF " + (sel.tf >= 86400000 ? (sel.tf / 86400000) + " hari" : (sel.tf / 3600000) + " jam"); } }
     var box = document.getElementById("chartBox"), note = document.getElementById("chartNote");
     if (hist.length < 2) { box.innerHTML = '<div class="kosong">Histori harga belum cukup buat grafik.</div>'; note.textContent = ""; return; }
     var prices = hist.map(function(x){ return x.p; });
@@ -566,6 +573,7 @@
     }
     box.innerHTML = svg;
     if (myPos.length) note.textContent += " • garis putus-putus = entry posisi lu (label = PnL live), titik-titik merah = harga likuidasi, garis kuning = harga sekarang";
+    note.textContent += tfLbl;
   }
 
   /* ---------- render: akun + order ---------- */
@@ -720,6 +728,7 @@
   });
   document.getElementById("btnCandle").addEventListener("click", function(){ sel.mode = "candle"; syncMode(); renderChart(); });
   document.getElementById("btnLine").addEventListener("click", function(){ sel.mode = "line"; syncMode(); renderChart(); });
+  document.querySelectorAll("[data-tf]").forEach(function(b){ b.addEventListener("click", function(){ sel.tf = parseInt(b.getAttribute("data-tf"), 10) || 0; document.querySelectorAll("[data-tf]").forEach(function(x){ x.classList.toggle("active", x === b); }); renderChart(); }); });
   function syncMode(){
     document.getElementById("btnCandle").className = "tool-btn" + (sel.mode === "candle" ? " active" : "");
     document.getElementById("btnLine").className = "tool-btn" + (sel.mode === "line" ? " active" : "");
