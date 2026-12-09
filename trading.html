@@ -277,7 +277,7 @@
   "use strict";
   var LS_KEY = "bursaDhiksTradingV1";
   var LEV_CHIPS = [2, 5, 10, 25, 50];
-  var MIN_MARGIN = 10000, MAX_MARGIN = 10000000, MAX_POS = 5, LIQ_PCT = 0.9, SALDO_AWAL = 100000000;
+  var MIN_MARGIN = 10000, MAX_MARGIN = 50000000, MAX_POS = 5, LIQ_PCT = 0.9, SALDO_AWAL = 100000000;
 
   var state = loadState();
   var sel = { kode: null, arah: "long", mode: "candle", tf: 0 };
@@ -709,7 +709,7 @@
   document.getElementById("levRange").addEventListener("input", renderAkun);
   var mChips = document.getElementById("marginChips");
   mChips.innerHTML = [25, 50, 75, 100].map(function(pc){ return '<button type="button" class="chip" data-pct="' + pc + '">' + pc + '%</button>'; }).join("") +
-    [100000, 1000000, 10000000].map(function(v){ return '<button type="button" class="chip" data-amt="' + v + '">' + fmtRp(v).slice(3) + '</button>'; }).join("");
+    [100000, 1000000, 10000000, 50000000].map(function(v){ return '<button type="button" class="chip" data-amt="' + v + '">' + fmtRp(v).slice(3) + '</button>'; }).join("");
   Array.prototype.forEach.call(mChips.querySelectorAll("[data-pct]"), function(ch){
     ch.addEventListener("click", function(){ var pc = parseInt(ch.getAttribute("data-pct"), 10); document.getElementById("marginInput").value = Math.min(MAX_MARGIN, Math.floor((WEB.me ? WEB.me.saldo : 0) * pc / 100)); renderAkun(); });
   });
