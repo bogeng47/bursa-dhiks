@@ -310,6 +310,7 @@
     webFetch("/api/me").then(function(j){
       if (j && j.ok) { WEB.me = j; WEB.aktif = true; if (j.harga) { for (var kH in j.harga) if (pairs[kH]) pairs[kH].harga = j.harga[kH]; } }
       else { WEB.aktif = false; }
+      if (WEB.aktif) mulaiStream();
       renderModeNote(); renderAll();
     }).catch(function(e){
       if (String(e && e.message) === "401") {
@@ -318,6 +319,51 @@
         toast("Sesi web kedaluwarsa — login ulang lewat .web di bot.");
       } else WEB.aktif = false;
       renderModeNote(); renderAkun(); renderPosisi(); renderRiwayat();
+    });
+  }
+  // [real-time] Stream push dari jembatan: data didorong tiap state bot berubah (bukan polling).
+  var streamCtl = null;
+  function mulaiStream(){
+    var base = bridgeBase();
+    if (!base || !WEB.token || streamCtl) return;
+    var ctl = { mati: false };
+    streamCtl = ctl;
+    fetch(base + "/api/stream", { headers: { "Authorization": "Bearer " + WEB.token } }).then(function(r){
+      if (r.status === 401) throw new Error("401");
+      if (!r.ok || !r.body) throw new Error("stream gagal");
+      WEB.streamHidup = true;
+      var reader = r.body.getReader();
+      var dec = new TextDecoder();
+      var buf = "";
+      function baca(){
+        if (ctl.mati) return;
+        reader.read().then(function(h){
+          if (h.done) { WEB.streamHidup = false; streamCtl = null; return; }
+          buf += dec.decode(h.value, { stream: true });
+          var idx;
+          while ((idx = buf.indexOf("\n\n")) >= 0) {
+            var blok = buf.slice(0, idx); buf = buf.slice(idx + 2);
+            var baris = null;
+            blok.split("\n").forEach(function(x){ if (x.indexOf("data: ") === 0) baris = x; });
+            if (baris) {
+              try {
+                var j = JSON.parse(baris.slice(6));
+                if (j && j.ok) { WEB.me = j; WEB.aktif = true; if (j.harga) { for (var kS in j.harga) if (pairs[kS]) pairs[kS].harga = j.harga[kS]; } renderModeNote(); renderAll(); }
+              } catch(e){}
+            }
+          }
+          baca();
+        }).catch(function(){ WEB.streamHidup = false; streamCtl = null; });
+      }
+      baca();
+    }).catch(function(e){
+      streamCtl = null; WEB.streamHidup = false;
+      if (String(e && e.message) === "401") {
+        WEB.token = null; WEB.me = null; WEB.aktif = false;
+        try { localStorage.removeItem("bursaDhiksWebToken"); } catch(err){}
+        toast("Sesi web kedaluwarsa — login ulang lewat .web di bot.");
+        renderModeNote(); renderAkun(); renderPosisi(); renderRiwayat();
+      }
     });
   }
   function tutupSemuaWeb(){
@@ -356,7 +402,7 @@
     var el = document.getElementById("simNote");
     var btnR = document.getElementById("btnReset");
     if (WEB.aktif && WEB.me) {
-      el.innerHTML = "🟢 <b>Mode ASLI (web)</b> — kehubung sebagai <b>" + esc(WEB.me.nama || WEB.me.jid || "") + "</b>. Saldo & posisi di halaman ini ASLI dari bot, order dieksekusi bot ±2–5 detik.";
+      el.innerHTML = "🟢 <b>Mode ASLI (web)</b> — kehubung sebagai <b>" + esc(WEB.me.nama || WEB.me.jid || "") + "</b>. Saldo & posisi di halaman ini ASLI dari bot, ngalir real-time, order dieksekusi bot ±1–2 detik.";
       btnR.textContent = "Logout dari web"; btnR.style.display = "";
     } else if (WEB.token) {
       el.innerHTML = "⚠️ <b>Jembatan lagi offline</b> — halaman nyambung ulang sendiri tiap 15 detik, tunggu bentar. Order ASLI belum bisa jalan; di bot tetep bisa: <b>.futures</b>";
@@ -754,7 +800,8 @@
   // kalo lagi offline (tunnel mati), coba nyambung lagi tiap 15 detik — data.js bawa alamat tunnel yang baru
   setInterval(function(){ if (WEB.token && !WEB.aktif) refreshData(); }, 15000);
   // mode ASLI: tarik harga + posisi live dari jembatan tiap 5 detik (snapshot data.js cuma 1 menit)
-  setInterval(function(){ if (WEB.aktif) refreshWeb(); }, 5000);
+  setInterval(function(){ if (WEB.aktif && !WEB.streamHidup) refreshWeb(); }, 5000);
+  setInterval(function(){ if (WEB.token && WEB.aktif && !streamCtl) mulaiStream(); }, 8000);
 })();
 </script>
 </body>
