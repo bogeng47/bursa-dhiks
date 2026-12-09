@@ -710,9 +710,6 @@
   Array.prototype.forEach.call(mChips.querySelectorAll("[data-pct]"), function(ch){
     ch.addEventListener("click", function(){ var pc = parseInt(ch.getAttribute("data-pct"), 10); document.getElementById("marginInput").value = Math.floor((WEB.me ? WEB.me.saldo : 0) * pc / 100); renderAkun(); });
   });
-  Array.prototype.forEach.call(mChips.querySelectorAll("[data-amt]"), function(ch){
-    ch.addEventListener("click", function(){ document.getElementById("marginInput").value = ch.getAttribute("data-amt"); renderAkun(); });
-  });
   document.getElementById("marginInput").addEventListener("input", renderAkun);
   document.getElementById("btnOpen").addEventListener("click", bukaPosisi);
   document.getElementById("btnReset").addEventListener("click", function(){
