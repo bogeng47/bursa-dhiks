@@ -220,6 +220,14 @@
         <div class="kosong" id="posKosong">Belum ada posisi kebuka. Pilih pair, atur leverage + margin, terus buka Long/Short.</div>
       </section>
 
+      <section class="panel" aria-label="Order limit menunggu" id="limitPanel" style="display:none">
+        <div class="panel-head"><h2>ORDER LIMIT MENUNGGU</h2><span class="num" id="limitCount" style="color:var(--muted); font-size:12.5px"></span></div>
+        <div style="overflow-x:auto"><table class="pos">
+          <thead><tr><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Target entry</th><th class="r">Harga kini</th><th class="r">SL / TP</th><th></th></tr></thead>
+          <tbody id="limitBody"></tbody>
+        </table></div>
+      </section>
+
       <section class="panel" aria-label="Riwayat trading">
         <div class="panel-head"><h2>RIWAYAT</h2></div>
         <div style="overflow-x:auto"><table class="pos">
@@ -250,6 +258,15 @@
         <div class="lbl"><span>MARGIN</span><b class="num" id="marginVal">Rp 0</b></div>
         <div class="margin-in"><input id="marginInput" type="text" inputmode="numeric" value="1000000" aria-label="Margin dalam Rupiah" /><span>IDR</span></div>
         <div class="chips" id="marginChips" style="margin-top:6px"></div>
+
+        <div class="lbl" style="margin-top:14px"><span>HARGA ENTRY (LIMIT)</span><b style="color:var(--muted); font-weight:400">opsional</b></div>
+        <div class="margin-in"><input id="entryInput" type="text" inputmode="decimal" placeholder="Kosongkan = langsung masuk" aria-label="Harga entry limit" /><span>IDR</span></div>
+        <div style="color:var(--muted); font-size:12px; margin-top:4px">Kalo diisi: posisi OTOMATIS kebuka pas harga nyentuh angka ini (berlaku 3 hari, bisa dibatalin).</div>
+        <div class="lbl" style="margin-top:12px"><span>STOP LOSS / TAKE PROFIT</span><b style="color:var(--muted); font-weight:400">opsional</b></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+          <div class="margin-in"><input id="slInput" type="text" inputmode="decimal" placeholder="Harga SL" aria-label="Stop loss" /><span>SL</span></div>
+          <div class="margin-in"><input id="tpInput" type="text" inputmode="decimal" placeholder="Harga TP" aria-label="Take profit" /><span>TP</span></div>
+        </div>
 
         <div style="margin-top:14px">
           <div class="info-row"><span>Harga entry (live)</span><b class="num" id="infEntry">—</b></div>
@@ -422,19 +439,21 @@
       }).catch(function(){ if (tries >= 25) { clearInterval(iv); selesai({ status: "timeout", pesan: "Jembatan putus pas nunggu hasil order." }); } });
     }, 1000);
   }
+  function parseHargaInput(id){ var v = (document.getElementById(id).value || "").replace(/\./g, "").replace(",", ".").replace(/[^0-9.]/g, ""); var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
   function bukaPosisiWeb(){
     if (WEB.sibuk) return;
     showErr("");
     var p = pairs[sel.kode]; if (!p || !WEB.me) return;
     var lev = parseInt(document.getElementById("levRange").value, 10);
     var m = parseMargin();
+    var entryT = parseHargaInput("entryInput"), slT = parseHargaInput("slInput"), tpT = parseHargaInput("tpInput");
     if (!m || m < MIN_MARGIN) return showErr("Margin minimal " + fmtRp(MIN_MARGIN) + ".");
     if (m > WEB.me.saldo) return showErr("Saldo asli kurang — saldo lu " + fmtRp(WEB.me.saldo) + ".");
     if ((WEB.me.posisi || []).length >= MAX_POS) return showErr("Posisi kebuka udah maksimal (" + MAX_POS + "). Tutup dulu salah satu.");
     WEB.sibuk = true;
     var btn = document.getElementById("btnOpen");
     btn.disabled = true; btn.textContent = "Mengirim order…";
-    webFetch("/api/order", { method: "POST", body: JSON.stringify({ aksi: "buka", kode: p.kode, arah: sel.arah, lev: lev, margin: m }) }).then(function(j){
+    webFetch("/api/order", { method: "POST", body: JSON.stringify({ aksi: "buka", kode: p.kode, arah: sel.arah, lev: lev, margin: m, entry: entryT, sl: slT, tp: tpT }) }).then(function(j){
       if (!j || !j.ok || !j.orderId) throw new Error("kirim gagal");
       pollOrder(j.orderId, function(hasil){
         WEB.sibuk = false; btn.disabled = false;
@@ -675,7 +694,7 @@
         return '<tr><td><b>' + esc(pos.kode) + '</b><span style="color:var(--muted-2)">/IDR</span><div style="color:var(--muted); font-size:12px">' + esc(pos.jenis) + '</div></td>' +
           '<td><span class="badge ' + pos.arah + '">' + (pos.arah === "long" ? "LONG" : "SHORT") + ' ' + pos.lev + 'x</span></td>' +
           '<td class="r num">' + fmtRp(pos.margin) + '</td>' +
-          '<td class="r num">' + fmtHarga(pos.entry) + '</td>' +
+          '<td class="r num">' + fmtHarga(pos.entry) + ((pos.sl || pos.tp) ? '<div style="font-size:11.5px; color:var(--muted)">' + (pos.sl ? '🛑 ' + fmtHarga(pos.sl) : '') + (pos.sl && pos.tp ? ' • ' : '') + (pos.tp ? '🎯 ' + fmtHarga(pos.tp) : '') + '</div>' : '') + '</td>' +
           '<td class="r num">' + fmtHarga(pos.hargaNow) + '</td>' +
           '<td class="r num ' + (pos.pnl >= 0 ? "up" : "down") + '"><b>' + (pos.pnl >= 0 ? "+" : "−") + fmtRp(pos.pnl).slice(3) + '</b><div style="font-size:12px">' + (pct >= 0 ? "+" : "") + pct + '%</div></td>' +
           '<td class="r num" style="color:var(--red)">' + fmtHarga(pos.likuidasi) + '</td>' +
@@ -693,6 +712,36 @@
     document.getElementById("posCount").textContent = "";
     document.getElementById("btnCloseAll").style.display = "none";
   }
+  function renderLimit(){
+    var panel = document.getElementById("limitPanel");
+    var ls = (WEB.aktif && WEB.me && WEB.me.limit) || [];
+    panel.style.display = ls.length ? "" : "none";
+    document.getElementById("limitCount").textContent = ls.length ? ls.length + " order nunggu harga" : "";
+    document.getElementById("limitBody").innerHTML = ls.map(function(L){
+      return '<tr><td><b>' + esc(L.kode) + '</b><span style="color:var(--muted-2)">/IDR</span><div style="color:var(--muted); font-size:12px">' + esc(L.jenis || "") + '</div></td>' +
+        '<td><span class="badge ' + L.arah + '">' + (L.arah === "long" ? "LONG" : "SHORT") + ' ' + L.lev + 'x</span></td>' +
+        '<td class="r num">' + fmtRp(L.margin) + '</td>' +
+        '<td class="r num">' + fmtHarga(L.entryTarget) + '</td>' +
+        '<td class="r num">' + (L.hargaNow ? fmtHarga(L.hargaNow) : "—") + '</td>' +
+        '<td class="r num" style="color:var(--muted)">' + ((L.sl || L.tp) ? (L.sl ? '🛑 ' + fmtHarga(L.sl) : '') + (L.sl && L.tp ? ' • ' : '') + (L.tp ? '🎯 ' + fmtHarga(L.tp) : '') : '—') + '</td>' +
+        '<td class="r"><button type="button" class="btn-close" data-batal-limit="' + L.id + '">Batalin</button></td></tr>';
+    }).join("");
+    Array.prototype.forEach.call(panel.querySelectorAll("[data-batal-limit]"), function(btn){
+      btn.addEventListener("click", function(){ batalLimit(parseInt(btn.getAttribute("data-batal-limit"), 10)); });
+    });
+  }
+  function batalLimit(id){
+    if (WEB.sibuk) return;
+    WEB.sibuk = true;
+    webFetch("/api/order", { method: "POST", body: JSON.stringify({ aksi: "batal-limit", limitId: id }) }).then(function(j){
+      if (!j || !j.ok || !j.orderId) throw new Error("kirim gagal");
+      pollOrder(j.orderId, function(hasil){
+        WEB.sibuk = false;
+        toast((hasil.status === "done" ? "✅ " : "⚠️ ") + (hasil.pesan || ""));
+        refreshWeb();
+      });
+    }).catch(function(){ WEB.sibuk = false; toast("⚠️ Gagal ngirim — jembatan offline."); });
+  }
   function renderRiwayat(){
     document.getElementById("histBody").innerHTML = "";
     var hk = document.getElementById("histKosong");
@@ -700,7 +749,7 @@
     hk.textContent = WEB.aktif ? "Riwayat versi web belum ditampilin di sini — notif posisi ditutup selalu masuk ke DM WA lu dari bot." : (WEB.token ? "Jembatan lagi offline — riwayat belum bisa dimuat. Notif posisi ditutup selalu masuk ke DM WA lu dari bot." : "Login dulu pake .web di bot — halaman ini mode ASLI aja, ga ada simulasi.");
   }
 
-  function renderAll(){ renderTape(); renderPairs(); renderChart(); renderAkun(); renderPosisi(); renderRiwayat(); }
+  function renderAll(){ renderTape(); renderPairs(); renderChart(); renderAkun(); renderPosisi(); renderLimit(); renderRiwayat(); }
 
   /* ---------- aksi ---------- */
   function showErr(msg){ var e = document.getElementById("orderErr"); if (!msg) { e.style.display = "none"; e.textContent = ""; return; } e.style.display = "block"; e.textContent = msg; }
