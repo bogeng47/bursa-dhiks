@@ -706,7 +706,7 @@
   });
   document.getElementById("levRange").addEventListener("input", renderAkun);
   var mChips = document.getElementById("marginChips");
-  mChips.innerHTML = [25, 50, 75, 100].map(function(pc){ return '<button type="button" class="chip" data-pct="' + pc + '">' + pc + '%</button>'; }).join("") +
+  mChips.innerHTML = [25, 50, 75, 100].map(function(pc){ return '<button type="button" class="chip" data-pct="' + pc + '">' + pc + '%</button>'; }).join("");
   Array.prototype.forEach.call(mChips.querySelectorAll("[data-pct]"), function(ch){
     ch.addEventListener("click", function(){ var pc = parseInt(ch.getAttribute("data-pct"), 10); document.getElementById("marginInput").value = Math.floor((WEB.me ? WEB.me.saldo : 0) * pc / 100); renderAkun(); });
   });
