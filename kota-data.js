@@ -1,7 +1,15 @@
 var KOTA = {
-	"updated": 1796850891550,
+	"updated": 1796863672048,
 	"apiBase": "",
-	"toko": [],
+	"toko": [
+		{
+			"kode": "KMY",
+			"perusahaan": "Kamiya Group",
+			"nama": "Manda's Store",
+			"owner": "6285932520697",
+			"rak": []
+		}
+	],
 	"pabrik": [
 		{
 			"kode": "JAWA",
@@ -17,16 +25,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 127275686,
-		"KONTRAKAN": 3773525,
-		"KOS": 1903933,
-		"RUKO": 12522047,
-		"APARTEMEN": 30611544,
-		"KOSPREM": 80707576,
-		"RUKOPREM": 141816066,
-		"APARTPREM": 376486451,
-		"KANTOR": 1314408249,
-		"RUMAH": 305043289
+		"TANAH": 139781648,
+		"KONTRAKAN": 4112303,
+		"KOS": 2043416,
+		"RUKO": 13447237,
+		"APARTEMEN": 32336045,
+		"KOSPREM": 87393737,
+		"RUKOPREM": 151646681,
+		"APARTPREM": 407112084,
+		"KANTOR": 1404503213,
+		"RUMAH": 324206880
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -48,7 +56,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 127275686
+			"totalNilai": 139781648
 		},
 		{
 			"jid": "628871456162",
@@ -57,7 +65,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 127275686
+			"totalNilai": 139781648
 		},
 		{
 			"jid": "6288210575589",
@@ -66,7 +74,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 127275686
+			"totalNilai": 139781648
 		},
 		{
 			"jid": "6285720161856",
@@ -75,7 +83,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 127275686
+			"totalNilai": 139781648
 		},
 		{
 			"jid": "628982005656",
@@ -84,7 +92,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 127275686
+			"totalNilai": 139781648
 		},
 		{
 			"jid": "6285178521781",
@@ -93,7 +101,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 127275686
+			"totalNilai": 139781648
 		},
 		{
 			"jid": "6285932520697",
@@ -102,7 +110,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 1903933
+			"totalNilai": 2043416
 		},
 		{
 			"jid": "6285871428427",
@@ -111,7 +119,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 1903933
+			"totalNilai": 2043416
 		}
 	],
 	"listings": []
