@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796877015830,
+	"updated": 1796888656595,
 	"apiBase": "",
 	"toko": [
 		{
@@ -22,19 +22,25 @@ var KOTA = {
 			"perusahaan": "PT Jawanis Tbk",
 			"owner": "6287864296057",
 			"jenis": "teknologi"
+		},
+		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"owner": "6288210575589",
+			"jenis": "teknologi"
 		}
 	],
 	"harga": {
-		"TANAH": 153010596,
-		"KONTRAKAN": 4412271,
-		"KOS": 2238742,
-		"RUKO": 14649908,
-		"APARTEMEN": 35899833,
-		"KOSPREM": 94693063,
-		"RUKOPREM": 162923092,
-		"APARTPREM": 433208556,
-		"KANTOR": 1532004336,
-		"RUMAH": 351217513
+		"TANAH": 163690618,
+		"KONTRAKAN": 4824790,
+		"KOS": 2416368,
+		"RUKO": 15643466,
+		"APARTEMEN": 38905810,
+		"KOSPREM": 102273909,
+		"RUKOPREM": 172326631,
+		"APARTPREM": 456864473,
+		"KANTOR": 1652876331,
+		"RUMAH": 379347508
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -56,7 +62,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 153010596
+			"totalNilai": 163690618
 		},
 		{
 			"jid": "628871456162",
@@ -65,7 +71,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 153010596
+			"totalNilai": 163690618
 		},
 		{
 			"jid": "6288210575589",
@@ -74,7 +80,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 153010596
+			"totalNilai": 163690618
 		},
 		{
 			"jid": "628982005656",
@@ -83,7 +89,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 153010596
+			"totalNilai": 163690618
 		},
 		{
 			"jid": "6285178521781",
@@ -92,7 +98,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 153010596
+			"totalNilai": 163690618
 		},
 		{
 			"jid": "6285932520697",
@@ -101,7 +107,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 2238742
+			"totalNilai": 2416368
 		},
 		{
 			"jid": "6285871428427",
@@ -110,7 +116,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 2238742
+			"totalNilai": 2416368
 		},
 		{
 			"jid": "6285720161856",
@@ -119,7 +125,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 2238742
+			"totalNilai": 2416368
 		}
 	],
 	"listings": []
