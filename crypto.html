@@ -184,6 +184,14 @@
       <div id="tokDetail"><div class="kosong">Pilih token dulu di atas.</div></div>
     </section>
 
+    <section class="panel" aria-label="Holder terbesar">
+      <div class="panel-head">
+        <h2>\u{1F451} HOLDER TERBESAR</h2>
+        <span class="hint">Top 5 pemegang tiap token — update bareng data pasar</span>
+      </div>
+      <div id="holderList"><div class="kosong">Memuat data terbaru…</div></div>
+    </section>
+
     <section class="panel" aria-label="Event airdrop aktif">
       <div class="panel-head">
         <h2>EVENT AIRDROP AKTIF</h2>
@@ -353,6 +361,28 @@ function boot(S){
     }
     detEl.innerHTML = st;
     gambarChart(sel);
+  }
+
+  /* Holder terbesar — semua token (perintah Dhika 2026-12-10: tampilin di halaman crypto, ga cuma di detail) */
+  var hEl = document.getElementById('holderList');
+  if (hEl) {
+    var blokH = '', blokKe = 0;
+    tokens.forEach(function(t){
+      var hd2 = t.holders || [];
+      if (!hd2.length) return;
+      var rows = '';
+      hd2.slice(0, 5).forEach(function(h, i){
+        var pc = t.beredar > 0 ? (h.jumlah / t.beredar * 100) : 0;
+        rows += '<div class="leg-row"><span class="nm">' + (i + 1) + '. ' + esc(h.nama) + '</span>' +
+          '<span class="num">' + fmtTok(h.jumlah) + ' ' + esc(t.kode) + '</span>' +
+          '<span class="sisa num">' + esc(pc.toFixed(2).replace('.', ',')) + '% beredar</span></div>';
+      });
+      blokH += '<div style="padding:10px 14px' + (blokKe ? ';border-top:1px solid var(--border)' : '') + '">' +
+        '<div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:6px">' + esc(t.kode) + ' — ' + esc(t.nama) + '</div>' +
+        '<div class="legend">' + rows + '</div></div>';
+      blokKe++;
+    });
+    hEl.innerHTML = blokH || '<div class="kosong">Belum ada holder tercatat.</div>';
   }
 
   function gambarChart(t){
