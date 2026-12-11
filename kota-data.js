@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797001103216,
+	"updated": 1797001162092,
 	"apiBase": "",
 	"toko": [
 		{
@@ -175,16 +175,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 315979261,
-		"KONTRAKAN": 9079301,
-		"KOS": 4511960,
-		"RUKO": 28523902,
-		"APARTEMEN": 71225445,
-		"KOSPREM": 195250934,
-		"RUKOPREM": 315935016,
-		"APARTPREM": 850918811,
-		"KANTOR": 2940584718,
-		"RUMAH": 717339906
+		"TANAH": 316322872,
+		"KONTRAKAN": 9080497,
+		"KOS": 4511586,
+		"RUKO": 28528320,
+		"APARTEMEN": 71258484,
+		"KOSPREM": 195517916,
+		"RUKOPREM": 315634343,
+		"APARTPREM": 851689446,
+		"KANTOR": 2945132430,
+		"RUMAH": 717282836
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -206,9 +206,9 @@ var KOTA = {
 			"items": {
 				"RUMAH": 1,
 				"APARTEMEN": 1,
-				"TANAH": 1
+				"TANAH": 2
 			},
-			"totalNilai": 1104544612
+			"totalNilai": 1421187064
 		},
 		{
 			"jid": "628871074057",
@@ -217,7 +217,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 315979261
+			"totalNilai": 316322872
 		},
 		{
 			"jid": "628871456162",
@@ -226,7 +226,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 315979261
+			"totalNilai": 316322872
 		},
 		{
 			"jid": "6288210575589",
@@ -235,7 +235,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 315979261
+			"totalNilai": 316322872
 		},
 		{
 			"jid": "628982005656",
@@ -244,7 +244,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 315979261
+			"totalNilai": 316322872
 		},
 		{
 			"jid": "6285932520697",
@@ -253,7 +253,7 @@ var KOTA = {
 			"items": {
 				"KOS": 2
 			},
-			"totalNilai": 9023920
+			"totalNilai": 9023172
 		},
 		{
 			"jid": "6285871428427",
@@ -262,7 +262,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4511960
+			"totalNilai": 4511586
 		}
 	],
 	"listings": [
