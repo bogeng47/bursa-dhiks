@@ -115,6 +115,7 @@
 	<button class="gbtn aktif" id="btnJalan">🚶 Mode Jalan</button>
 	<button class="gbtn" id="btnLihat">🛰️ Mode Lihat</button>
 	<button class="gbtn" id="btnReset" title="Balik ke jalan utama">⌂ Reset</button>
+	<button class="gbtn" id="btnKualitas" title="Bayangan + glow + kabut">✨ Kualitas: Tinggi</button>
 </div>
 <button class="card" id="prompt"></button>
 <div class="card" id="hudPemain"></div>
@@ -216,6 +217,51 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x131c2e);
 scene.fog = new THREE.Fog(0x131c2e, 190, 420);
 
+// ---- pencahayaan/shader ringan (perintah Dhika 2026-12-11: shader "kayak pencahayaannya") ----
+// Kualitas: default Tinggi di desktop; HP sentuh layar kecil default Rendah (bayangan+glow+kabut mati).
+// Pilihan user disimpan localStorage dan selalu menang atas default.
+let kualitasTinggi = (() => {
+	try { const v = localStorage.getItem("kotaDhiksKualitas"); if (v === "tinggi") return true; if (v === "rendah") return false; } catch (e) {}
+	return !(matchMedia("(pointer: coarse)").matches && Math.min(innerWidth, innerHeight) < 820);
+})();
+// Dome langit gradasi (ShaderMaterial): horizon terang -> zenit, warna ngikutin jam WIB.
+const langitUniforms = {
+	warnaZenit: { value: new THREE.Color(0x060d1d) },
+	warnaHorizon: { value: new THREE.Color(0x1b2a44) },
+};
+const domeLangit = new THREE.Mesh(
+	new THREE.SphereGeometry(480, 24, 14),
+	new THREE.ShaderMaterial({
+		uniforms: langitUniforms,
+		side: THREE.BackSide, depthWrite: false, fog: false,
+		vertexShader: "varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+		fragmentShader: "uniform vec3 warnaZenit; uniform vec3 warnaHorizon; varying vec3 vPos;" +
+			"void main(){ float h = clamp(normalize(vPos).y, 0.0, 1.0); float f = pow(1.0 - h, 1.6);" +
+			" gl_FragColor = vec4(mix(warnaZenit, warnaHorizon, f), 1.0); }",
+	})
+);
+domeLangit.renderOrder = -10;
+scene.add(domeLangit);
+// Glow palsu ringan (sprite aditif, TANPA post-processing) buat lampu jalan + jendela pas malam.
+const GLOW_SPRITES = [];
+const texGlow = (() => {
+	const cv = document.createElement("canvas"); cv.width = cv.height = 64;
+	const cx = cv.getContext("2d");
+	const gr = cx.createRadialGradient(32, 32, 2, 32, 32, 32);
+	gr.addColorStop(0, "rgba(255,214,150,0.85)");
+	gr.addColorStop(0.4, "rgba(255,190,110,0.32)");
+	gr.addColorStop(1, "rgba(255,180,90,0)");
+	cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
+	return new THREE.CanvasTexture(cv);
+})();
+const matGlow = new THREE.SpriteMaterial({ map: texGlow, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+function tambahGlow(parent, x, y, z, skala) {
+	const sp = new THREE.Sprite(matGlow);
+	sp.position.set(x, y, z); sp.scale.set(skala, skala, 1);
+	parent.add(sp); GLOW_SPRITES.push(sp);
+	return sp;
+}
+
 const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 1000);
 camera.position.set(58, 52, 78);
 
@@ -238,42 +284,58 @@ moon.castShadow = true;
 moon.shadow.mapSize.set(2048, 2048);
 moon.shadow.camera.left = -120; moon.shadow.camera.right = 120;
 moon.shadow.camera.top = 120; moon.shadow.camera.bottom = -120;
+moon.shadow.camera.near = 10; moon.shadow.camera.far = 320;
+moon.shadow.bias = -0.0004; moon.shadow.normalBias = 0.6;
 scene.add(moon);
 const amb = new THREE.AmbientLight(0x33415e, 0.7);
 scene.add(amb);
 
 // ---- waktu NYATA (WIB) — langit & cahaya kota ngikutin jam beneran (perintah Dhika 2026-12-04) ----
 const STOPS_WAKTU = [
-	[0.0, 0x0d1524, 0x9db8e8, 0.35, 0.55, 1.0],
-	[4.8, 0x0d1524, 0x9db8e8, 0.35, 0.55, 1.0],
-	[6.0, 0x46598a, 0xffb37a, 0.85, 0.75, 0.45],
-	[7.5, 0x79a6ff, 0xfff2d8, 1.6, 1.1, 0.06],
-	[15.5, 0x79a6ff, 0xfff2d8, 1.6, 1.1, 0.06],
-	[17.3, 0xc7a06b, 0xffc98a, 1.25, 0.95, 0.3],
-	[18.6, 0x2c3a5e, 0xff9a5c, 0.55, 0.7, 0.9],
-	[19.6, 0x0d1524, 0x9db8e8, 0.35, 0.55, 1.0],
-	[24.0, 0x0d1524, 0x9db8e8, 0.35, 0.55, 1.0],
+	// [jam, bg, warnaMatahari, intensMatahari, intensHemi, glowMalam, zenit, horizon]
+	[0.0, 0x0d1524, 0x9db8e8, 0.35, 0.55, 1.0, 0x060d1d, 0x1b2a44],
+	[4.8, 0x0d1524, 0x9db8e8, 0.35, 0.55, 1.0, 0x060d1d, 0x1b2a44],
+	[6.0, 0x46598a, 0xffb37a, 0.85, 0.75, 0.45, 0x3d5a96, 0xffb37a],
+	[7.5, 0x79a6ff, 0xfff2d8, 1.6, 1.1, 0.06, 0x4f8ff7, 0xcfe6ff],
+	[15.5, 0x79a6ff, 0xfff2d8, 1.6, 1.1, 0.06, 0x4f8ff7, 0xcfe6ff],
+	[17.3, 0xc7a06b, 0xffc98a, 1.25, 0.95, 0.3, 0x6f87b8, 0xffc98a],
+	[18.6, 0x2c3a5e, 0xff9a5c, 0.55, 0.7, 0.9, 0x1c2a4d, 0xff8a4d],
+	[19.6, 0x0d1524, 0x9db8e8, 0.35, 0.55, 1.0, 0x060d1d, 0x1b2a44],
+	[24.0, 0x0d1524, 0x9db8e8, 0.35, 0.55, 1.0, 0x060d1d, 0x1b2a44],
 ];
 const cA = new THREE.Color(), cB = new THREE.Color();
+const JAM_PREVIEW = (() => { // ?jam=19 buat preview pencahayaan malam — visual doang, gerbang login tetap jalan
+	const m = String(location.search || "").match(/[?&]jam=(\d{1,2}(?:\.\d+)?)/);
+	if (!m) return null;
+	const v = parseFloat(m[1]);
+	return (v >= 0 && v < 24) ? v : null;
+})();
 function terapkanWaktu() {
 	const wib = new Date(Date.now() + 7 * 3600 * 1000);
-	const jam = wib.getUTCHours() + wib.getUTCMinutes() / 60;
+	const jam = JAM_PREVIEW !== null ? JAM_PREVIEW : wib.getUTCHours() + wib.getUTCMinutes() / 60;
 	let i = 0;
 	while (i < STOPS_WAKTU.length - 2 && jam >= STOPS_WAKTU[i + 1][0]) i++;
 	const A = STOPS_WAKTU[i], B = STOPS_WAKTU[i + 1];
 	const f = Math.min(1, Math.max(0, (jam - A[0]) / (B[0] - A[0])));
-	cA.setHex(A[1]); cB.setHex(B[1]); scene.background.copy(cA).lerp(cB, f); scene.fog.color.copy(scene.background);
+	cA.setHex(A[1]); cB.setHex(B[1]); scene.background.copy(cA).lerp(cB, f);
+	cA.setHex(A[6]); cB.setHex(B[6]); langitUniforms.warnaZenit.value.copy(cA).lerp(cB, f);
+	cA.setHex(A[7]); cB.setHex(B[7]); langitUniforms.warnaHorizon.value.copy(cA).lerp(cB, f);
+	if (scene.fog) scene.fog.color.copy(langitUniforms.warnaHorizon.value);
+	hemi.color.copy(langitUniforms.warnaZenit.value).lerp(new THREE.Color(0xffffff), 0.45);
+	hemi.groundColor.copy(langitUniforms.warnaHorizon.value).multiplyScalar(0.35);
 	cA.setHex(A[2]); cB.setHex(B[2]); moon.color.copy(cA).lerp(cB, f);
 	moon.intensity = A[3] + (B[3] - A[3]) * f;
 	hemi.intensity = A[4] + (B[4] - A[4]) * f;
 	amb.intensity = hemi.intensity * 0.75;
 	const glow = A[5] + (B[5] - A[5]) * f;
 	for (const mt of MAT_SISI) mt.emissiveIntensity = 0.85 * glow;
-	if (jam >= 5.5 && jam <= 18.5) { const ang = ((jam - 6) / 12) * Math.PI; moon.position.set(-Math.cos(ang) * 110, Math.sin(ang) * 110 + 14, 45); }
-	else moon.position.set(-70, 95, 45);
+	matGlow.opacity = kualitasTinggi ? 0.55 * glow : 0;
+	for (const sp of GLOW_SPRITES) sp.visible = kualitasTinggi && glow > 0.08;
+	if (jam >= 5.5 && jam <= 18.5) { const ang = ((jam - 6) / 12) * Math.PI; moon.position.set(-Math.cos(ang) * 110, Math.max(18, Math.sin(ang) * 110 + 14), 45); }
+	else { const angM = (((jam + 24 - 18.5) % 24) / 11) * Math.PI; moon.position.set(-Math.cos(angM) * 90, Math.max(35, Math.sin(angM) * 90 + 30), -40); } // cahaya bulan lemah kebiruan
 	const fase = jam < 4.5 ? "Tengah Malam" : jam < 10 ? "Pagi" : jam < 15 ? "Siang" : jam < 18 ? "Sore" : jam < 19.5 ? "Senja" : "Malam";
 	const el = document.getElementById("stJam");
-	if (el) el.textContent = "🕐 " + String(wib.getUTCHours()).padStart(2, "0") + ":" + String(wib.getUTCMinutes()).padStart(2, "0") + " WIB · " + fase + " — langit kota ngikutin waktu nyata";
+	if (el) el.textContent = "🕐 " + String(wib.getUTCHours()).padStart(2, "0") + ":" + String(wib.getUTCMinutes()).padStart(2, "0") + " WIB · " + fase + (JAM_PREVIEW !== null ? " — preview jam " + JAM_PREVIEW : " — langit kota ngikutin waktu nyata");
 }
 
 // ---- tekstur pixel/voxel (gaya Minecraft, perintah Dhika 2026-12-11) ----
@@ -517,6 +579,7 @@ function lampuJalan(x, z) { // lampu voxel: tiang kubus + kubus glowstone
 	for (let i = 0; i < 4; i++) { const seg = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.15, 0.34), matKayu); seg.position.y = 0.57 + i * 1.15; g.add(seg); }
 	const bola = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.85), new THREE.MeshBasicMaterial({ color: 0xffd9a0 }));
 	bola.position.y = 5.05; g.add(bola);
+	tambahGlow(g, 0, 5.05, 0, 4.6);
 	const tudung = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.3, 1.25), matKayu);
 	tudung.position.y = 5.62; g.add(tudung);
 	g.position.set(x, 0, z); scene.add(g);
@@ -546,6 +609,7 @@ function tempatkan(unit, x, z, info) {
 	const uk = info.kode === "PABRIK" ? { w: 11, d: 9 } : TIPE[info.kode];
 	if (uk && info.kode !== "TANAH") COLLIDERS.push({ minX: x - uk.w / 2, maxX: x + uk.w / 2, minZ: z - uk.d / 2, maxZ: z + uk.d / 2, info });
 	unit.traverse((o) => { if (o.isMesh) { o.userData.info = info; klikTarget.push(o); } });
+	if (uk && info.kode !== "TANAH") tambahGlow(unit, 0, Math.min(uk.h || 6, 14) * 0.55 + 0.5, (uk.d || 6) / 2 + 0.7, Math.max(5, (uk.w || 7) * 0.9));
 	grupKota.add(unit);
 	SEMUA_INFO.push(info);
 	return unit;
@@ -1407,6 +1471,22 @@ function setModeJalan(jalan) {
 }
 btnJalan.onclick = () => setModeJalan(true);
 btnLihat.onclick = () => setModeJalan(false);
+function terapkanKualitas() {
+	renderer.shadowMap.enabled = kualitasTinggi;
+	moon.castShadow = kualitasTinggi;
+	scene.fog = kualitasTinggi ? (scene.fog || new THREE.Fog(0x131c2e, 190, 420)) : null;
+	renderer.setPixelRatio(Math.min(devicePixelRatio, kualitasTinggi ? 2 : 1.25));
+	scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
+	const b = document.getElementById("btnKualitas");
+	if (b) b.textContent = "✨ Kualitas: " + (kualitasTinggi ? "Tinggi" : "Rendah");
+	terapkanWaktu();
+}
+document.getElementById("btnKualitas").onclick = () => {
+	kualitasTinggi = !kualitasTinggi;
+	try { localStorage.setItem("kotaDhiksKualitas", kualitasTinggi ? "tinggi" : "rendah"); } catch (e) {}
+	terapkanKualitas();
+};
+terapkanKualitas();
 document.getElementById("btnReset").onclick = () => { pemain.position.copy(SPAWN); vy = 0; diTanah = true; pemain.rotation.y = Math.PI; camYaw = 0; camPitch = 0.42; if (modeJalan) snapKameraGame(); };
 setModeJalan(true);
 
