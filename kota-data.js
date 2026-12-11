@@ -1,11 +1,12 @@
 var KOTA = {
-	"updated": 1796982728776,
+	"updated": 1796982788581,
 	"apiBase": "",
 	"toko": [
 		{
 			"kode": "JAWA",
 			"perusahaan": "PT Jawanis Tbk",
 			"nama": "Toko BUMN Jawanis",
+			"jenis": "bangunan",
 			"owner": "6287864296057",
 			"rak": [
 				{
@@ -110,6 +111,7 @@ var KOTA = {
 			"kode": "KMY",
 			"perusahaan": "Kamiya Group",
 			"nama": "Manda's Store",
+			"jenis": "makanan",
 			"owner": "6285932520697",
 			"rak": []
 		},
@@ -117,7 +119,16 @@ var KOTA = {
 			"kode": "MJR",
 			"perusahaan": "MUJAER CORP.",
 			"nama": "toko jemboat",
+			"jenis": "makanan",
 			"owner": "6288210575589",
+			"rak": []
+		},
+		{
+			"kode": "TK1",
+			"perusahaan": "DikaSukaTomboy",
+			"nama": "DhikBuild",
+			"jenis": "bangunan",
+			"owner": "628871074057",
 			"rak": []
 		}
 	],
@@ -148,16 +159,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 287191728,
-		"KONTRAKAN": 7988808,
-		"KOS": 4049342,
-		"RUKO": 25080819,
-		"APARTEMEN": 65117853,
-		"KOSPREM": 177251770,
-		"RUKOPREM": 287127265,
-		"APARTPREM": 761674836,
-		"KANTOR": 2661674475,
-		"RUMAH": 654392041
+		"TANAH": 287614969,
+		"KONTRAKAN": 7997453,
+		"KOS": 4049234,
+		"RUKO": 25063234,
+		"APARTEMEN": 65156666,
+		"KOSPREM": 177201026,
+		"RUKOPREM": 287269720,
+		"APARTPREM": 762004642,
+		"KANTOR": 2664865202,
+		"RUMAH": 655088465
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -179,7 +190,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 287191728
+			"totalNilai": 287614969
 		},
 		{
 			"jid": "628871456162",
@@ -188,7 +199,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 287191728
+			"totalNilai": 287614969
 		},
 		{
 			"jid": "6288210575589",
@@ -197,7 +208,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 287191728
+			"totalNilai": 287614969
 		},
 		{
 			"jid": "6285720161856",
@@ -206,7 +217,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 287191728
+			"totalNilai": 287614969
 		},
 		{
 			"jid": "628982005656",
@@ -215,7 +226,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 287191728
+			"totalNilai": 287614969
 		},
 		{
 			"jid": "6285178521781",
@@ -224,7 +235,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 287191728
+			"totalNilai": 287614969
 		},
 		{
 			"jid": "6285932520697",
@@ -233,7 +244,7 @@ var KOTA = {
 			"items": {
 				"KOS": 2
 			},
-			"totalNilai": 8098684
+			"totalNilai": 8098468
 		},
 		{
 			"jid": "6285871428427",
@@ -242,7 +253,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4049342
+			"totalNilai": 4049234
 		}
 	],
 	"listings": []
