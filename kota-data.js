@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797012076219,
+	"updated": 1797012136427,
 	"apiBase": "",
 	"toko": [
 		{
@@ -167,16 +167,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 337483592,
-		"KONTRAKAN": 9510709,
-		"KOS": 4819205,
-		"RUKO": 30660609,
-		"APARTEMEN": 74823406,
-		"KOSPREM": 207190904,
-		"RUKOPREM": 339098930,
-		"APARTPREM": 893425030,
-		"KANTOR": 3155640816,
-		"RUMAH": 748099988
+		"TANAH": 337585036,
+		"KONTRAKAN": 9512685,
+		"KOS": 4826929,
+		"RUKO": 30641415,
+		"APARTEMEN": 74890209,
+		"KOSPREM": 207218868,
+		"RUKOPREM": 339047259,
+		"APARTPREM": 893269764,
+		"KANTOR": 3159100786,
+		"RUMAH": 748647891
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -200,7 +200,7 @@ var KOTA = {
 				"APARTEMEN": 2,
 				"TANAH": 2
 			},
-			"totalNilai": 1572713984
+			"totalNilai": 1573598381
 		},
 		{
 			"jid": "628871074057",
@@ -209,7 +209,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 337483592
+			"totalNilai": 337585036
 		},
 		{
 			"jid": "628871456162",
@@ -218,7 +218,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 337483592
+			"totalNilai": 337585036
 		},
 		{
 			"jid": "6288210575589",
@@ -227,7 +227,16 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 337483592
+			"totalNilai": 337585036
+		},
+		{
+			"jid": "6285871428427",
+			"nama": "Zuto",
+			"bot": false,
+			"items": {
+				"TANAH": 1
+			},
+			"totalNilai": 337585036
 		},
 		{
 			"jid": "628982005656",
@@ -236,16 +245,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 337483592
-		},
-		{
-			"jid": "6285178521781",
-			"nama": "Zut",
-			"bot": false,
-			"items": {
-				"TANAH": 1
-			},
-			"totalNilai": 337483592
+			"totalNilai": 337585036
 		},
 		{
 			"jid": "6285932520697",
@@ -254,15 +254,17 @@ var KOTA = {
 			"items": {
 				"KOS": 2
 			},
-			"totalNilai": 9638410
+			"totalNilai": 9653858
+		},
+		{
+			"jid": "6285178521781",
+			"nama": "Zut",
+			"bot": false,
+			"items": {
+				"KOS": 1
+			},
+			"totalNilai": 4826929
 		}
 	],
-	"listings": [
-		{
-			"id": "5BG7",
-			"kode": "KOS",
-			"harga": 100000,
-			"penjual": "Zuto"
-		}
-	]
+	"listings": []
 };
