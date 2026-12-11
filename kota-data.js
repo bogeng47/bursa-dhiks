@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796976548051,
+	"updated": 1796977208275,
 	"apiBase": "",
 	"toko": [
 		{
@@ -148,16 +148,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 277611129,
-		"KONTRAKAN": 7741928,
-		"KOS": 3916374,
-		"RUKO": 24373897,
-		"APARTEMEN": 63016760,
-		"KOSPREM": 172880583,
-		"RUKOPREM": 274732163,
-		"APARTPREM": 732332999,
-		"KANTOR": 2564929988,
-		"RUMAH": 630696238
+		"TANAH": 279127457,
+		"KONTRAKAN": 7787975,
+		"KOS": 3934741,
+		"RUKO": 24401134,
+		"APARTEMEN": 63395014,
+		"KOSPREM": 173232690,
+		"RUKOPREM": 276819689,
+		"APARTPREM": 735889019,
+		"KANTOR": 2561528097,
+		"RUMAH": 633612096
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -179,7 +179,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 277611129
+			"totalNilai": 279127457
 		},
 		{
 			"jid": "628871456162",
@@ -188,7 +188,16 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 277611129
+			"totalNilai": 279127457
+		},
+		{
+			"jid": "6288210575589",
+			"nama": "mawas aja",
+			"bot": false,
+			"items": {
+				"TANAH": 1
+			},
+			"totalNilai": 279127457
 		},
 		{
 			"jid": "628982005656",
@@ -197,7 +206,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 277611129
+			"totalNilai": 279127457
 		},
 		{
 			"jid": "6285178521781",
@@ -206,7 +215,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 277611129
+			"totalNilai": 279127457
 		},
 		{
 			"jid": "6285932520697",
@@ -215,7 +224,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3916374
+			"totalNilai": 3934741
 		},
 		{
 			"jid": "6285871428427",
@@ -224,7 +233,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3916374
+			"totalNilai": 3934741
 		},
 		{
 			"jid": "6285720161856",
@@ -233,15 +242,8 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3916374
+			"totalNilai": 3934741
 		}
 	],
-	"listings": [
-		{
-			"id": "T3Z5",
-			"kode": "TANAH",
-			"harga": 200000000,
-			"penjual": "mawas aja"
-		}
-	]
+	"listings": []
 };
