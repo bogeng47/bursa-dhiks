@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797001282897,
+	"updated": 1797002033066,
 	"apiBase": "",
 	"toko": [
 		{
@@ -124,14 +124,6 @@ var KOTA = {
 			"rak": []
 		},
 		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"nama": "toko jemboat",
-			"jenis": "makanan",
-			"owner": "6288210575589",
-			"rak": []
-		},
-		{
 			"kode": "CB2",
 			"perusahaan": "MUJAER CORP.",
 			"nama": "MUJAER CORP. Toko Elektronik 1",
@@ -175,16 +167,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 316271923,
-		"KONTRAKAN": 9082510,
-		"KOS": 4517321,
-		"RUKO": 28532709,
-		"APARTEMEN": 71340830,
-		"KOSPREM": 195344740,
-		"RUKOPREM": 315593183,
-		"APARTPREM": 851496796,
-		"KANTOR": 2946499037,
-		"RUMAH": 718296650
+		"TANAH": 318257881,
+		"KONTRAKAN": 9101410,
+		"KOS": 4530328,
+		"RUKO": 28689765,
+		"APARTEMEN": 71765521,
+		"KOSPREM": 196230463,
+		"RUKOPREM": 318970741,
+		"APARTPREM": 852832633,
+		"KANTOR": 2964391810,
+		"RUMAH": 722015586
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -208,7 +200,7 @@ var KOTA = {
 				"APARTEMEN": 2,
 				"TANAH": 2
 			},
-			"totalNilai": 1493522156
+			"totalNilai": 1502062390
 		},
 		{
 			"jid": "628871074057",
@@ -217,7 +209,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 316271923
+			"totalNilai": 318257881
 		},
 		{
 			"jid": "628871456162",
@@ -226,7 +218,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 316271923
+			"totalNilai": 318257881
 		},
 		{
 			"jid": "6288210575589",
@@ -235,7 +227,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 316271923
+			"totalNilai": 318257881
 		},
 		{
 			"jid": "628982005656",
@@ -244,7 +236,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 316271923
+			"totalNilai": 318257881
 		},
 		{
 			"jid": "6285932520697",
@@ -253,7 +245,7 @@ var KOTA = {
 			"items": {
 				"KOS": 2
 			},
-			"totalNilai": 9034642
+			"totalNilai": 9060656
 		},
 		{
 			"jid": "6285871428427",
@@ -262,7 +254,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4517321
+			"totalNilai": 4530328
 		}
 	],
 	"listings": []
