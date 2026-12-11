@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796999303136,
+	"updated": 1797000742087,
 	"apiBase": "",
 	"toko": [
 		{
@@ -175,16 +175,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 312197151,
-		"KONTRAKAN": 8930865,
-		"KOS": 4466268,
-		"RUKO": 28261194,
-		"APARTEMEN": 70532132,
-		"KOSPREM": 194038258,
-		"RUKOPREM": 311886303,
-		"APARTPREM": 839379187,
-		"KANTOR": 2889147750,
-		"RUMAH": 706999202
+		"TANAH": 315377960,
+		"KONTRAKAN": 9064732,
+		"KOS": 4491183,
+		"RUKO": 28507713,
+		"APARTEMEN": 71293257,
+		"KOSPREM": 194737788,
+		"RUKOPREM": 314640253,
+		"APARTPREM": 849165407,
+		"KANTOR": 2921838837,
+		"RUMAH": 714396313
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -207,7 +207,17 @@ var KOTA = {
 				"RUMAH": 1,
 				"APARTEMEN": 1
 			},
-			"totalNilai": 777531334
+			"totalNilai": 785689570
+		},
+		{
+			"jid": "6285932520697",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"KOS": 2,
+				"TANAH": 1
+			},
+			"totalNilai": 324360326
 		},
 		{
 			"jid": "628871074057",
@@ -216,7 +226,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 312197151
+			"totalNilai": 315377960
 		},
 		{
 			"jid": "628871456162",
@@ -225,7 +235,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 312197151
+			"totalNilai": 315377960
 		},
 		{
 			"jid": "6288210575589",
@@ -234,7 +244,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 312197151
+			"totalNilai": 315377960
 		},
 		{
 			"jid": "628982005656",
@@ -243,16 +253,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 312197151
-		},
-		{
-			"jid": "6285932520697",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"KOS": 2
-			},
-			"totalNilai": 8932536
+			"totalNilai": 315377960
 		},
 		{
 			"jid": "6285871428427",
@@ -261,15 +262,8 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4466268
+			"totalNilai": 4491183
 		}
 	],
-	"listings": [
-		{
-			"id": "72F4",
-			"kode": "TANAH",
-			"harga": 200000000,
-			"penjual": "Zut"
-		}
-	]
+	"listings": []
 };
