@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796990242422,
+	"updated": 1796999303136,
 	"apiBase": "",
 	"toko": [
 		{
@@ -175,16 +175,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 297171131,
-		"KONTRAKAN": 8397332,
-		"KOS": 4228266,
-		"RUKO": 26212604,
-		"APARTEMEN": 67354256,
-		"KOSPREM": 184432188,
-		"RUKOPREM": 295462314,
-		"APARTPREM": 789096725,
-		"KANTOR": 2751755650,
-		"RUMAH": 674309225
+		"TANAH": 312197151,
+		"KONTRAKAN": 8930865,
+		"KOS": 4466268,
+		"RUKO": 28261194,
+		"APARTEMEN": 70532132,
+		"KOSPREM": 194038258,
+		"RUKOPREM": 311886303,
+		"APARTPREM": 839379187,
+		"KANTOR": 2889147750,
+		"RUMAH": 706999202
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -207,7 +207,7 @@ var KOTA = {
 				"RUMAH": 1,
 				"APARTEMEN": 1
 			},
-			"totalNilai": 741663481
+			"totalNilai": 777531334
 		},
 		{
 			"jid": "628871074057",
@@ -216,7 +216,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 297171131
+			"totalNilai": 312197151
 		},
 		{
 			"jid": "628871456162",
@@ -225,7 +225,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 297171131
+			"totalNilai": 312197151
 		},
 		{
 			"jid": "6288210575589",
@@ -234,7 +234,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 297171131
+			"totalNilai": 312197151
 		},
 		{
 			"jid": "628982005656",
@@ -243,16 +243,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 297171131
-		},
-		{
-			"jid": "6285178521781",
-			"nama": "Zut",
-			"bot": false,
-			"items": {
-				"TANAH": 1
-			},
-			"totalNilai": 297171131
+			"totalNilai": 312197151
 		},
 		{
 			"jid": "6285932520697",
@@ -261,7 +252,7 @@ var KOTA = {
 			"items": {
 				"KOS": 2
 			},
-			"totalNilai": 8456532
+			"totalNilai": 8932536
 		},
 		{
 			"jid": "6285871428427",
@@ -270,8 +261,15 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4228266
+			"totalNilai": 4466268
 		}
 	],
-	"listings": []
+	"listings": [
+		{
+			"id": "72F4",
+			"kode": "TANAH",
+			"harga": 200000000,
+			"penjual": "Zut"
+		}
+	]
 };
