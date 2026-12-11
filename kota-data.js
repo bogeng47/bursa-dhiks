@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797001162092,
+	"updated": 1797001223507,
 	"apiBase": "",
 	"toko": [
 		{
@@ -175,16 +175,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 316322872,
-		"KONTRAKAN": 9080497,
-		"KOS": 4511586,
-		"RUKO": 28528320,
-		"APARTEMEN": 71258484,
-		"KOSPREM": 195517916,
-		"RUKOPREM": 315634343,
-		"APARTPREM": 851689446,
-		"KANTOR": 2945132430,
-		"RUMAH": 717282836
+		"TANAH": 316282328,
+		"KONTRAKAN": 9082358,
+		"KOS": 4513511,
+		"RUKO": 28536666,
+		"APARTEMEN": 71290305,
+		"KOSPREM": 195358760,
+		"RUKOPREM": 315846708,
+		"APARTPREM": 851143162,
+		"KANTOR": 2945887797,
+		"RUMAH": 717355517
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -205,10 +205,20 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"RUMAH": 1,
-				"APARTEMEN": 1,
-				"TANAH": 2
+				"APARTEMEN": 2,
+				"TANAH": 1
 			},
-			"totalNilai": 1421187064
+			"totalNilai": 1176218455
+		},
+		{
+			"jid": "6285932520697",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"KOS": 2,
+				"TANAH": 1
+			},
+			"totalNilai": 325309350
 		},
 		{
 			"jid": "628871074057",
@@ -217,7 +227,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 316322872
+			"totalNilai": 316282328
 		},
 		{
 			"jid": "628871456162",
@@ -226,7 +236,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 316322872
+			"totalNilai": 316282328
 		},
 		{
 			"jid": "6288210575589",
@@ -235,7 +245,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 316322872
+			"totalNilai": 316282328
 		},
 		{
 			"jid": "628982005656",
@@ -244,16 +254,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 316322872
-		},
-		{
-			"jid": "6285932520697",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"KOS": 2
-			},
-			"totalNilai": 9023172
+			"totalNilai": 316282328
 		},
 		{
 			"jid": "6285871428427",
@@ -262,15 +263,8 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4511586
+			"totalNilai": 4513511
 		}
 	],
-	"listings": [
-		{
-			"id": "UM7Q",
-			"kode": "APARTEMEN",
-			"harga": 10000000,
-			"penjual": "Kamiya"
-		}
-	]
+	"listings": []
 };
