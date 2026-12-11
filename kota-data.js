@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796953620613,
+	"updated": 1796976494959,
 	"apiBase": "",
 	"toko": [
 		{
@@ -135,6 +135,12 @@ var KOTA = {
 			"jenis": "teknologi"
 		},
 		{
+			"kode": "KMY",
+			"perusahaan": "Kamiya Group",
+			"owner": "6285932520697",
+			"jenis": "teknologi"
+		},
+		{
 			"kode": "MJR",
 			"perusahaan": "MUJAER CORP.",
 			"owner": "6288210575589",
@@ -142,16 +148,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 242108886,
-		"KONTRAKAN": 6668202,
-		"KOS": 3463118,
-		"RUKO": 21619923,
-		"APARTEMEN": 55614231,
-		"KOSPREM": 151066458,
-		"RUKOPREM": 241678038,
-		"APARTPREM": 640562004,
-		"KANTOR": 2241488943,
-		"RUMAH": 543801073
+		"TANAH": 276982060,
+		"KONTRAKAN": 7701862,
+		"KOS": 3916815,
+		"RUKO": 24341857,
+		"APARTEMEN": 62994263,
+		"KOSPREM": 172939235,
+		"RUKOPREM": 273421146,
+		"APARTPREM": 733238367,
+		"KANTOR": 2553238532,
+		"RUMAH": 628654748
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -173,7 +179,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 242108886
+			"totalNilai": 276982060
 		},
 		{
 			"jid": "628871456162",
@@ -182,7 +188,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 242108886
+			"totalNilai": 276982060
 		},
 		{
 			"jid": "628982005656",
@@ -191,7 +197,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 242108886
+			"totalNilai": 276982060
 		},
 		{
 			"jid": "6285178521781",
@@ -200,7 +206,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 242108886
+			"totalNilai": 276982060
 		},
 		{
 			"jid": "6285932520697",
@@ -209,7 +215,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3463118
+			"totalNilai": 3916815
 		},
 		{
 			"jid": "6285871428427",
@@ -218,7 +224,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3463118
+			"totalNilai": 3916815
 		},
 		{
 			"jid": "6285720161856",
@@ -227,7 +233,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3463118
+			"totalNilai": 3916815
 		}
 	],
 	"listings": [
