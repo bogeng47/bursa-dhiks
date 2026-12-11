@@ -79,9 +79,12 @@
 	#gate .blok { display: flex; gap: 4px; justify-content: center; margin-bottom: 14px; }
 	#gate .blok i { width: 22px; height: 22px; display: block; border: 2px solid rgba(0,0,0,.4); }
 	#gateRetry { margin-top: 16px; background: #5da33c; border: 3px solid #171008; color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; padding: 10px 22px; cursor: pointer; display: none; }
+	.btnZoom { position: fixed; right: 26px; width: 52px; height: 52px; border-radius: 14px; background: rgba(11,16,26,.55); border: 2px solid var(--line); color: var(--txt); font-size: 24px; display: none; z-index: 7; touch-action: none; font-family: inherit; }
+	#btnZoomIn { bottom: 238px; }
+	#btnZoomOut { bottom: 178px; }
 	#btnLompat { position: fixed; right: 26px; bottom: 96px; width: 74px; height: 74px; border-radius: 14px; background: rgba(11,16,26,.55); border: 2px solid var(--line); color: var(--txt); font-size: 26px; display: none; z-index: 7; touch-action: none; font-family: inherit; }
 </style>
-  <script type="module" crossorigin src="./assets/index-DFkmZKxp.js"></script>
+  <script type="module" crossorigin src="./assets/index-BZH9CL5W.js"></script>
 </head>
 <body>
 <div id="scene"></div>
@@ -119,10 +122,12 @@
 </div>
 <button class="card" id="prompt"></button>
 <div class="card" id="hudPemain"></div>
-<div class="card" id="aksiBar"><button class="gbtn" id="btnMakan">🍗 Makan</button><button class="gbtn" id="btnMandi">🧼 Mandi</button><button class="gbtn" id="btnHiburan">😄 Hiburan</button><button class="gbtn" id="btnSapa">👋 Sapa</button><button class="gbtn" id="btnDekor">🛋️ Dekor</button><button class="gbtn" id="btnTidur">😴 Tidur</button><button class="gbtn" id="btnIstirahat">🛋️ Istirahat</button></div>
+<div class="card" id="aksiBar"><button class="gbtn" id="btnMakan" title="Tombol 1">🍗 Makan <small>1</small></button><button class="gbtn" id="btnMandi" title="Tombol 2">🧼 Mandi <small>2</small></button><button class="gbtn" id="btnHiburan" title="Tombol 3">😄 Hiburan <small>3</small></button><button class="gbtn" id="btnSapa" title="Tombol 4">👋 Sapa <small>4</small></button><button class="gbtn" id="btnDekor" title="Tombol 5">🛋️ Dekor <small>5</small></button><button class="gbtn" id="btnTidur" title="Tombol 6">😴 Tidur <small>6</small></button><button class="gbtn" id="btnIstirahat" title="Tombol 7">🛋️ Istirahat <small>7</small></button></div>
 <div class="card" id="toast"></div>
 <div id="joy"><div id="joyKnob"></div></div>
 <button id="btnLompat" title="Lompat">⬆</button>
+<button class="btnZoom" id="btnZoomIn" title="Zoom masuk (first-person)">＋</button>
+<button class="btnZoom" id="btnZoomOut" title="Zoom keluar">－</button>
 
 <div id="gate">
 	<div class="kotak">
