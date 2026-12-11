@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Game Kota Dhiks 3D — Jalan-jalan</title>
+<style>
+	:root { --amber: #ffb454; --panel: rgba(11, 16, 26, .86); --line: rgba(255, 180, 84, .28); --txt: #e8edf5; --mut: #93a1b5; }
+	* { margin: 0; padding: 0; box-sizing: border-box; }
+	html, body { height: 100%; overflow: hidden; background: #0d1420; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--txt); }
+	#scene { position: fixed; inset: 0; }
+	#scene canvas { display: block; }
+	.card { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 10px 34px rgba(0,0,0,.45); }
+	#head { top: 14px; left: 14px; padding: 13px 16px; max-width: min(430px, calc(100vw - 28px)); }
+	#head h1 { font-size: 19px; letter-spacing: .4px; }
+	#head h1 .a { color: var(--amber); }
+	#head p { font-size: 12px; color: var(--mut); margin-top: 3px; line-height: 1.45; }
+	#head .stats { display: flex; gap: 14px; margin-top: 9px; }
+	#head .stats div { font-size: 11px; color: var(--mut); }
+	#head .stats b { display: block; font-size: 15px; color: var(--txt); }
+	#members { top: 14px; right: 14px; padding: 11px; width: 218px; max-height: calc(100vh - 120px); overflow-y: auto; }
+	#members h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--amber); margin: 2px 4px 8px; }
+	.mbtn { display: block; width: 100%; text-align: left; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07); color: var(--txt); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; font-size: 12.5px; }
+	.mbtn:hover { border-color: var(--line); background: rgba(255,180,84,.09); }
+	.mbtn small { display: block; color: var(--mut); font-size: 11px; margin-top: 2px; line-height: 1.4; }
+	#info { left: 14px; bottom: 14px; padding: 13px 16px; width: min(330px, calc(100vw - 28px)); display: none; }
+	#info h3 { font-size: 15px; }
+	#info h3 .a { color: var(--amber); }
+	#info table { width: 100%; font-size: 12.5px; margin-top: 7px; border-collapse: collapse; }
+	#info td { padding: 3px 0; color: var(--mut); }
+	#info td:last-child { text-align: right; color: var(--txt); font-weight: 600; }
+	#info .x { position: absolute; top: 8px; right: 11px; background: none; border: none; color: var(--mut); font-size: 16px; cursor: pointer; }
+	#hint { bottom: 14px; right: 14px; padding: 8px 13px; font-size: 11.5px; color: var(--mut); border-radius: 999px; }
+	#err { position: fixed; inset: auto 14px 70px 14px; padding: 14px 16px; display: none; font-size: 13px; line-height: 1.5; }
+	@media (max-width: 720px) { #members { display: none; } #hint { display: none; } }
+	#roombar { left: 50%; transform: translateX(-50%); bottom: 14px; padding: 9px; display: none; gap: 6px; max-width: calc(100vw - 28px); flex-wrap: wrap; justify-content: center; z-index: 5; }
+	.rbtn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: var(--txt); border-radius: 999px; padding: 7px 13px; cursor: pointer; font-size: 12.5px; font-family: inherit; }
+	.rbtn:hover, .rbtn.aktif { border-color: var(--amber); background: rgba(255,180,84,.16); }
+	.rbtn.keluar { border-color: rgba(255,120,120,.55); }
+	#pasarBox { margin-top: 9px; border-top: 1px dashed rgba(255,255,255,.12); padding-top: 8px; }
+	#pasarHead { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--amber); margin-bottom: 5px; }
+	#pasarIsi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; max-height: 148px; overflow-y: auto; }
+	.prow { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; font-size: 11.5px; color: var(--mut); border-bottom: 1px dashed rgba(255,255,255,.06); }
+	.prow b { color: var(--txt); font-variant-numeric: tabular-nums; font-weight: 600; }
+	#btnMasuk { margin-top: 10px; width: 100%; background: rgba(255,180,84,.16); border: 1px solid var(--amber); color: var(--txt); border-radius: 10px; padding: 8px; cursor: pointer; font-size: 13px; display: none; font-family: inherit; }
+	#chipMasak { left: 50%; transform: translateX(-50%); top: 14px; padding: 9px 14px; font-size: 12.5px; display: none; z-index: 5; }
+	#aksiPanel { left: 50%; transform: translateX(-50%); bottom: 76px; width: min(430px, calc(100vw - 28px)); padding: 13px 14px; display: none; z-index: 6; max-height: 48vh; overflow-y: auto; }
+	.abtn { display: block; width: 100%; text-align: left; margin-top: 8px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: var(--txt); border-radius: 10px; padding: 9px 11px; cursor: pointer; font-family: inherit; font-size: 13px; line-height: 1.45; }
+	.abtn:hover { border-color: var(--amber); background: rgba(255,180,84,.14); }
+	/* ---- mode game (jalan-jalan) ---- */
+	#gamebar { top: 14px; left: 50%; transform: translateX(-50%); padding: 7px; display: flex; gap: 6px; z-index: 7; align-items: center; }
+	#gamebar .judul { font-size: 12px; font-weight: 700; letter-spacing: .6px; padding: 0 4px 0 8px; white-space: nowrap; }
+	#gamebar .judul .a { color: var(--amber); }
+	.gbtn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: var(--txt); border-radius: 999px; padding: 7px 13px; cursor: pointer; font-size: 12.5px; font-family: inherit; white-space: nowrap; }
+	.gbtn:hover { border-color: var(--amber); }
+	.gbtn.aktif { border-color: var(--amber); background: var(--amber); color: #1a1206; font-weight: 700; }
+	#prompt { left: 50%; transform: translateX(-50%); bottom: 64px; padding: 10px 18px; display: none; z-index: 7; cursor: pointer; font-size: 13.5px; font-family: inherit; color: var(--txt); }
+	#prompt b { color: var(--amber); }
+	#joy { position: fixed; left: 22px; bottom: 86px; width: 118px; height: 118px; border-radius: 50%; background: rgba(11,16,26,.45); border: 1px solid var(--line); display: none; z-index: 7; touch-action: none; }
+	#joyKnob { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: rgba(255,180,84,.85); border: 1px solid #1a1206; }
+	#scene canvas { touch-action: none; }
+	@media (max-width: 720px) { #gamebar .judul { display: none; } #head { max-width: calc(100vw - 28px); } }
+	/* ---- HUD pemain + aksi game (2026-12-11) ---- */
+	#hudPemain { top: 64px; left: 50%; transform: translateX(-50%); padding: 7px 16px; z-index: 7; font-size: 13px; display: none; white-space: nowrap; text-align: center; }
+	#hudPemain .bars { display: flex; gap: 10px; justify-content: center; margin-top: 5px; flex-wrap: wrap; }
+	#hudPemain .bar { font-size: 11px; color: var(--mut); }
+	#hudPemain .track { display: inline-block; width: 52px; height: 7px; background: rgba(255,255,255,.14); border-radius: 4px; vertical-align: middle; overflow: hidden; }
+	#hudPemain .fill { display: block; height: 100%; background: #7ee2a8; }
+	#hudPemain .fill.rendah { background: #e05555; }
+	#hudPemain b { color: var(--amber); }
+	#aksiBar { left: 50%; transform: translateX(-50%); bottom: 112px; padding: 8px; display: none; gap: 8px; z-index: 7; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 24px); }
+	#toast { left: 50%; transform: translateX(-50%); top: 112px; padding: 11px 18px; z-index: 8; font-size: 13.5px; display: none; max-width: min(460px, calc(100vw - 28px)); text-align: center; line-height: 1.5; white-space: pre-line; }
+	/* ---- gerbang login member ---- */
+	#gate { position: fixed; inset: 0; z-index: 50; background: #79a6ff; display: flex; align-items: center; justify-content: center; padding: 18px; }
+	#gate .kotak { background: #2b2118; border: 4px solid #171008; box-shadow: 0 8px 0 rgba(0,0,0,.35); padding: 26px 24px; max-width: 420px; width: 100%; text-align: center; }
+	#gate h2 { font-size: 20px; letter-spacing: .5px; color: #ffd9a0; }
+	#gate p { font-size: 13.5px; color: #e8dcc8; line-height: 1.6; margin-top: 10px; }
+	#gate b { color: #7ee2a8; }
+	#gate .blok { display: flex; gap: 4px; justify-content: center; margin-bottom: 14px; }
+	#gate .blok i { width: 22px; height: 22px; display: block; border: 2px solid rgba(0,0,0,.4); }
+	#gateRetry { margin-top: 16px; background: #5da33c; border: 3px solid #171008; color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; padding: 10px 22px; cursor: pointer; display: none; }
+	#btnLompat { position: fixed; right: 26px; bottom: 96px; width: 74px; height: 74px; border-radius: 14px; background: rgba(11,16,26,.55); border: 2px solid var(--line); color: var(--txt); font-size: 26px; display: none; z-index: 7; touch-action: none; font-family: inherit; }
+</style>
+  <script type="module" crossorigin src="./assets/index-DFkmZKxp.js"></script>
+</head>
+<body>
+<div id="scene"></div>
+
+<div class="card" id="head">
+	<h1>🏙️ KOTA <span class="a">DHIKS</span> 3D</h1>
+	<p>Peta 3D Kota Dhiks — tiap bangunan = properti & toko asli yang kepegang member di bot, berdiri di atas kavling tanah kota. Petak gelap bertuliskan kavling kosong = tanah yang belum ada pemiliknya. Geser buat muter, scroll buat zoom, klik bangunan buat detail, klik 2x bangunan buat masuk ke dalamnya.</p>
+	<div class="stats">
+		<div><b id="stOwner">–</b>pemilik</div>
+		<div><b id="stBangunan">–</b>bangunan</div>
+		<div><b id="stNilai">–</b>total nilai pasar</div>
+	</div>
+	<p id="stUpdate" style="margin-top:8px"></p>
+	<p id="stJam" style="margin-top:2px"></p>
+	<div id="pasarBox"><div id="pasarHead">💹 Harga Pasar Kota <span id="pasarLive" style="color:#ff9d8a;text-transform:none;letter-spacing:0">menyambung…</span></div><div id="pasarIsi"></div></div>
+</div>
+
+<div class="card" id="members"><h2>Pemilik Properti</h2><div id="mlist"></div></div>
+
+<div class="card" id="info"><button class="x" id="infoX">✕</button><h3 id="infoTitle"></h3><table id="infoTable"></table>
+	<button id="btnMasuk">🚪 Masuk ke dalam</button></div>
+
+<div class="card" id="hint">🖱️ drag: putar • scroll: zoom • klik: detail • klik 2x: masuk rumah</div>
+<div class="card" id="roombar"></div>
+<div class="card" id="chipMasak">🍳 Ini dapurnya — masak beneran di bot pake <b>.masak</b> (bebas pajak!)</div>
+<div class="card" id="aksiPanel"><div id="aksiJudul"></div><div id="aksiIsi"></div></div>
+<div class="card" id="err"></div>
+
+<div class="card" id="gamebar">
+	<span class="judul">🎮 KOTA <span class="a">DHIKS</span></span>
+	<button class="gbtn aktif" id="btnJalan">🚶 Mode Jalan</button>
+	<button class="gbtn" id="btnLihat">🛰️ Mode Lihat</button>
+	<button class="gbtn" id="btnReset" title="Balik ke jalan utama">⌂ Reset</button>
+	<button class="gbtn" id="btnKualitas" title="Bayangan + glow + kabut">✨ Kualitas: Tinggi</button>
+</div>
+<button class="card" id="prompt"></button>
+<div class="card" id="hudPemain"></div>
+<div class="card" id="aksiBar"><button class="gbtn" id="btnMakan">🍗 Makan</button><button class="gbtn" id="btnMandi">🧼 Mandi</button><button class="gbtn" id="btnHiburan">😄 Hiburan</button><button class="gbtn" id="btnSapa">👋 Sapa</button><button class="gbtn" id="btnDekor">🛋️ Dekor</button><button class="gbtn" id="btnTidur">😴 Tidur</button><button class="gbtn" id="btnIstirahat">🛋️ Istirahat</button></div>
+<div class="card" id="toast"></div>
+<div id="joy"><div id="joyKnob"></div></div>
+<button id="btnLompat" title="Lompat">⬆</button>
+
+<div id="gate">
+	<div class="kotak">
+		<div class="blok"><i style="background:#5da33c"></i><i style="background:#8a6242"></i><i style="background:#5da33c"></i><i style="background:#8a6242"></i><i style="background:#5da33c"></i></div>
+		<h2>🎮 GAME KOTA DHIKS</h2>
+		<p id="gateMsg">Memeriksa akses…</p>
+		<button id="gateRetry">🔄 Coba Lagi</button>
+	</div>
+</div>
+
+<script src="../data.js"></script>
+<script src="../kota-data.js"></script>
+<script>
+// ---- GERBANG AKSES GAME (perintah Dhika 2026-12-11): SEMUA member bot boleh main ----
+// Login pakai token .web yang sama seperti trading (localStorage bursaDhiksWebToken / #masuk=...),
+// divalidasi ke bridge /api/me. Bridge offline = ditolak, ga ada bypass.
+window.__cekAksesGame = function () {
+	return new Promise(function (resolve) {
+		var msg = document.getElementById("gateMsg");
+		var retry = document.getElementById("gateRetry");
+		var token = null;
+		try { token = localStorage.getItem("bursaDhiksWebToken") || null; } catch (e) {}
+		var mHash = String(location.hash || "").match(/masuk=([a-f0-9]{32,})/);
+		if (mHash) {
+			token = mHash[1];
+			try { localStorage.setItem("bursaDhiksWebToken", token); } catch (e) {}
+			try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+		}
+		function tolak(html, bisaRetry) {
+			msg.innerHTML = html;
+			retry.style.display = bisaRetry ? "inline-block" : "none";
+			if (bisaRetry) retry.onclick = function () { location.reload(); };
+			resolve(false);
+		}
+		if (!token) return tolak("🔐 Game ini buat member Bursa Dhiks dan wajib login dulu.<br><br>Chat bot di WA pake perintah <b>.web</b> — link loginnya dikirim ke DM. Buka link itu, terus balik ke halaman game ini.", false);
+		var base = (window.SNAPSHOT && SNAPSHOT.bridgeUrl) ? String(SNAPSHOT.bridgeUrl).replace(/\/+$/, "") : null;
+		if (!base) return tolak("⚠️ Jembatan ke bot lagi offline, akses belum bisa diverifikasi.<br><br>Coba lagi sebentar lagi.", true);
+		msg.textContent = "Memeriksa akses ke bot…";
+		fetch(base + "/api/me", { headers: { "Authorization": "Bearer " + token } }).then(function (r) {
+			if (r.status === 401) {
+				try { localStorage.removeItem("bursaDhiksWebToken"); } catch (e) {}
+				return tolak("🔐 Sesi web kedaluwarsa.<br><br>Login ulang: chat bot di WA pake <b>.web</b>, buka link dari DM, terus balik ke sini.", false);
+			}
+			return r.json().catch(function () { return {}; }).then(function (j) {
+				if (!j || !j.ok) return tolak("⚠️ Jembatan ke bot lagi offline, akses belum bisa diverifikasi.<br><br>Coba lagi sebentar lagi.", true);
+				window.__pemainGame = { jid: j.jid, nama: j.nama || "", token: token, base: base, saldo: j.saldo, energi: j.energi, energiMaks: j.energiMaks, rumah: j.rumah, kebutuhan: j.kebutuhan || null, dekor: j.dekor || {}, members: j.members || [] };
+				document.getElementById("gate").style.display = "none";
+				resolve(true);
+			});
+		}).catch(function () {
+			tolak("⚠️ Jembatan ke bot lagi offline, akses belum bisa diverifikasi.<br><br>Coba lagi sebentar lagi.", true);
+		});
+	});
+};
+</script>
+</body>
+</html>
