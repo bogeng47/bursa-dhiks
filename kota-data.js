@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796977208275,
+	"updated": 1796977507149,
 	"apiBase": "",
 	"toko": [
 		{
@@ -148,16 +148,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 279127457,
-		"KONTRAKAN": 7787975,
-		"KOS": 3934741,
-		"RUKO": 24401134,
-		"APARTEMEN": 63395014,
-		"KOSPREM": 173232690,
-		"RUKOPREM": 276819689,
-		"APARTPREM": 735889019,
-		"KANTOR": 2561528097,
-		"RUMAH": 633612096
+		"TANAH": 279380529,
+		"KONTRAKAN": 7812616,
+		"KOS": 3936900,
+		"RUKO": 24442207,
+		"APARTEMEN": 63429909,
+		"KOSPREM": 173390154,
+		"RUKOPREM": 277581440,
+		"APARTPREM": 738995054,
+		"KANTOR": 2565267181,
+		"RUMAH": 633429732
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -179,7 +179,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 279127457
+			"totalNilai": 279380529
 		},
 		{
 			"jid": "628871456162",
@@ -188,7 +188,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 279127457
+			"totalNilai": 279380529
 		},
 		{
 			"jid": "6288210575589",
@@ -197,7 +197,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 279127457
+			"totalNilai": 279380529
 		},
 		{
 			"jid": "628982005656",
@@ -206,7 +206,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 279127457
+			"totalNilai": 279380529
 		},
 		{
 			"jid": "6285178521781",
@@ -215,7 +215,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 279127457
+			"totalNilai": 279380529
 		},
 		{
 			"jid": "6285932520697",
@@ -224,7 +224,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3934741
+			"totalNilai": 3936900
 		},
 		{
 			"jid": "6285871428427",
@@ -233,17 +233,15 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3934741
-		},
-		{
-			"jid": "6285720161856",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"KOS": 1
-			},
-			"totalNilai": 3934741
+			"totalNilai": 3936900
 		}
 	],
-	"listings": []
+	"listings": [
+		{
+			"id": "XD49",
+			"kode": "KOS",
+			"harga": 100000,
+			"penjual": "Kamiya"
+		}
+	]
 };
