@@ -60,7 +60,12 @@
 	#joyKnob { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: rgba(255,180,84,.85); border: 1px solid #1a1206; }
 	#scene canvas { touch-action: none; }
 	@media (max-width: 720px) { #gamebar .judul { display: none; } #head { max-width: calc(100vw - 28px); } }
-	/* ---- gerbang login khusus owner ---- */
+	/* ---- HUD pemain + aksi game (2026-12-11) ---- */
+	#hudPemain { top: 64px; left: 50%; transform: translateX(-50%); padding: 7px 16px; z-index: 7; font-size: 13px; display: none; white-space: nowrap; }
+	#hudPemain b { color: var(--amber); }
+	#aksiBar { left: 50%; transform: translateX(-50%); bottom: 112px; padding: 8px; display: none; gap: 8px; z-index: 7; }
+	#toast { left: 50%; transform: translateX(-50%); top: 112px; padding: 11px 18px; z-index: 8; font-size: 13.5px; display: none; max-width: min(460px, calc(100vw - 28px)); text-align: center; line-height: 1.5; white-space: pre-line; }
+	/* ---- gerbang login member ---- */
 	#gate { position: fixed; inset: 0; z-index: 50; background: #79a6ff; display: flex; align-items: center; justify-content: center; padding: 18px; }
 	#gate .kotak { background: #2b2118; border: 4px solid #171008; box-shadow: 0 8px 0 rgba(0,0,0,.35); padding: 26px 24px; max-width: 420px; width: 100%; text-align: center; }
 	#gate h2 { font-size: 20px; letter-spacing: .5px; color: #ffd9a0; }
@@ -112,6 +117,9 @@
 	<button class="gbtn" id="btnReset" title="Balik ke jalan utama">⌂ Reset</button>
 </div>
 <button class="card" id="prompt"></button>
+<div class="card" id="hudPemain"></div>
+<div class="card" id="aksiBar"><button class="gbtn" id="btnTidur">😴 Tidur</button><button class="gbtn" id="btnIstirahat">🛋️ Istirahat</button></div>
+<div class="card" id="toast"></div>
 <div id="joy"><div id="joyKnob"></div></div>
 <button id="btnLompat" title="Lompat">⬆</button>
 
@@ -127,14 +135,13 @@
 <script src="data.js"></script>
 <script src="kota-data.js"></script>
 <script>
-// ---- GERBANG AKSES GAME (perintah Dhika 2026-12-11): yang bisa main cuma owner ----
+// ---- GERBANG AKSES GAME (perintah Dhika 2026-12-11): SEMUA member bot boleh main ----
 // Login pakai token .web yang sama seperti trading (localStorage bursaDhiksWebToken / #masuk=...),
-// divalidasi ke bridge /api/me. Hanya nomor owner yang boleh masuk. Bridge offline = ditolak, ga ada bypass.
+// divalidasi ke bridge /api/me. Bridge offline = ditolak, ga ada bypass.
 window.__cekAksesGame = function () {
 	return new Promise(function (resolve) {
 		var msg = document.getElementById("gateMsg");
 		var retry = document.getElementById("gateRetry");
-		var OWNER = "628871074057";
 		var token = null;
 		try { token = localStorage.getItem("bursaDhiksWebToken") || null; } catch (e) {}
 		var mHash = String(location.hash || "").match(/masuk=([a-f0-9]{32,})/);
@@ -149,7 +156,7 @@ window.__cekAksesGame = function () {
 			if (bisaRetry) retry.onclick = function () { location.reload(); };
 			resolve(false);
 		}
-		if (!token) return tolak("🔐 Game ini khusus owner dan wajib login dulu.<br><br>Chat bot di WA pake perintah <b>.web</b> — link loginnya dikirim ke DM. Buka link itu, terus balik ke halaman game ini.", false);
+		if (!token) return tolak("🔐 Game ini buat member Bursa Dhiks dan wajib login dulu.<br><br>Chat bot di WA pake perintah <b>.web</b> — link loginnya dikirim ke DM. Buka link itu, terus balik ke halaman game ini.", false);
 		var base = (window.SNAPSHOT && SNAPSHOT.bridgeUrl) ? String(SNAPSHOT.bridgeUrl).replace(/\/+$/, "") : null;
 		if (!base) return tolak("⚠️ Jembatan ke bot lagi offline, akses belum bisa diverifikasi.<br><br>Coba lagi sebentar lagi.", true);
 		msg.textContent = "Memeriksa akses ke bot…";
@@ -160,7 +167,7 @@ window.__cekAksesGame = function () {
 			}
 			return r.json().catch(function () { return {}; }).then(function (j) {
 				if (!j || !j.ok) return tolak("⚠️ Jembatan ke bot lagi offline, akses belum bisa diverifikasi.<br><br>Coba lagi sebentar lagi.", true);
-				if (String(j.jid || "").indexOf(OWNER) !== 0) return tolak("⛔ <b>Game ini khusus owner.</b><br><br>Akun lu bukan owner Bursa Dhiks, jadi ga bisa masuk.", false);
+				window.__pemainGame = { jid: j.jid, nama: j.nama || "", token: token, base: base, saldo: j.saldo, energi: j.energi, energiMaks: j.energiMaks, rumah: j.rumah };
 				document.getElementById("gate").style.display = "none";
 				resolve(true);
 			});
@@ -179,7 +186,7 @@ const errBox = document.getElementById("err");
 function gagal(msg) { errBox.style.display = "block"; errBox.textContent = msg; }
 
 if (typeof KOTA === "undefined") { gagal("Data kota gagal dimuat (kota-data.js). Coba refresh."); throw new Error("no data"); }
-if (!(await window.__cekAksesGame())) throw new Error("akses ditolak"); // khusus owner, lihat gerbang di atas
+if (!(await window.__cekAksesGame())) throw new Error("akses ditolak"); // wajib login .web, lihat gerbang di atas
 
 const TIPE = {
 	TANAH:     { nama: "Tanah Kavling",     w: 11, d: 11, h: 0.4,  warna: 0x4a7c59, atap: null },
@@ -1177,7 +1184,7 @@ const pemain = P.grup;
 pemain.position.copy(SPAWN);
 pemain.rotation.y = Math.PI; // menghadap -z (kawasan member)
 scene.add(pemain);
-const lbPemain = labelSprite("Dhika", { size: 40, color: "#ffffff" });
+const lbPemain = labelSprite((window.__pemainGame && window.__pemainGame.nama) || "Pemain", { size: 40, color: "#ffffff" });
 lbPemain.position.y = 3.1; lbPemain.scale.multiplyScalar(0.62); pemain.add(lbPemain);
 
 // ---- input ----
@@ -1310,10 +1317,74 @@ function updateGame(dt) {
 		promptEl.appendChild(document.createTextNode(" " + infoDekat.judul + " • " + infoDekat.pemilik));
 		promptEl.style.display = "block";
 	} else promptEl.style.display = "none";
+	aksiBar.style.display = (infoDekat && KODE_TINGGAL.includes(infoDekat.kode)) ? "flex" : "none";
 	joyEl.style.display = sentuh ? "block" : "none";
 	btnLompat.style.display = sentuh ? "block" : "none";
 }
 promptEl.onclick = () => { if (infoDekat) tampilInfo(infoDekat); };
+
+// ---- HUD status + aksi nyata tidur/istirahat (gameplay v1, 2026-12-11) ----
+const hudEl = document.getElementById("hudPemain");
+const aksiBar = document.getElementById("aksiBar");
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+function toast(teks) {
+	toastEl.textContent = String(teks || "").replace(/\*/g, "");
+	toastEl.style.display = "block";
+	clearTimeout(toastTimer);
+	toastTimer = setTimeout(() => { toastEl.style.display = "none"; }, 6000);
+}
+function gambarHud(j) {
+	if (!j) return;
+	const pg = window.__pemainGame || {};
+	if (j.saldo !== undefined) pg.saldo = j.saldo;
+	if (j.energi !== undefined && j.energi !== null) pg.energi = j.energi;
+	if (j.energiMaks) pg.energiMaks = j.energiMaks;
+	if (j.rumah !== undefined) pg.rumah = j.rumah;
+	hudEl.innerHTML = "";
+	const nama = document.createElement("b"); nama.textContent = pg.nama || "Pemain";
+	hudEl.appendChild(nama);
+	hudEl.appendChild(document.createTextNode("  💰 Rp" + fmt(pg.saldo || 0) + (pg.energi !== null && pg.energi !== undefined ? "  ⚡ " + pg.energi + "/" + (pg.energiMaks || "?") : "") + (pg.rumah ? "  🏠 " + pg.rumah : "")));
+	hudEl.style.display = "block";
+}
+async function refreshHud() {
+	const pg = window.__pemainGame;
+	if (!pg || !pg.base || !pg.token) return;
+	try {
+		const r = await fetch(pg.base + "/api/me", { headers: { "Authorization": "Bearer " + pg.token } });
+		if (r.ok) gambarHud(await r.json());
+	} catch (e) {}
+}
+gambarHud(window.__pemainGame);
+setInterval(refreshHud, 10000);
+let aksiJalan = false;
+async function kirimAksi(aksi) {
+	const pg = window.__pemainGame;
+	if (!pg || aksiJalan) return;
+	aksiJalan = true;
+	toast(aksi === "tidur" ? "😴 Tidur…" : "🛋️ Istirahat…");
+	try {
+		const r = await fetch(pg.base + "/api/aksi", { method: "POST", headers: { "Authorization": "Bearer " + pg.token, "Content-Type": "application/json" }, body: JSON.stringify({ aksi }) });
+		const j = await r.json().catch(() => ({}));
+		if (!r.ok || !j.ok) { toast("⚠️ " + (j.pesan || "Aksi gagal dikirim. Coba lagi.")); return; }
+		for (let i = 0; i < 20; i++) {
+			await new Promise((res) => setTimeout(res, 700));
+			const r2 = await fetch(pg.base + "/api/aksi/" + j.aksiId, { headers: { "Authorization": "Bearer " + pg.token } });
+			const j2 = await r2.json().catch(() => ({}));
+			if (j2.status && j2.status !== "pending") {
+				toast(j2.pesan || (j2.status === "done" ? "✅ Beres!" : "⚠️ Gagal."));
+				if (j2.energi !== null && j2.energi !== undefined) gambarHud({ energi: j2.energi, energiMaks: j2.energiMaks });
+				refreshHud();
+				return;
+			}
+		}
+		toast("⏳ Bot belum balas — cek energi lu bentar lagi.");
+	} catch (e) { toast("⚠️ Jembatan ke bot offline. Coba lagi sebentar."); }
+	finally { aksiJalan = false; }
+}
+document.getElementById("btnTidur").onclick = () => kirimAksi("tidur");
+document.getElementById("btnIstirahat").onclick = () => kirimAksi("istirahat");
+const KODE_TINGGAL = ["KONTRAKAN", "KOS", "KOSPREM", "RUMAH", "APARTEMEN", "APARTPREM"];
 
 // ---- toggle mode ----
 const btnJalan = document.getElementById("btnJalan"), btnLihat = document.getElementById("btnLihat");
@@ -1325,6 +1396,7 @@ function setModeJalan(jalan) {
 	controls.autoRotate = false;
 	anim = null;
 	promptEl.style.display = "none";
+	aksiBar.style.display = "none";
 	joyEl.style.display = jalan && sentuh ? "block" : "none";
 	btnLompat.style.display = jalan && sentuh ? "block" : "none";
 	hintBox.textContent = jalan
@@ -1357,7 +1429,7 @@ function tick() {
 	else controls.update();
 	pemain.visible = mode3D === "kota";
 	document.getElementById("gamebar").style.display = mode3D === "kota" ? "flex" : "none";
-	if (mode3D !== "kota") { promptEl.style.display = "none"; joyEl.style.display = "none"; btnLompat.style.display = "none"; }
+	if (mode3D !== "kota") { promptEl.style.display = "none"; aksiBar.style.display = "none"; joyEl.style.display = "none"; btnLompat.style.display = "none"; }
 	renderer.render(scene, camera);
 }
 tick();
