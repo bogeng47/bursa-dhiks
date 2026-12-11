@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796980688762,
+	"updated": 1796980748717,
 	"apiBase": "",
 	"toko": [
 		{
@@ -148,16 +148,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 284748366,
-		"KONTRAKAN": 7937046,
-		"KOS": 4014321,
-		"RUKO": 24941017,
-		"APARTEMEN": 64911869,
-		"KOSPREM": 175201183,
-		"RUKOPREM": 282980353,
-		"APARTPREM": 755271155,
-		"KANTOR": 2639474116,
-		"RUMAH": 647737698
+		"TANAH": 284656592,
+		"KONTRAKAN": 7929617,
+		"KOS": 4016607,
+		"RUKO": 24924968,
+		"APARTEMEN": 64883653,
+		"KOSPREM": 175279231,
+		"RUKOPREM": 282670954,
+		"APARTPREM": 756430219,
+		"KANTOR": 2638648285,
+		"RUMAH": 647049326
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -173,23 +173,13 @@ var KOTA = {
 	},
 	"owners": [
 		{
-			"jid": "6285932520697",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"KOS": 1,
-				"TANAH": 1
-			},
-			"totalNilai": 288762687
-		},
-		{
 			"jid": "628871074057",
 			"nama": "DikaSukaTomboy",
 			"bot": false,
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 284748366
+			"totalNilai": 284656592
 		},
 		{
 			"jid": "628871456162",
@@ -198,7 +188,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 284748366
+			"totalNilai": 284656592
 		},
 		{
 			"jid": "6288210575589",
@@ -207,7 +197,16 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 284748366
+			"totalNilai": 284656592
+		},
+		{
+			"jid": "6285720161856",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"TANAH": 1
+			},
+			"totalNilai": 284656592
 		},
 		{
 			"jid": "628982005656",
@@ -216,7 +215,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 284748366
+			"totalNilai": 284656592
 		},
 		{
 			"jid": "6285178521781",
@@ -225,7 +224,16 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 284748366
+			"totalNilai": 284656592
+		},
+		{
+			"jid": "6285932520697",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"KOS": 2
+			},
+			"totalNilai": 8033214
 		},
 		{
 			"jid": "6285871428427",
@@ -234,15 +242,8 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4014321
+			"totalNilai": 4016607
 		}
 	],
-	"listings": [
-		{
-			"id": "XD49",
-			"kode": "KOS",
-			"harga": 100000,
-			"penjual": "Kamiya"
-		}
-	]
+	"listings": []
 };
