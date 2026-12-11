@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1796953500677,
+	"updated": 1796953620613,
 	"apiBase": "",
 	"toko": [
 		{
@@ -142,16 +142,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 242126001,
-		"KONTRAKAN": 6655926,
-		"KOS": 3456016,
-		"RUKO": 21608734,
-		"APARTEMEN": 55502139,
-		"KOSPREM": 151061305,
-		"RUKOPREM": 242094542,
-		"APARTPREM": 641141609,
-		"KANTOR": 2241022440,
-		"RUMAH": 543973588
+		"TANAH": 242108886,
+		"KONTRAKAN": 6668202,
+		"KOS": 3463118,
+		"RUKO": 21619923,
+		"APARTEMEN": 55614231,
+		"KOSPREM": 151066458,
+		"RUKOPREM": 241678038,
+		"APARTPREM": 640562004,
+		"KANTOR": 2241488943,
+		"RUMAH": 543801073
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -173,7 +173,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 242126001
+			"totalNilai": 242108886
 		},
 		{
 			"jid": "628871456162",
@@ -182,16 +182,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 242126001
-		},
-		{
-			"jid": "6288210575589",
-			"nama": "mawas aja",
-			"bot": false,
-			"items": {
-				"TANAH": 1
-			},
-			"totalNilai": 242126001
+			"totalNilai": 242108886
 		},
 		{
 			"jid": "628982005656",
@@ -200,7 +191,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 242126001
+			"totalNilai": 242108886
 		},
 		{
 			"jid": "6285178521781",
@@ -209,7 +200,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 242126001
+			"totalNilai": 242108886
 		},
 		{
 			"jid": "6285932520697",
@@ -218,7 +209,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3456016
+			"totalNilai": 3463118
 		},
 		{
 			"jid": "6285871428427",
@@ -227,7 +218,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3456016
+			"totalNilai": 3463118
 		},
 		{
 			"jid": "6285720161856",
@@ -236,8 +227,15 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 3456016
+			"totalNilai": 3463118
 		}
 	],
-	"listings": []
+	"listings": [
+		{
+			"id": "T3Z5",
+			"kode": "TANAH",
+			"harga": 200000000,
+			"penjual": "mawas aja"
+		}
+	]
 };
