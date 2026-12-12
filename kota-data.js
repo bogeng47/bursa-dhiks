@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797065353989,
+	"updated": 1797065413127,
 	"apiBase": "",
 	"toko": [
 		{
@@ -102,6 +102,14 @@ var KOTA = {
 			]
 		},
 		{
+			"kode": "KMY",
+			"perusahaan": "Kamiya Group",
+			"nama": "Manda's Store",
+			"jenis": "makanan",
+			"owner": "6285932520697",
+			"rak": []
+		},
+		{
 			"kode": "CB1",
 			"perusahaan": "Kamiya Group",
 			"nama": "Kamiya Group Toko Elektronik 1",
@@ -153,16 +161,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 67444424,
-		"KONTRAKAN": 10219370,
-		"KOS": 5147937,
-		"RUKO": 33655688,
-		"APARTEMEN": 81761666,
-		"KOSPREM": 218090888,
-		"RUKOPREM": 376045830,
-		"APARTPREM": 1024512802,
-		"KANTOR": 3403488511,
-		"RUMAH": 458142005
+		"TANAH": 69541282,
+		"KONTRAKAN": 10232949,
+		"KOS": 5153174,
+		"RUKO": 33722881,
+		"APARTEMEN": 81796396,
+		"KOSPREM": 218499516,
+		"RUKOPREM": 377133927,
+		"APARTPREM": 1026045007,
+		"KANTOR": 3412660440,
+		"RUMAH": 474279591
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -185,7 +193,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 4428001313
+			"totalNilai": 4438705447
 		},
 		{
 			"jid": "6285178521781",
@@ -199,7 +207,7 @@ var KOTA = {
 				"KONTRAKAN": 1,
 				"KANTOR": 1
 			},
-			"totalNilai": 3992415177
+			"totalNilai": 4017845431
 		},
 		{
 			"jid": "6285720161856",
@@ -210,7 +218,7 @@ var KOTA = {
 				"APARTEMEN": 2,
 				"TANAH": 3
 			},
-			"totalNilai": 1282140614
+			"totalNilai": 1320775820
 		},
 		{
 			"jid": "6285932520697",
@@ -220,7 +228,7 @@ var KOTA = {
 				"KOS": 2,
 				"TANAH": 1
 			},
-			"totalNilai": 77740298
+			"totalNilai": 79847630
 		},
 		{
 			"jid": "628871074057",
@@ -229,7 +237,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 67444424
+			"totalNilai": 69541282
 		},
 		{
 			"jid": "628871456162",
@@ -238,7 +246,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 67444424
+			"totalNilai": 69541282
 		},
 		{
 			"jid": "628982005656",
@@ -247,7 +255,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 67444424
+			"totalNilai": 69541282
 		}
 	],
 	"listings": []
