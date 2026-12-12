@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797035715652,
+	"updated": 1797035835198,
 	"apiBase": "",
 	"toko": [
 		{
@@ -159,16 +159,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 84721399,
-		"KONTRAKAN": 9621347,
-		"KOS": 4903703,
-		"RUKO": 32015930,
-		"APARTEMEN": 78006651,
-		"KOSPREM": 206147144,
-		"RUKOPREM": 355278632,
-		"APARTPREM": 963901218,
-		"KANTOR": 3219049291,
-		"RUMAH": 537692003
+		"TANAH": 89875847,
+		"KONTRAKAN": 9667235,
+		"KOS": 4910080,
+		"RUKO": 32026672,
+		"APARTEMEN": 78145624,
+		"KOSPREM": 206390148,
+		"RUKOPREM": 355013963,
+		"APARTPREM": 965565029,
+		"KANTOR": 3222400627,
+		"RUMAH": 544392075
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -184,17 +184,6 @@ var KOTA = {
 	},
 	"owners": [
 		{
-			"jid": "6285720161856",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"RUMAH": 1,
-				"APARTEMEN": 2,
-				"TANAH": 2
-			},
-			"totalNilai": 863148103
-		},
-		{
 			"jid": "6285178521781",
 			"nama": "Zut",
 			"bot": false,
@@ -203,9 +192,21 @@ var KOTA = {
 				"RUMAH": 1,
 				"APARTEMEN": 1,
 				"RUKO": 1,
-				"KONTRAKAN": 1
+				"KONTRAKAN": 1,
+				"KANTOR": 1
 			},
-			"totalNilai": 662239634
+			"totalNilai": 3891542313
+		},
+		{
+			"jid": "6285720161856",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"RUMAH": 1,
+				"APARTEMEN": 2,
+				"TANAH": 2
+			},
+			"totalNilai": 880435017
 		},
 		{
 			"jid": "628871074057",
@@ -214,7 +215,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84721399
+			"totalNilai": 89875847
 		},
 		{
 			"jid": "628871456162",
@@ -223,7 +224,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84721399
+			"totalNilai": 89875847
 		},
 		{
 			"jid": "628982005656",
@@ -232,7 +233,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84721399
+			"totalNilai": 89875847
 		},
 		{
 			"jid": "6285932520697",
@@ -241,7 +242,7 @@ var KOTA = {
 			"items": {
 				"KOS": 2
 			},
-			"totalNilai": 9807406
+			"totalNilai": 9820160
 		}
 	],
 	"listings": []
