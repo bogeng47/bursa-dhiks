@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797034394959,
+	"updated": 1797034455451,
 	"apiBase": "",
 	"toko": [
 		{
@@ -159,16 +159,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 45669244,
-		"KONTRAKAN": 9037203,
-		"KOS": 4558522,
-		"RUKO": 30065280,
-		"APARTEMEN": 75265079,
-		"KOSPREM": 195440698,
-		"RUKOPREM": 345587167,
-		"APARTPREM": 944298555,
-		"KANTOR": 3060179205,
-		"RUMAH": 303518896
+		"TANAH": 47164861,
+		"KONTRAKAN": 9108788,
+		"KOS": 4578575,
+		"RUKO": 30318204,
+		"APARTEMEN": 75679053,
+		"KOSPREM": 196736689,
+		"RUKOPREM": 345880028,
+		"APARTPREM": 947555814,
+		"KANTOR": 3077301195,
+		"RUMAH": 311446520
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -192,7 +192,17 @@ var KOTA = {
 				"APARTEMEN": 2,
 				"TANAH": 2
 			},
-			"totalNilai": 545387542
+			"totalNilai": 557134348
+		},
+		{
+			"jid": "6285178521781",
+			"nama": "Zut",
+			"bot": false,
+			"items": {
+				"KOS": 1,
+				"TANAH": 1
+			},
+			"totalNilai": 51743436
 		},
 		{
 			"jid": "628871074057",
@@ -201,7 +211,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 45669244
+			"totalNilai": 47164861
 		},
 		{
 			"jid": "628871456162",
@@ -210,7 +220,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 45669244
+			"totalNilai": 47164861
 		},
 		{
 			"jid": "6288210575589",
@@ -219,16 +229,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 45669244
-		},
-		{
-			"jid": "6285871428427",
-			"nama": "Zuto",
-			"bot": false,
-			"items": {
-				"TANAH": 1
-			},
-			"totalNilai": 45669244
+			"totalNilai": 47164861
 		},
 		{
 			"jid": "628982005656",
@@ -237,7 +238,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 45669244
+			"totalNilai": 47164861
 		},
 		{
 			"jid": "6285932520697",
@@ -246,16 +247,7 @@ var KOTA = {
 			"items": {
 				"KOS": 2
 			},
-			"totalNilai": 9117044
-		},
-		{
-			"jid": "6285178521781",
-			"nama": "Zut",
-			"bot": false,
-			"items": {
-				"KOS": 1
-			},
-			"totalNilai": 4558522
+			"totalNilai": 9157150
 		}
 	],
 	"listings": []
