@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797076570843,
+	"updated": 1797081554753,
 	"apiBase": "",
 	"toko": [
 		{
@@ -165,16 +165,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 108069389,
-		"KONTRAKAN": 11204332,
-		"KOS": 5594193,
-		"RUKO": 37043242,
-		"APARTEMEN": 89013540,
-		"KOSPREM": 239229793,
-		"RUKOPREM": 410221233,
-		"APARTPREM": 1115712209,
-		"KANTOR": 3705105024,
-		"RUMAH": 538655064
+		"TANAH": 111673022,
+		"KONTRAKAN": 11502654,
+		"KOS": 5848636,
+		"RUKO": 38025999,
+		"APARTEMEN": 92224262,
+		"KOSPREM": 245995683,
+		"RUKOPREM": 421799998,
+		"APARTPREM": 1164805922,
+		"KANTOR": 3842283770,
+		"RUMAH": 551361674
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -195,9 +195,10 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"KANTOR": 1,
-				"APARTPREM": 1
+				"APARTPREM": 1,
+				"KOS": 1
 			},
-			"totalNilai": 4820817233
+			"totalNilai": 5012938328
 		},
 		{
 			"jid": "6285178521781",
@@ -211,7 +212,7 @@ var KOTA = {
 				"KONTRAKAN": 1,
 				"KANTOR": 1
 			},
-			"totalNilai": 4386615395
+			"totalNilai": 4541246995
 		},
 		{
 			"jid": "6285720161856",
@@ -222,7 +223,7 @@ var KOTA = {
 				"APARTEMEN": 9,
 				"TANAH": 1
 			},
-			"totalNilai": 1986501377
+			"totalNilai": 2044414728
 		},
 		{
 			"jid": "628871456162",
@@ -231,7 +232,16 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 108069389
+			"totalNilai": 111673022
+		},
+		{
+			"jid": "6285932520697",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"TANAH": 1
+			},
+			"totalNilai": 111673022
 		},
 		{
 			"jid": "628982005656",
@@ -240,7 +250,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 108069389
+			"totalNilai": 111673022
 		},
 		{
 			"jid": "628871074057",
@@ -249,15 +259,8 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 5594193
+			"totalNilai": 5848636
 		}
 	],
-	"listings": [
-		{
-			"id": "F5ND",
-			"kode": "KOS",
-			"harga": 50000,
-			"penjual": "Kamiya"
-		}
-	]
+	"listings": []
 };
