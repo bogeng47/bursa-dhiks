@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797064993881,
+	"updated": 1797065353989,
 	"apiBase": "",
 	"toko": [
 		{
@@ -38,12 +38,6 @@ var KOTA = {
 					"nama": "Tisu",
 					"harga": 4500,
 					"stok": 80
-				},
-				{
-					"id": "semen",
-					"nama": "semen",
-					"harga": 75000,
-					"stok": 40
 				},
 				{
 					"id": "bata",
@@ -159,16 +153,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 57125852,
-		"KONTRAKAN": 10105515,
-		"KOS": 5039845,
-		"RUKO": 33017324,
-		"APARTEMEN": 80754519,
-		"KOSPREM": 215464802,
-		"RUKOPREM": 371182674,
-		"APARTPREM": 1017586874,
-		"KANTOR": 3352981559,
-		"RUMAH": 385552288
+		"TANAH": 67444424,
+		"KONTRAKAN": 10219370,
+		"KOS": 5147937,
+		"RUKO": 33655688,
+		"APARTEMEN": 81761666,
+		"KOSPREM": 218090888,
+		"RUKOPREM": 376045830,
+		"APARTPREM": 1024512802,
+		"KANTOR": 3403488511,
+		"RUMAH": 458142005
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -191,7 +185,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 4370568433
+			"totalNilai": 4428001313
 		},
 		{
 			"jid": "6285178521781",
@@ -205,7 +199,7 @@ var KOTA = {
 				"KONTRAKAN": 1,
 				"KANTOR": 1
 			},
-			"totalNilai": 3867451050
+			"totalNilai": 3992415177
 		},
 		{
 			"jid": "6285720161856",
@@ -216,7 +210,7 @@ var KOTA = {
 				"APARTEMEN": 2,
 				"TANAH": 3
 			},
-			"totalNilai": 1103991170
+			"totalNilai": 1282140614
 		},
 		{
 			"jid": "6285932520697",
@@ -226,7 +220,7 @@ var KOTA = {
 				"KOS": 2,
 				"TANAH": 1
 			},
-			"totalNilai": 67205542
+			"totalNilai": 77740298
 		},
 		{
 			"jid": "628871074057",
@@ -235,7 +229,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 57125852
+			"totalNilai": 67444424
 		},
 		{
 			"jid": "628871456162",
@@ -244,7 +238,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 57125852
+			"totalNilai": 67444424
 		},
 		{
 			"jid": "628982005656",
@@ -253,7 +247,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 57125852
+			"totalNilai": 67444424
 		}
 	],
 	"listings": []
