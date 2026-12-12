@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797064934991,
+	"updated": 1797064993881,
 	"apiBase": "",
 	"toko": [
 		{
@@ -159,16 +159,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 55286572,
-		"KONTRAKAN": 10025699,
-		"KOS": 5003413,
-		"RUKO": 32788451,
-		"APARTEMEN": 80332071,
-		"KOSPREM": 213984494,
-		"RUKOPREM": 369426671,
-		"APARTPREM": 1013114279,
-		"KANTOR": 3322525413,
-		"RUMAH": 372551038
+		"TANAH": 57125852,
+		"KONTRAKAN": 10105515,
+		"KOS": 5039845,
+		"RUKO": 33017324,
+		"APARTEMEN": 80754519,
+		"KOSPREM": 215464802,
+		"RUKOPREM": 371182674,
+		"APARTPREM": 1017586874,
+		"KANTOR": 3352981559,
+		"RUMAH": 385552288
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -191,7 +191,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 4335639692
+			"totalNilai": 4370568433
 		},
 		{
 			"jid": "6285178521781",
@@ -205,7 +205,7 @@ var KOTA = {
 				"KONTRAKAN": 1,
 				"KANTOR": 1
 			},
-			"totalNilai": 3823226085
+			"totalNilai": 3867451050
 		},
 		{
 			"jid": "6285720161856",
@@ -216,7 +216,17 @@ var KOTA = {
 				"APARTEMEN": 2,
 				"TANAH": 3
 			},
-			"totalNilai": 1071625934
+			"totalNilai": 1103991170
+		},
+		{
+			"jid": "6285932520697",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"KOS": 2,
+				"TANAH": 1
+			},
+			"totalNilai": 67205542
 		},
 		{
 			"jid": "628871074057",
@@ -225,7 +235,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 55286572
+			"totalNilai": 57125852
 		},
 		{
 			"jid": "628871456162",
@@ -234,7 +244,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 55286572
+			"totalNilai": 57125852
 		},
 		{
 			"jid": "628982005656",
@@ -243,24 +253,8 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 55286572
-		},
-		{
-			"jid": "6285932520697",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"KOS": 2
-			},
-			"totalNilai": 10006826
+			"totalNilai": 57125852
 		}
 	],
-	"listings": [
-		{
-			"id": "HKJG",
-			"kode": "TANAH",
-			"harga": 1000000,
-			"penjual": "Kamiya"
-		}
-	]
+	"listings": []
 };
