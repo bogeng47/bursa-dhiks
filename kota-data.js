@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797075615632,
+	"updated": 1797076215615,
 	"apiBase": "",
 	"toko": [
 		{
@@ -165,16 +165,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 107407419,
-		"KONTRAKAN": 11111615,
-		"KOS": 5556045,
-		"RUKO": 36833263,
-		"APARTEMEN": 88468173,
-		"KOSPREM": 236800532,
-		"RUKOPREM": 407245045,
-		"APARTPREM": 1109555145,
-		"KANTOR": 3701679566,
-		"RUMAH": 536056310
+		"TANAH": 108011342,
+		"KONTRAKAN": 11162846,
+		"KOS": 5575249,
+		"RUKO": 36958813,
+		"APARTEMEN": 88948285,
+		"KOSPREM": 238103202,
+		"RUKOPREM": 409279771,
+		"APARTPREM": 1115818965,
+		"KANTOR": 3711812680,
+		"RUMAH": 537338488
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -197,7 +197,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 4811234711
+			"totalNilai": 4827631645
 		},
 		{
 			"jid": "6285178521781",
@@ -211,7 +211,7 @@ var KOTA = {
 				"KONTRAKAN": 1,
 				"KANTOR": 1
 			},
-			"totalNilai": 4379704972
+			"totalNilai": 4391796361
 		},
 		{
 			"jid": "6285720161856",
@@ -221,16 +221,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 9
 			},
-			"totalNilai": 1868326177
-		},
-		{
-			"jid": "628871074057",
-			"nama": "DikaSukaTomboy",
-			"bot": false,
-			"items": {
-				"TANAH": 1
-			},
-			"totalNilai": 107407419
+			"totalNilai": 1875211541
 		},
 		{
 			"jid": "628871456162",
@@ -239,7 +230,16 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 107407419
+			"totalNilai": 108011342
+		},
+		{
+			"jid": "6285932520697",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"TANAH": 1
+			},
+			"totalNilai": 108011342
 		},
 		{
 			"jid": "628982005656",
@@ -248,17 +248,24 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 107407419
+			"totalNilai": 108011342
 		},
 		{
-			"jid": "6285932520697",
-			"nama": "Kamiya",
+			"jid": "628871074057",
+			"nama": "DikaSukaTomboy",
 			"bot": false,
 			"items": {
-				"KOS": 2
+				"KOS": 1
 			},
-			"totalNilai": 11112090
+			"totalNilai": 5575249
 		}
 	],
-	"listings": []
+	"listings": [
+		{
+			"id": "F5ND",
+			"kode": "KOS",
+			"harga": 50000,
+			"penjual": "Kamiya"
+		}
+	]
 };
