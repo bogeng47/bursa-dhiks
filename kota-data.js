@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797065413127,
+	"updated": 1797068894225,
 	"apiBase": "",
 	"toko": [
 		{
@@ -161,16 +161,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 69541282,
-		"KONTRAKAN": 10232949,
-		"KOS": 5153174,
-		"RUKO": 33722881,
-		"APARTEMEN": 81796396,
-		"KOSPREM": 218499516,
-		"RUKOPREM": 377133927,
-		"APARTPREM": 1026045007,
-		"KANTOR": 3412660440,
-		"RUMAH": 474279591
+		"TANAH": 104662116,
+		"KONTRAKAN": 10655835,
+		"KOS": 5299346,
+		"RUKO": 34987559,
+		"APARTEMEN": 85378985,
+		"KOSPREM": 224757891,
+		"RUKOPREM": 390519039,
+		"APARTPREM": 1058806111,
+		"KANTOR": 3527787485,
+		"RUMAH": 517279721
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -193,7 +193,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 4438705447
+			"totalNilai": 4586593596
 		},
 		{
 			"jid": "6285178521781",
@@ -207,7 +207,7 @@ var KOTA = {
 				"KONTRAKAN": 1,
 				"KANTOR": 1
 			},
-			"totalNilai": 4017845431
+			"totalNilai": 4181388931
 		},
 		{
 			"jid": "6285720161856",
@@ -216,19 +216,9 @@ var KOTA = {
 			"items": {
 				"RUMAH": 2,
 				"APARTEMEN": 2,
-				"TANAH": 3
+				"TANAH": 4
 			},
-			"totalNilai": 1320775820
-		},
-		{
-			"jid": "6285932520697",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"KOS": 2,
-				"TANAH": 1
-			},
-			"totalNilai": 79847630
+			"totalNilai": 1623965876
 		},
 		{
 			"jid": "628871074057",
@@ -237,7 +227,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 69541282
+			"totalNilai": 104662116
 		},
 		{
 			"jid": "628871456162",
@@ -246,7 +236,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 69541282
+			"totalNilai": 104662116
 		},
 		{
 			"jid": "628982005656",
@@ -255,7 +245,16 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 69541282
+			"totalNilai": 104662116
+		},
+		{
+			"jid": "6285932520697",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"KOS": 2
+			},
+			"totalNilai": 10598692
 		}
 	],
 	"listings": []
