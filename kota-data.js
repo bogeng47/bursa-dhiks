@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797172535263,
+	"updated": 1797172595738,
 	"apiBase": "",
 	"toko": [
 		{
@@ -121,6 +121,18 @@ var KOTA = {
 					"nama": "kayu",
 					"harga": 70000,
 					"stok": 60
+				},
+				{
+					"id": "pasir",
+					"nama": "pasir",
+					"harga": 50000,
+					"stok": 60
+				},
+				{
+					"id": "cat",
+					"nama": "cat",
+					"harga": 55000,
+					"stok": 60
 				}
 			]
 		},
@@ -202,16 +214,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 78410535,
-		"KONTRAKAN": 12588994,
-		"KOS": 6129250,
-		"RUKO": 41313299,
-		"APARTEMEN": 99306572,
-		"KOSPREM": 263748950,
-		"RUKOPREM": 438761606,
-		"APARTPREM": 1252939436,
-		"KANTOR": 4186922523,
-		"RUMAH": 473514754
+		"TANAH": 78458573,
+		"KONTRAKAN": 12593629,
+		"KOS": 6135810,
+		"RUKO": 41304926,
+		"APARTEMEN": 99383720,
+		"KOSPREM": 263914847,
+		"RUKOPREM": 438647431,
+		"APARTPREM": 1252271779,
+		"KANTOR": 4193847042,
+		"RUMAH": 474559694
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -240,7 +252,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 6307946433
+			"totalNilai": 6315472319
 		},
 		{
 			"jid": "6288210575589",
@@ -251,7 +263,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5445991209
+			"totalNilai": 5452254631
 		},
 		{
 			"jid": "6285932520697",
@@ -260,7 +272,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 4186922523
+			"totalNilai": 4193847042
 		},
 		{
 			"jid": "6285720161856",
@@ -271,7 +283,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 22
 			},
-			"totalNilai": 3665126998
+			"totalNilai": 3669045194
 		},
 		{
 			"jid": "628871456162",
@@ -280,7 +292,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 78410535
+			"totalNilai": 78458573
 		},
 		{
 			"jid": "628982005656",
@@ -289,7 +301,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 78410535
+			"totalNilai": 78458573
 		},
 		{
 			"jid": "628871074057",
@@ -298,7 +310,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6129250
+			"totalNilai": 6135810
 		}
 	],
 	"listings": []
