@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797143420841,
+	"updated": 1797143480941,
 	"apiBase": "",
 	"toko": [
 		{
@@ -180,19 +180,25 @@ var KOTA = {
 			"perusahaan": "MUJAER CORP.",
 			"owner": "6288210575589",
 			"jenis": "teknologi"
+		},
+		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"owner": "6288210575589",
+			"jenis": "berat"
 		}
 	],
 	"harga": {
-		"TANAH": 84332238,
-		"KONTRAKAN": 12072601,
-		"KOS": 6030371,
-		"RUKO": 38914402,
-		"APARTEMEN": 95726863,
-		"KOSPREM": 249030275,
-		"RUKOPREM": 426616369,
-		"APARTPREM": 1209243576,
-		"KANTOR": 3960561897,
-		"RUMAH": 488739464
+		"TANAH": 84442564,
+		"KONTRAKAN": 12075366,
+		"KOS": 6028367,
+		"RUKO": 38912932,
+		"APARTEMEN": 95751346,
+		"KOSPREM": 249177564,
+		"RUKOPREM": 427552465,
+		"APARTPREM": 1209415365,
+		"KANTOR": 3962234468,
+		"RUMAH": 489056014
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -220,7 +226,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 5811289174
+			"totalNilai": 5813473858
 		},
 		{
 			"jid": "6288210575589",
@@ -231,7 +237,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5175835844
+			"totalNilai": 5177678200
 		},
 		{
 			"jid": "6285720161856",
@@ -242,7 +248,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 1
 			},
-			"totalNilai": 2019079796
+			"totalNilai": 2020068052
 		},
 		{
 			"jid": "628871456162",
@@ -251,7 +257,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84332238
+			"totalNilai": 84442564
 		},
 		{
 			"jid": "628982005656",
@@ -260,7 +266,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84332238
+			"totalNilai": 84442564
 		},
 		{
 			"jid": "628871074057",
@@ -269,7 +275,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6030371
+			"totalNilai": 6028367
 		}
 	],
 	"listings": []
