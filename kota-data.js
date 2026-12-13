@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797149780037,
+	"updated": 1797149840732,
 	"apiBase": "",
 	"toko": [
 		{
@@ -187,16 +187,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 48122509,
-		"KONTRAKAN": 9740017,
-		"KOS": 4775947,
-		"RUKO": 32208899,
-		"APARTEMEN": 80350012,
-		"KOSPREM": 208837843,
-		"RUKOPREM": 366465877,
-		"APARTPREM": 1020916267,
-		"KANTOR": 3298621288,
-		"RUMAH": 325642553
+		"TANAH": 49607481,
+		"KONTRAKAN": 10012077,
+		"KOS": 4908421,
+		"RUKO": 33135590,
+		"APARTEMEN": 81824803,
+		"KOSPREM": 212475291,
+		"RUKOPREM": 369676160,
+		"APARTPREM": 1040167353,
+		"KANTOR": 3387527893,
+		"RUMAH": 335559507
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -225,7 +225,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 4916622510
+			"totalNilai": 5041958087
 		},
 		{
 			"jid": "6288210575589",
@@ -236,7 +236,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 4324313502
+			"totalNilai": 4432603667
 		},
 		{
 			"jid": "6285720161856",
@@ -245,18 +245,18 @@ var KOTA = {
 			"items": {
 				"RUMAH": 2,
 				"APARTEMEN": 10,
-				"TANAH": 2
+				"TANAH": 4
 			},
-			"totalNilai": 1551030244
+			"totalNilai": 1687796968
 		},
 		{
 			"jid": "6285932520697",
 			"nama": "Kamiya",
 			"bot": false,
 			"items": {
-				"TANAH": 7
+				"TANAH": 3
 			},
-			"totalNilai": 336857563
+			"totalNilai": 148822443
 		},
 		{
 			"jid": "628871456162",
@@ -265,7 +265,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 48122509
+			"totalNilai": 49607481
 		},
 		{
 			"jid": "628982005656",
@@ -274,7 +274,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 48122509
+			"totalNilai": 49607481
 		},
 		{
 			"jid": "628871074057",
@@ -283,8 +283,21 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4775947
+			"totalNilai": 4908421
 		}
 	],
-	"listings": []
+	"listings": [
+		{
+			"id": "SXAC",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "7SSS",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		}
+	]
 };
