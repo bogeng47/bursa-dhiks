@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797144262328,
+	"updated": 1797144322143,
 	"apiBase": "",
 	"toko": [
 		{
@@ -113,14 +113,7 @@ var KOTA = {
 			"nama": "Manda's Store",
 			"jenis": "makanan",
 			"owner": "6285932520697",
-			"rak": [
-				{
-					"id": "telur",
-					"nama": "Telur",
-					"harga": 400000,
-					"stok": 1000
-				}
-			]
+			"rak": []
 		},
 		{
 			"kode": "CB1",
@@ -144,7 +137,14 @@ var KOTA = {
 			"nama": "TOKO SERBADA",
 			"jenis": "bangunan",
 			"owner": "6288210575589",
-			"rak": []
+			"rak": [
+				{
+					"id": "semen",
+					"nama": "semen",
+					"harga": 60000,
+					"stok": 60
+				}
+			]
 		},
 		{
 			"kode": "CB2",
@@ -210,16 +210,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 84943703,
-		"KONTRAKAN": 12142458,
-		"KOS": 6063653,
-		"RUKO": 39203400,
-		"APARTEMEN": 96311204,
-		"KOSPREM": 250565430,
-		"RUKOPREM": 427949863,
-		"APARTPREM": 1216995816,
-		"KANTOR": 3983226807,
-		"RUMAH": 490025347
+		"TANAH": 85001578,
+		"KONTRAKAN": 12140957,
+		"KOS": 6065183,
+		"RUKO": 39231385,
+		"APARTEMEN": 96382074,
+		"KOSPREM": 250695703,
+		"RUKOPREM": 427747715,
+		"APARTPREM": 1216312183,
+		"KANTOR": 3981334366,
+		"RUMAH": 489963689
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -247,7 +247,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 5843968685
+			"totalNilai": 5841429837
 		},
 		{
 			"jid": "6288210575589",
@@ -258,7 +258,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5206286276
+			"totalNilai": 5203711732
 		},
 		{
 			"jid": "6285720161856",
@@ -269,7 +269,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 1
 			},
-			"totalNilai": 2028106437
+			"totalNilai": 2028749696
 		},
 		{
 			"jid": "628871456162",
@@ -278,7 +278,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84943703
+			"totalNilai": 85001578
 		},
 		{
 			"jid": "628982005656",
@@ -287,7 +287,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84943703
+			"totalNilai": 85001578
 		},
 		{
 			"jid": "628871074057",
@@ -296,7 +296,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6063653
+			"totalNilai": 6065183
 		}
 	],
 	"listings": []
