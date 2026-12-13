@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797149840732,
+	"updated": 1797149901747,
 	"apiBase": "",
 	"toko": [
 		{
@@ -187,16 +187,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 49607481,
-		"KONTRAKAN": 10012077,
-		"KOS": 4908421,
-		"RUKO": 33135590,
-		"APARTEMEN": 81824803,
-		"KOSPREM": 212475291,
-		"RUKOPREM": 369676160,
-		"APARTPREM": 1040167353,
-		"KANTOR": 3387527893,
-		"RUMAH": 335559507
+		"TANAH": 51123324,
+		"KONTRAKAN": 10241139,
+		"KOS": 5051929,
+		"RUKO": 33435893,
+		"APARTEMEN": 82283539,
+		"KOSPREM": 213909091,
+		"RUKOPREM": 371891265,
+		"APARTPREM": 1047589228,
+		"KANTOR": 3412672997,
+		"RUMAH": 345778607
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -225,7 +225,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 5041958087
+			"totalNilai": 5090423304
 		},
 		{
 			"jid": "6288210575589",
@@ -236,7 +236,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 4432603667
+			"totalNilai": 4465314154
 		},
 		{
 			"jid": "6285720161856",
@@ -245,18 +245,9 @@ var KOTA = {
 			"items": {
 				"RUMAH": 2,
 				"APARTEMEN": 10,
-				"TANAH": 4
+				"TANAH": 9
 			},
-			"totalNilai": 1687796968
-		},
-		{
-			"jid": "6285932520697",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"TANAH": 3
-			},
-			"totalNilai": 148822443
+			"totalNilai": 1974502520
 		},
 		{
 			"jid": "628871456162",
@@ -265,7 +256,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 49607481
+			"totalNilai": 51123324
 		},
 		{
 			"jid": "628982005656",
@@ -274,7 +265,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 49607481
+			"totalNilai": 51123324
 		},
 		{
 			"jid": "628871074057",
@@ -283,21 +274,8 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4908421
+			"totalNilai": 5051929
 		}
 	],
-	"listings": [
-		{
-			"id": "SXAC",
-			"kode": "TANAH",
-			"harga": 1000,
-			"penjual": "Kamiya"
-		},
-		{
-			"id": "7SSS",
-			"kode": "TANAH",
-			"harga": 1000,
-			"penjual": "Kamiya"
-		}
-	]
+	"listings": []
 };
