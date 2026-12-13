@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797172475474,
+	"updated": 1797172535263,
 	"apiBase": "",
 	"toko": [
 		{
@@ -115,6 +115,12 @@ var KOTA = {
 					"nama": "besi",
 					"harga": 90000,
 					"stok": 30
+				},
+				{
+					"id": "kayu",
+					"nama": "kayu",
+					"harga": 70000,
+					"stok": 60
 				}
 			]
 		},
@@ -196,16 +202,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 78318711,
-		"KONTRAKAN": 12587610,
-		"KOS": 6122348,
-		"RUKO": 41317560,
-		"APARTEMEN": 99326488,
-		"KOSPREM": 263364041,
-		"RUKOPREM": 438843650,
-		"APARTPREM": 1253653798,
-		"KANTOR": 4184759603,
-		"RUMAH": 473368215
+		"TANAH": 78410535,
+		"KONTRAKAN": 12588994,
+		"KOS": 6129250,
+		"RUKO": 41313299,
+		"APARTEMEN": 99306572,
+		"KOSPREM": 263748950,
+		"RUKOPREM": 438761606,
+		"APARTPREM": 1252939436,
+		"KANTOR": 4186922523,
+		"RUMAH": 473514754
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -234,7 +240,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 6306091755
+			"totalNilai": 6307946433
 		},
 		{
 			"jid": "6288210575589",
@@ -245,7 +251,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5444535749
+			"totalNilai": 5445991209
 		},
 		{
 			"jid": "6285932520697",
@@ -254,7 +260,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 4184759603
+			"totalNilai": 4186922523
 		},
 		{
 			"jid": "6285720161856",
@@ -265,7 +271,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 22
 			},
-			"totalNilai": 3663012952
+			"totalNilai": 3665126998
 		},
 		{
 			"jid": "628871456162",
@@ -274,7 +280,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 78318711
+			"totalNilai": 78410535
 		},
 		{
 			"jid": "628982005656",
@@ -283,7 +289,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 78318711
+			"totalNilai": 78410535
 		},
 		{
 			"jid": "628871074057",
@@ -292,7 +298,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6122348
+			"totalNilai": 6129250
 		}
 	],
 	"listings": []
