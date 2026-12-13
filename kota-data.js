@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797147319980,
+	"updated": 1797149659745,
 	"apiBase": "",
 	"toko": [
 		{
@@ -187,28 +187,28 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 86608138,
-		"KONTRAKAN": 12396551,
-		"KOS": 6156492,
-		"RUKO": 40025728,
-		"APARTEMEN": 97850107,
-		"KOSPREM": 253216576,
-		"RUKOPREM": 431785745,
-		"APARTPREM": 1240688887,
-		"KANTOR": 4059892063,
-		"RUMAH": 499154509
+		"TANAH": 45650750,
+		"KONTRAKAN": 9111808,
+		"KOS": 4560638,
+		"RUKO": 30385388,
+		"APARTEMEN": 75792472,
+		"KOSPREM": 197588435,
+		"RUKOPREM": 349294484,
+		"APARTPREM": 962047827,
+		"KANTOR": 3104839742,
+		"RUMAH": 305363119
 	},
 	"penghuni": {
 		"TANAH": 0,
 		"KONTRAKAN": 5,
-		"KOS": 7,
-		"RUKO": 3,
-		"APARTEMEN": 9,
-		"KOSPREM": 8,
+		"KOS": 6,
+		"RUKO": 4,
+		"APARTEMEN": 8,
+		"KOSPREM": 9,
 		"RUKOPREM": 6,
-		"APARTPREM": 5,
+		"APARTPREM": 6,
 		"KANTOR": 0,
-		"RUMAH": 2
+		"RUMAH": 1
 	},
 	"owners": [
 		{
@@ -223,9 +223,9 @@ var KOTA = {
 				"KONTRAKAN": 1,
 				"KANTOR": 1,
 				"APARTPREM": 1,
-				"TANAH": 1
+				"TANAH": 2
 			},
-			"totalNilai": 6042772475
+			"totalNilai": 4583402494
 		},
 		{
 			"jid": "6288210575589",
@@ -236,7 +236,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5306737442
+			"totalNilai": 4071448207
 		},
 		{
 			"jid": "6285720161856",
@@ -247,7 +247,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 1
 			},
-			"totalNilai": 2063418226
+			"totalNilai": 1414301708
 		},
 		{
 			"jid": "628871456162",
@@ -256,7 +256,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 86608138
+			"totalNilai": 45650750
 		},
 		{
 			"jid": "6285932520697",
@@ -265,7 +265,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 86608138
+			"totalNilai": 45650750
 		},
 		{
 			"jid": "628982005656",
@@ -274,7 +274,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 86608138
+			"totalNilai": 45650750
 		},
 		{
 			"jid": "628871074057",
@@ -283,7 +283,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6156492
+			"totalNilai": 4560638
 		}
 	],
 	"listings": []
