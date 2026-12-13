@@ -8,142 +8,152 @@
 <title>Trading Futures — Bursa Dhiks</title>
 <style>
   :root{
-    --bg:#0B0E11; --panel:#12161C; --panel-2:#171C24; --border:#1E242C; --border-strong:#2A313B;
+    --bg:#0B0E11; --panel:#12161C; --panel-2:#171C24; --panel-3:#1c2229; --border:#1E242C; --border-strong:#2A313B;
     --text:#EAECEF; --muted:#848E9C; --muted-2:#5E6673;
-    --green:#16C784; --red:#EA3943; --amber:#F0B90B;
+    --green:#0ECB81; --red:#F6465D; --amber:#F0B90B;
     --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
-  *{box-sizing:border-box}
-  html,body{background:var(--bg)}
-  body{margin:0; color:var(--text); font-family:var(--sans); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);height:100%}
+  body{color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased}
   .num{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
-  a{color:var(--amber)}
-  button{font-family:inherit}
-  .topbar{border-bottom:1px solid var(--border); background:var(--panel)}
-  .topbar-inner{max-width:1280px; margin:0 auto; padding:14px 16px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap}
-  .brand{display:flex; align-items:flex-start; gap:10px; min-width:0}
-  .live-dot{width:9px; height:9px; border-radius:50%; background:var(--green); flex:none; margin-top:7px; box-shadow:0 0 0 3px rgba(22,199,132,.15); animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-  @media (prefers-reduced-motion: reduce){ .live-dot{animation:none} }
-  h1{margin:0; font-size:21px; line-height:1.1; font-weight:800; letter-spacing:.06em}
-  .brand-sub{color:var(--muted); font-size:13px; margin-top:3px}
-  .top-meta{text-align:right; flex:none; position:relative}
-  .data-per{font-size:13px; color:var(--muted)}
-  .saldo-pill{display:inline-block; margin-top:7px; background:rgba(22,199,132,.1); border:1px solid rgba(22,199,132,.45); color:var(--text); border-radius:999px; padding:5px 13px; font-size:13.5px}
-  .saldo-pill b{color:var(--green)}
-  .menu-btn{background:var(--panel-2); color:var(--text); border:1px solid var(--border-strong); border-radius:6px; font-size:17px; line-height:1; padding:7px 11px; cursor:pointer; margin-top:6px}
+  a{color:var(--amber);text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ── NAVBAR ── */
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(11,14,17,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+  .topbar-inner{max-width:100%;padding:0 16px;height:52px;display:flex;align-items:center;gap:0}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 2px rgba(14,203,129,.2);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion: reduce){.live-dot{animation:none}}
+  h1{margin:0;font-size:15px;line-height:1.1;font-weight:800;letter-spacing:.12em;color:var(--text)}
+  h1 span{color:var(--amber)}
+  .brand-sub{color:var(--muted);font-size:11.5px;padding:0 12px;border-left:1px solid var(--border);margin-left:8px}
+  .top-meta{text-align:right;flex:none;position:relative;margin-left:auto;display:flex;align-items:center;gap:10px}
+  .data-per{font-size:12px;color:var(--muted)}
+  .saldo-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(14,203,129,.1);border:1px solid rgba(14,203,129,.3);color:var(--text);border-radius:999px;padding:4px 12px;font-size:12.5px}
+  .saldo-pill b{color:var(--green);font-family:var(--mono)}
+  .menu-btn{background:var(--panel-2);color:var(--text);border:1px solid var(--border-strong);border-radius:7px;font-size:16px;line-height:1;padding:6px 10px;cursor:pointer}
   .menu-btn:hover{border-color:var(--amber)}
-  .menu-panel{position:absolute; right:0; top:calc(100% + 8px); min-width:190px; z-index:60; background:var(--panel-2); border:1px solid var(--border-strong); border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,.5); padding:6px; display:none; text-align:left}
+  .menu-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;z-index:60;background:var(--panel-2);border:1px solid var(--border-strong);border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.6);padding:6px;display:none;text-align:left}
   .menu-panel.open{display:block}
-  .menu-panel a{display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:6px; color:var(--text); text-decoration:none; font-size:14px; font-weight:600}
+  .menu-panel a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:7px;color:var(--text);text-decoration:none;font-size:13.5px;font-weight:600}
   .menu-panel a:hover{background:var(--panel)}
   .menu-panel a.aktif{color:var(--amber)}
-  .tape{border-top:1px solid var(--border); overflow:hidden}
-  .tape-inner{max-width:1280px; margin:0 auto; padding:7px 16px; display:flex; gap:22px; overflow-x:auto; white-space:nowrap; font-size:13px}
-  .tape-item{color:var(--muted)} .tape-item b{color:var(--text); font-weight:600}
-  .up{color:var(--green)} .down{color:var(--red)}
+  /* nav links */
+  .nav-links{display:flex;gap:2px;flex:1;padding:0 16px}
+  .nav-links a{color:var(--muted);font-size:13px;font-weight:500;padding:5px 9px;border-radius:5px;text-decoration:none;white-space:nowrap}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a.aktif{color:var(--amber)}
 
-  .wrap{max-width:1280px; margin:0 auto; padding:14px 16px 30px}
-  .layout{display:grid; grid-template-columns:250px minmax(0,1fr) 320px; gap:12px; align-items:start}
-  .panel{background:var(--panel); border:1px solid var(--border); border-radius:10px; overflow:hidden}
-  .panel-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; border-bottom:1px solid var(--border)}
-  .panel-head h2{margin:0; font-size:12px; font-weight:800; letter-spacing:.09em; color:var(--muted)}
-  .panel-body{padding:12px 14px}
+  /* tape */
+  .tape{background:var(--panel);border-bottom:1px solid var(--border);overflow:hidden;height:30px;display:flex;align-items:center}
+  .tape-inner{display:inline-flex;align-items:center;white-space:nowrap;animation:marquee 55s linear infinite}
+  .tape:hover .tape-inner{animation-play-state:paused}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .tape-item{display:inline-flex;align-items:baseline;gap:5px;padding:0 16px;border-right:1px solid var(--border);font-size:12px}
+  .tape-item b{font-weight:700;color:var(--text)}
+  .up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--muted)}
 
-  /* daftar pair */
-  .pair-search{width:100%; background:var(--panel-2); border:1px solid var(--border-strong); border-radius:6px; color:var(--text); padding:8px 10px; font-size:13.5px; margin-bottom:8px}
-  .pair-group{font-size:11px; font-weight:800; letter-spacing:.09em; color:var(--muted-2); padding:8px 4px 4px}
-  .pair-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; width:100%; text-align:left; background:transparent; border:0; border-radius:7px; padding:8px 9px; cursor:pointer; color:var(--text)}
+  /* shell: 3-col exchange layout */
+  .wrap{display:grid;grid-template-columns:230px minmax(0,1fr) 310px;height:calc(100vh - 82px);overflow:hidden}
+
+  /* panels */
+  .panel{background:var(--panel);border:0;overflow:hidden}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border-bottom:1px solid var(--border)}
+  .panel-head h2{margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+  .panel-body{padding:12px 13px;overflow-y:auto;height:calc(100% - 42px)}
+
+  /* pairs panel */
+  .pairs-panel{border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+  .pair-search{width:100%;background:var(--panel-2);border:1px solid var(--border-strong);border-radius:7px;color:var(--text);padding:7px 10px;font-size:13px;font-family:inherit;outline:none;margin-bottom:6px}
+  .pair-search:focus{border-color:var(--amber)}
+  #pairList{flex:1;overflow-y:auto}
+  .pair-group{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted-2);padding:8px 10px 4px}
+  .pair-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;width:100%;text-align:left;background:0;border:0;border-bottom:1px solid var(--border);padding:9px 10px;cursor:pointer;color:var(--text);transition:background .1s}
   .pair-row:hover{background:var(--panel-2)}
-  .pair-row.sel{background:var(--panel-2); box-shadow:inset 2px 0 0 var(--amber)}
-  .pair-kode{font-weight:700; font-size:14px}
-  .pair-kode span{color:var(--muted-2); font-weight:500; font-size:12px}
-  .pair-nama{color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .pair-harga{font-size:13.5px; text-align:right}
-  .pair-chg{font-size:12px; text-align:right}
+  .pair-row.sel{background:var(--panel-2);box-shadow:inset 3px 0 0 var(--amber)}
+  .pair-kode{font-weight:700;font-size:13px;letter-spacing:.02em}
+  .pair-kode span{color:var(--muted-2);font-weight:500;font-size:11.5px}
+  .pair-nama{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pair-harga{font-size:13px;text-align:right;font-family:var(--mono)}
+  .pair-chg{font-size:11px;text-align:right;font-weight:600}
 
-  /* chart */
-  .pair-title{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
-  .pair-title .kode{font-size:19px; font-weight:800; letter-spacing:.02em}
-  .pair-title .nama{color:var(--muted); font-size:13px}
-  .big-price{font-size:27px; font-weight:700}
-  .chart-tools{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
-  .tool-btn{background:var(--panel-2); color:var(--muted); border:1px solid var(--border-strong); border-radius:6px; font-size:12.5px; font-weight:600; padding:5px 10px; cursor:pointer}
-  .tool-btn.active{color:var(--amber); border-color:var(--amber)}
-  .chart-box{padding:10px 8px 4px}
-  .chart-box svg{width:100%; height:auto; display:block}
-  .chart-note{color:var(--muted-2); font-size:12px; padding:0 14px 10px}
+  /* center chart col */
+  .center-col{border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+  .chart-top-bar{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap;flex-shrink:0}
+  .pair-title{display:flex;align-items:baseline;gap:10px;min-width:0;flex-wrap:wrap}
+  .pair-title .kode{font-size:17px;font-weight:800;letter-spacing:.02em}
+  .pair-title .nama{color:var(--muted);font-size:12px}
+  .big-price{font-size:24px;font-weight:700;font-family:var(--mono)}
+  .chart-tools{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+  .tool-btn{background:var(--panel-2);color:var(--muted);border:1px solid var(--border-strong);border-radius:5px;font-size:11.5px;font-weight:700;padding:4px 9px;cursor:pointer;letter-spacing:.04em}
+  .tool-btn.active{color:var(--amber);border-color:var(--amber)}
+  .chart-box{padding:12px 12px 6px;flex-shrink:0}
+  .chart-box svg{width:100%;height:auto;display:block}
+  .chart-note{color:var(--muted-2);font-size:11.5px;padding:0 12px 8px;line-height:1.5}
 
-  /* tabel posisi */
-  table.pos{width:100%; border-collapse:collapse; font-size:13px}
-  table.pos th{text-align:left; color:var(--muted); font-size:11px; letter-spacing:.07em; padding:7px 10px; border-bottom:1px solid var(--border); white-space:nowrap}
-  table.pos td{padding:8px 10px; border-bottom:1px solid var(--border); white-space:nowrap; vertical-align:top}
-  table.pos th.r, table.pos td.r{text-align:right}
-  .badge{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em; padding:2px 7px; border-radius:4px}
-  .badge.long{background:rgba(22,199,132,.13); color:var(--green); border:1px solid rgba(22,199,132,.4)}
-  .badge.short{background:rgba(234,57,67,.13); color:var(--red); border:1px solid rgba(234,57,67,.4)}
-  .badge.liq{background:rgba(234,57,67,.13); color:var(--red); border:1px solid rgba(234,57,67,.4)}
-  .badge.tutup{background:var(--panel-2); color:var(--muted); border:1px solid var(--border-strong)}
-  .btn-close-all{ padding:7px 12px; border-radius:9px; border:1px solid rgba(246,70,93,.55); background:rgba(246,70,93,.12); color:#ff8fa0; font-weight:700; font-size:12px; cursor:pointer; letter-spacing:.02em; margin-left:10px; }
-  .btn-close{background:transparent; color:var(--red); border:1px solid rgba(234,57,67,.5); border-radius:6px; font-size:12.5px; font-weight:700; padding:5px 11px; cursor:pointer}
-  .btn-close:hover{background:rgba(234,57,67,.12)}
-  .kosong{color:var(--muted); font-size:13.5px; padding:14px}
+  /* posisi & riwayat */
+  table.pos{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.pos th{text-align:left;color:var(--muted);font-size:10.5px;letter-spacing:.07em;padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap;font-weight:700}
+  table.pos td{padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:top}
+  table.pos th.r,table.pos td.r{text-align:right}
+  table.pos tr:hover td{background:var(--panel-2)}
+  .badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:4px}
+  .badge.long{background:rgba(14,203,129,.13);color:var(--green);border:1px solid rgba(14,203,129,.35)}
+  .badge.short{background:rgba(246,70,93,.13);color:var(--red);border:1px solid rgba(246,70,93,.35)}
+  .badge.liq{background:rgba(246,70,93,.13);color:var(--red);border:1px solid rgba(246,70,93,.35)}
+  .badge.tutup{background:var(--panel-2);color:var(--muted);border:1px solid var(--border-strong)}
+  .btn-close-all{padding:5px 10px;border-radius:6px;border:1px solid rgba(246,70,93,.5);background:rgba(246,70,93,.1);color:#ff8fa0;font-weight:700;font-size:11.5px;cursor:pointer;margin-left:8px}
+  .btn-close{background:0;color:var(--red);border:1px solid rgba(246,70,93,.45);border-radius:5px;font-size:12px;font-weight:700;padding:4px 9px;cursor:pointer}
+  .btn-close:hover{background:rgba(246,70,93,.1)}
+  .kosong{color:var(--muted);font-size:13px;padding:14px}
 
-  /* panel order */
-  .akun-row{display:flex; justify-content:space-between; font-size:13.5px; padding:3px 0}
+  /* order panel */
+  .order-panel{overflow-y:auto;display:flex;flex-direction:column}
+  .order-panel .panel-body{padding:14px;overflow-y:auto;flex:1}
+  .akun-row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;border-bottom:1px solid var(--border)}
+  .akun-row:last-of-type{border:0;margin-bottom:4px}
   .akun-row span{color:var(--muted)}
-  .seg{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:12px 0 4px}
-  .seg button{border-radius:7px; padding:10px 0; font-size:14.5px; font-weight:800; letter-spacing:.03em; cursor:pointer; border:1px solid var(--border-strong); background:var(--panel-2); color:var(--muted)}
-  .seg button.on-long{background:var(--green); border-color:var(--green); color:#06130C}
-  .seg button.on-short{background:var(--red); border-color:var(--red); color:#170608}
-  .lbl{font-size:12px; font-weight:700; letter-spacing:.07em; color:var(--muted); margin:14px 0 6px; display:flex; justify-content:space-between}
-  .lbl b{color:var(--text)}
-  input[type=range]{width:100%; accent-color:var(--amber); margin:2px 0}
-  .chips{display:flex; gap:6px; flex-wrap:wrap}
-  .chip{background:var(--panel-2); color:var(--muted); border:1px solid var(--border-strong); border-radius:6px; font-size:12.5px; font-weight:600; padding:5px 10px; cursor:pointer}
-  .chip:hover{color:var(--text); border-color:var(--amber)}
-  .margin-in{display:flex; align-items:center; background:var(--panel-2); border:1px solid var(--border-strong); border-radius:7px; overflow:hidden}
-  .margin-in input{flex:1; min-width:0; background:transparent; border:0; color:var(--text); font-size:15px; padding:10px 12px; font-family:var(--mono)}
-  .margin-in span{color:var(--muted); font-size:12.5px; padding:0 12px}
-  .info-row{display:flex; justify-content:space-between; font-size:13px; padding:3px 0; color:var(--muted)}
-  .info-row b{color:var(--text); font-weight:600}
-  .btn-open{width:100%; border:0; border-radius:8px; padding:13px 0; font-size:15.5px; font-weight:800; letter-spacing:.03em; cursor:pointer; margin-top:14px}
-  .btn-open.long{background:var(--green); color:#06130C}
-  .btn-open.short{background:var(--red); color:#FFF}
-  .btn-open:disabled{opacity:.45; cursor:not-allowed}
-  .btn-reset{width:100%; background:transparent; color:var(--muted); border:1px solid var(--border-strong); border-radius:7px; padding:8px 0; font-size:13px; font-weight:600; cursor:pointer; margin-top:10px}
-  .btn-reset:hover{color:var(--text); border-color:var(--red)}
-  .sim-note{background:rgba(240,185,11,.08); border:1px solid rgba(240,185,11,.35); color:var(--amber); border-radius:7px; font-size:12.5px; padding:8px 10px; margin-top:12px; line-height:1.5}
-  .err{background:rgba(234,57,67,.1); border:1px solid rgba(234,57,67,.45); color:#FF9AA2; border-radius:7px; font-size:13px; padding:8px 10px; margin-top:10px; display:none}
-  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--panel-2); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:11px 16px; font-size:14px; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; z-index:99; box-shadow:0 12px 32px rgba(0,0,0,.55); max-width:92vw; text-align:center}
-  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
-  .foot{max-width:1280px; margin:0 auto; padding:2px 16px 28px; color:var(--muted-2); font-size:12.5px}
-  @media (max-width: 1020px){ .layout{grid-template-columns:210px minmax(0,1fr)} .order-panel{grid-column:1 / -1} }
-  @media (max-width: 680px){
-    body{overflow-x:hidden}
-    .layout{display:flex; flex-direction:column; align-items:stretch}
-    .order-panel{order:1}
-    .center-col{order:2}
-    .pairs-panel{order:3}
-    .wrap{padding:10px 10px 22px}
-    .topbar-inner{padding:10px 12px; gap:8px}
-    h1{font-size:18px}
-    .brand-sub{font-size:12px}
-    .data-per{font-size:12px}
-    .tape-inner{padding:7px 10px; gap:16px; font-size:12.5px}
-    .panel-head{padding:10px 12px}
-    .panel-body{padding:10px 12px}
-    .pair-title .kode{font-size:16px}
-    .big-price{font-size:22px}
-    .seg button{padding:12px 0}
-    .btn-open{padding:15px 0; font-size:16px}
-    .chip{padding:7px 11px; font-size:13px}
-    table.pos{font-size:12.5px}
-    table.pos th, table.pos td{padding:7px 8px}
-    .pair-row{padding:10px 9px}
-    #pairList{max-height:300px; overflow-y:auto}
-    .toast{bottom:14px}
+  .akun-row b{font-family:var(--mono)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+  .seg button{border-radius:8px;padding:11px 0;font-size:14px;font-weight:800;letter-spacing:.03em;cursor:pointer;border:1px solid var(--border-strong);background:var(--panel-2);color:var(--muted);transition:all .15s}
+  .seg button.on-long{background:var(--green);border-color:var(--green);color:#06130C}
+  .seg button.on-short{background:var(--red);border-color:var(--red);color:#170608}
+  .lbl{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:12px 0 6px;display:flex;justify-content:space-between}
+  .lbl b{color:var(--text);font-weight:600;font-family:var(--mono)}
+  input[type=range]{width:100%;accent-color:var(--amber);margin:2px 0}
+  .chips{display:flex;gap:5px;flex-wrap:wrap}
+  .chip{background:var(--panel-2);color:var(--muted);border:1px solid var(--border-strong);border-radius:6px;font-size:12px;font-weight:700;padding:4px 9px;cursor:pointer;transition:all .12s}
+  .chip:hover{color:var(--text);border-color:var(--amber)}
+  .margin-in{display:flex;align-items:center;background:var(--panel-2);border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;transition:border-color .15s}
+  .margin-in:focus-within{border-color:var(--amber)}
+  .margin-in input{flex:1;min-width:0;background:0;border:0;color:var(--text);font-size:14.5px;padding:9px 11px;font-family:var(--mono);outline:none}
+  .margin-in span{color:var(--muted);font-size:12px;padding:0 10px;font-weight:700}
+  .info-row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;color:var(--muted)}
+  .info-row b{color:var(--text);font-weight:600;font-family:var(--mono)}
+  .btn-open{width:100%;border:0;border-radius:9px;padding:13px 0;font-size:15px;font-weight:800;letter-spacing:.03em;cursor:pointer;margin-top:12px;transition:opacity .15s,filter .15s}
+  .btn-open.long{background:var(--green);color:#06130C}
+  .btn-open.short{background:var(--red);color:#FFF}
+  .btn-open:disabled{opacity:.4;cursor:not-allowed}
+  .btn-reset{width:100%;background:0;color:var(--muted);border:1px solid var(--border-strong);border-radius:7px;padding:8px 0;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:8px}
+  .btn-reset:hover{color:var(--text);border-color:var(--red)}
+  .sim-note{background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.3);color:var(--amber);border-radius:8px;font-size:12px;padding:8px 10px;margin-top:10px;line-height:1.55}
+  .err{background:rgba(246,70,93,.1);border:1px solid rgba(246,70,93,.4);color:#FF9AA2;border-radius:8px;font-size:12.5px;padding:8px 10px;margin-top:8px;display:none;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:var(--panel-2);border:1px solid var(--border-strong);color:var(--text);border-radius:10px;padding:11px 18px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .22s;z-index:200;box-shadow:0 16px 40px rgba(0,0,0,.6);max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot{padding:8px 14px;border-top:1px solid var(--border);color:var(--muted-2);font-size:11.5px;text-align:center;flex-shrink:0}
+
+  @media(max-width:1100px){.wrap{grid-template-columns:200px minmax(0,1fr) 280px}}
+  @media(max-width:860px){
+    .wrap{display:flex;flex-direction:column;height:auto;overflow:visible}
+    .pairs-panel{border-right:0;border-bottom:1px solid var(--border);max-height:260px}
+    .center-col{border-right:0;overflow:visible}
+    .order-panel{border-top:1px solid var(--border)}
+    .nav-links{display:none}
+    .brand-sub{display:none}
   }
 </style>
 </head>
@@ -153,98 +163,104 @@
   <div class="topbar-inner">
     <div class="brand">
       <div class="live-dot" aria-hidden="true"></div>
-      <div>
-        <h1>BURSA DHIKS</h1>
-        <div class="brand-sub">Trading Futures — long/short pake leverage, harga live dari pasar</div>
-      </div>
+      <h1>BURSA <span>DHIKS</span></h1>
+      <div class="brand-sub">Futures Trading · Long/Short · Leverage 2–50×</div>
+    </div>
+    <div class="nav-links">
+      <a href="./">Beranda</a>
+      <a href="saham">Saham</a>
+      <a href="berita">Berita</a>
+      <a href="properti">Properti</a>
+      <a href="crypto">Crypto</a>
+      <a href="trading.html" class="aktif">Trading</a>
+      <a href="kota.html">Kota 3D</a>
     </div>
     <div class="top-meta">
-      <div class="data-per">Data per <strong class="num" id="dataPer">—</strong> <span style="color:var(--muted)">WIB</span> • refresh otomatis 30 dtk</div>
-      <div><span class="saldo-pill">💰 Saldo bebas: <b class="num" id="akSaldoTop">—</b></span></div>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
-      <nav class="menu-panel" id="menuPanel" aria-label="Menu halaman">
+      <span class="saldo-pill">💰 <b class="num" id="akSaldoTop">—</b></span>
+      <span class="data-per num" id="dataPer" style="color:var(--muted)">—</span>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
+      <nav class="menu-panel" id="menuPanel">
+        <a href="./">🏠 Beranda</a>
         <a href="saham">📈 Saham</a>
         <a href="berita">🗞️ Berita</a>
-        <a href="properti">🏠 Properti</a>
+        <a href="properti">🏘️ Properti</a>
         <a href="crypto">🪙 Crypto</a>
-        <a href="trading.html" class="aktif">📊 Trading</a>
+        <a href="trading.html" class="aktif">⚡ Trading</a>
         <a href="kota.html">🏙️ Kota 3D</a>
       </nav>
     </div>
   </div>
-  <div class="tape" aria-label="Ringkasan harga"><div class="tape-inner" id="tape"></div></div>
+  <div class="tape"><div class="tape-inner" id="tape"></div></div>
 </header>
 
 <div class="wrap">
-  <div class="layout">
 
-    <!-- KIRI: daftar pair -->
-    <section class="panel pairs-panel" aria-label="Daftar pair">
-      <div class="panel-head"><h2>PAIR</h2><span class="num" style="color:var(--muted-2); font-size:12px">/IDR</span></div>
-      <div class="panel-body">
-        <input class="pair-search" id="pairSearch" type="search" placeholder="Cari pair…" autocomplete="off" />
-        <div id="pairList"></div>
+  <!-- KIRI: daftar pair -->
+  <section class="panel pairs-panel" aria-label="Daftar pair">
+    <div class="panel-head"><h2>PAIR /IDR</h2></div>
+    <div class="panel-body">
+      <input class="pair-search" id="pairSearch" type="search" placeholder="Cari pair…" autocomplete="off" />
+      <div id="pairList"></div>
+    </div>
+  </section>
+
+  <!-- TENGAH: chart + posisi -->
+  <div class="center-col">
+    <!-- chart header -->
+    <div class="chart-top-bar">
+      <div class="pair-title">
+        <span class="kode" id="pairKode">—</span>
+        <span class="nama" id="pairNama">—</span>
+        <span class="big-price num" id="pairHarga">—</span>
+        <span class="num" id="pairChg" style="font-size:13px">—</span>
       </div>
-    </section>
+      <div class="chart-tools">
+        <button class="tool-btn" type="button" data-tf="3600000">1J</button>
+        <button class="tool-btn" type="button" data-tf="10800000">3J</button>
+        <button class="tool-btn" type="button" data-tf="86400000">1H</button>
+        <button class="tool-btn" type="button" data-tf="604800000">7H</button>
+        <button class="tool-btn active" type="button" data-tf="0">Semua</button>
+        <button class="tool-btn active" id="btnCandle" type="button">Candle</button>
+        <button class="tool-btn" id="btnLine" type="button">Line</button>
+      </div>
+    </div>
+    <div class="chart-box" id="chartBox"></div>
+    <div class="chart-note" id="chartNote"></div>
 
-    <!-- TENGAH: chart + posisi -->
-    <div class="center-col" style="display:grid; gap:12px; min-width:0">
-      <section class="panel" aria-label="Grafik harga">
-        <div class="panel-head">
-          <div class="pair-title">
-            <span class="kode" id="pairKode">—</span>
-            <span class="nama" id="pairNama">—</span>
-            <span class="big-price num" id="pairHarga">—</span>
-            <span class="num" id="pairChg" style="font-size:14px">—</span>
-          </div>
-          <div class="chart-tools">
-            <button class="tool-btn" type="button" data-tf="3600000">1J</button>
-            <button class="tool-btn" type="button" data-tf="10800000">3J</button>
-            <button class="tool-btn" type="button" data-tf="86400000">1H</button>
-            <button class="tool-btn" type="button" data-tf="604800000">7H</button>
-            <button class="tool-btn active" type="button" data-tf="0">Semua</button>
-            <button class="tool-btn active" id="btnCandle" type="button">Candle</button>
-            <button class="tool-btn" id="btnLine" type="button">Line</button>
-          </div>
-        </div>
-        <div class="chart-box" id="chartBox"></div>
-        <div class="chart-note" id="chartNote"></div>
-      </section>
+    <!-- posisi terbuka -->
+    <div class="panel-head" style="border-top:1px solid var(--border)"><h2>POSISI TERBUKA</h2><span style="display:flex;align-items:center"><span class="num" id="posCount" style="color:var(--muted);font-size:11.5px"></span><button type="button" class="btn-close-all" id="btnCloseAll" style="display:none">Tutup Semua</button></span></div>
+    <div style="overflow-x:auto"><table class="pos" id="posTable">
+      <thead><tr><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Entry</th><th class="r">Harga kini</th><th class="r">PnL</th><th class="r">Likuidasi</th><th></th></tr></thead>
+      <tbody id="posBody"></tbody>
+    </table></div>
+    <div class="kosong" id="posKosong">Belum ada posisi kebuka. Pilih pair, atur leverage + margin, terus buka Long/Short.</div>
 
-      <section class="panel" aria-label="Posisi terbuka">
-        <div class="panel-head"><h2>POSISI TERBUKA</h2><span style="display:flex; align-items:center"><span class="num" id="posCount" style="color:var(--muted); font-size:12.5px"></span><button type="button" class="btn-close-all" id="btnCloseAll" style="display:none">Tutup Semua</button></span></div>
-        <div style="overflow-x:auto"><table class="pos" id="posTable">
-          <thead><tr><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Entry</th><th class="r">Harga kini</th><th class="r">PnL</th><th class="r">Likuidasi</th><th></th></tr></thead>
-          <tbody id="posBody"></tbody>
-        </table></div>
-        <div class="kosong" id="posKosong">Belum ada posisi kebuka. Pilih pair, atur leverage + margin, terus buka Long/Short.</div>
-      </section>
-
-      <section class="panel" aria-label="Order limit menunggu" id="limitPanel" style="display:none">
-        <div class="panel-head"><h2>ORDER LIMIT MENUNGGU</h2><span class="num" id="limitCount" style="color:var(--muted); font-size:12.5px"></span></div>
-        <div style="overflow-x:auto"><table class="pos">
-          <thead><tr><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Target entry</th><th class="r">Harga kini</th><th class="r">SL / TP</th><th></th></tr></thead>
-          <tbody id="limitBody"></tbody>
-        </table></div>
-      </section>
-
-      <section class="panel" aria-label="Riwayat trading">
-        <div class="panel-head"><h2>RIWAYAT</h2></div>
-        <div style="overflow-x:auto"><table class="pos">
-          <thead><tr><th>Waktu</th><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Entry → Keluar</th><th class="r">Hasil</th><th>Status</th></tr></thead>
-          <tbody id="histBody"></tbody>
-        </table></div>
-        <div class="kosong" id="histKosong">Belum ada riwayat.</div>
-      </section>
+    <!-- order limit -->
+    <div id="limitPanel" style="display:none">
+      <div class="panel-head" style="border-top:1px solid var(--border)"><h2>ORDER LIMIT MENUNGGU</h2><span class="num" id="limitCount" style="color:var(--muted);font-size:11.5px"></span></div>
+      <div style="overflow-x:auto"><table class="pos">
+        <thead><tr><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Target entry</th><th class="r">Harga kini</th><th class="r">SL / TP</th><th></th></tr></thead>
+        <tbody id="limitBody"></tbody>
+      </table></div>
     </div>
 
-    <!-- KANAN: order -->
-    <section class="panel order-panel" aria-label="Panel order futures">
-      <div class="panel-head"><h2>FUTURES</h2><span style="color:var(--muted); font-size:12.5px">Cross • /IDR</span></div>
-      <div class="panel-body">
-        <div class="akun-row"><span>Saldo bebas</span><b class="num" id="akSaldo">—</b></div>
-        <div class="akun-row"><span>Margin terpakai</span><b class="num" id="akMargin">—</b></div>
-        <div class="akun-row"><span>Equity (saldo + posisi)</span><b class="num" id="akEquity">—</b></div>
+    <!-- riwayat -->
+    <div class="panel-head" style="border-top:1px solid var(--border)"><h2>RIWAYAT TRADING</h2></div>
+    <div style="overflow-x:auto"><table class="pos">
+      <thead><tr><th>Waktu</th><th>Pair</th><th>Arah</th><th class="r">Margin</th><th class="r">Entry → Keluar</th><th class="r">Hasil</th><th>Status</th></tr></thead>
+      <tbody id="histBody"></tbody>
+    </table></div>
+    <div class="kosong" id="histKosong">Belum ada riwayat.</div>
+    <div class="foot">Harga dari snapshot Bursa Dhiks. Likuidasi otomatis saat rugi nyentuh 90% margin. Stablecoin tidak bisa ditradingkan.</div>
+  </div>
+
+  <!-- KANAN: order panel -->
+  <section class="panel order-panel" aria-label="Panel order futures">
+    <div class="panel-head"><h2>FUTURES ORDER</h2><span style="color:var(--muted);font-size:11.5px">Cross · /IDR</span></div>
+    <div class="panel-body">
+      <div class="akun-row"><span>Saldo bebas</span><b class="num" id="akSaldo">—</b></div>
+      <div class="akun-row"><span>Margin terpakai</span><b class="num" id="akMargin">—</b></div>
+      <div class="akun-row"><span>Equity total</span><b class="num" id="akEquity">—</b></div>
 
         <div class="seg" role="tablist" aria-label="Arah posisi">
           <button type="button" id="segLong" class="on-long">LONG 📈</button>
@@ -280,12 +296,9 @@
         <div class="sim-note" id="simNote">🔒 <b>Mode ASLI aja</b> — halaman ini udah ga ada simulasi. Ketik <b>.web</b> di WA bot, terus buka link login dari DM buat trading pake saldo beneran.</div>
         <button class="btn-reset" id="btnReset" type="button" style="display:none">Logout dari web</button>
       </div>
-    </section>
-
   </div>
 </div>
 
-<div class="foot">Harga dari snapshot pasar Bursa Dhiks (saham bergerak per tick pasar, kripto tiap transaksi). Likuidasi otomatis pas rugi nyentuh 90% dari margin. Stablecoin (harga terkunci 1) ga bisa ditradingkan di futures.</div>
 <div class="toast" id="toast"></div>
 
 <script src="data.js"></script>
