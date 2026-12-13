@@ -157,11 +157,30 @@
 <script src="../data.js"></script>
 <script src="../kota-data.js"></script>
 <script>
+// [LUNA 2026-12-13] Tunnel localhost.run free ROTASI domain tiap burst habis (~1 mnt).
+// bridgeUrl di data.js yang dimuat sekali pas halaman dibuka cepat basi -> "jembatan
+// offline" padahal tunnel hidup di domain baru. Ambil ulang data.js (cache-bypass)
+// berkala + sebelum cek akses; update SNAPSHOT.bridgeUrl dan base pemain yang sudah login.
+window.__refreshBridgeUrl = function () {
+	return fetch("../data.js?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+		var m = t.match(/"bridgeUrl"\s*:\s*"(https:\/\/[^"]+)"/);
+		if (!m) return null;
+		var url = m[1].replace(/\/+$/, "");
+		window.SNAPSHOT = window.SNAPSHOT || {};
+		if (window.SNAPSHOT.bridgeUrl !== url) {
+			window.SNAPSHOT.bridgeUrl = url;
+			if (window.__pemainGame) window.__pemainGame.base = url;
+		}
+		return url;
+	}).catch(function () { return null; });
+};
+setInterval(function () { window.__refreshBridgeUrl(); }, 20000);
+
 // ---- GERBANG AKSES GAME (perintah Dhika 2026-12-11): SEMUA member bot boleh main ----
 // Login pakai token .web yang sama seperti trading (localStorage bursaDhiksWebToken / #masuk=...),
 // divalidasi ke bridge /api/me. Bridge offline = ditolak, ga ada bypass.
 window.__cekAksesGame = function () {
-	return new Promise(function (resolve) {
+	return window.__refreshBridgeUrl().then(function () { return new Promise(function (resolve) {
 		var msg = document.getElementById("gateMsg");
 		var retry = document.getElementById("gateRetry");
 		var token = null;
@@ -175,7 +194,7 @@ window.__cekAksesGame = function () {
 		function tolak(html, bisaRetry) {
 			msg.innerHTML = html;
 			retry.style.display = bisaRetry ? "inline-block" : "none";
-			if (bisaRetry) retry.onclick = function () { location.reload(); };
+			if (bisaRetry) retry.onclick = function () { retry.style.display = "none"; window.__cekAksesGame().then(function (ok) { if (ok) location.reload(); }); };
 			resolve(false);
 		}
 		if (!token) return tolak("🔐 Game ini buat member Bursa Dhiks dan wajib login dulu.<br><br>Chat bot di WA pake perintah <b>.web</b> — link loginnya dikirim ke DM, ada link Game-nya langsung. Tap link Game itu, langsung masuk sini.", false);
@@ -196,7 +215,7 @@ window.__cekAksesGame = function () {
 		}).catch(function () {
 			tolak("⚠️ Jembatan ke bot lagi offline, akses belum bisa diverifikasi.<br><br>Coba lagi sebentar lagi.", true);
 		});
-	});
+	}); });
 };
 </script>
 </body>
