@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797143600947,
+	"updated": 1797144262328,
 	"apiBase": "",
 	"toko": [
 		{
@@ -113,7 +113,14 @@ var KOTA = {
 			"nama": "Manda's Store",
 			"jenis": "makanan",
 			"owner": "6285932520697",
-			"rak": []
+			"rak": [
+				{
+					"id": "telur",
+					"nama": "Telur",
+					"harga": 400000,
+					"stok": 1000
+				}
+			]
 		},
 		{
 			"kode": "CB1",
@@ -203,16 +210,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 84637357,
-		"KONTRAKAN": 12093152,
-		"KOS": 6038822,
-		"RUKO": 38989619,
-		"APARTEMEN": 95920655,
-		"KOSPREM": 249237786,
-		"RUKOPREM": 428314809,
-		"APARTPREM": 1208540946,
-		"KANTOR": 3960880126,
-		"RUMAH": 489397221
+		"TANAH": 84943703,
+		"KONTRAKAN": 12142458,
+		"KOS": 6063653,
+		"RUKO": 39203400,
+		"APARTEMEN": 96311204,
+		"KOSPREM": 250565430,
+		"RUKOPREM": 427949863,
+		"APARTPREM": 1216995816,
+		"KANTOR": 3983226807,
+		"RUMAH": 490025347
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -240,7 +247,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 5811860541
+			"totalNilai": 5843968685
 		},
 		{
 			"jid": "6288210575589",
@@ -251,7 +258,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5175459894
+			"totalNilai": 5206286276
 		},
 		{
 			"jid": "6285720161856",
@@ -262,7 +269,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 1
 			},
-			"totalNilai": 2022638349
+			"totalNilai": 2028106437
 		},
 		{
 			"jid": "628871456162",
@@ -271,7 +278,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84637357
+			"totalNilai": 84943703
 		},
 		{
 			"jid": "628982005656",
@@ -280,7 +287,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84637357
+			"totalNilai": 84943703
 		},
 		{
 			"jid": "628871074057",
@@ -289,7 +296,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6038822
+			"totalNilai": 6063653
 		}
 	],
 	"listings": []
