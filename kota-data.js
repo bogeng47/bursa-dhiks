@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797143480941,
+	"updated": 1797143600947,
 	"apiBase": "",
 	"toko": [
 		{
@@ -132,6 +132,14 @@ var KOTA = {
 			"rak": []
 		},
 		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"nama": "TOKO SERBADA",
+			"jenis": "bangunan",
+			"owner": "6288210575589",
+			"rak": []
+		},
+		{
 			"kode": "CB2",
 			"perusahaan": "MUJAER CORP.",
 			"nama": "MUJAER CORP. Toko Elektronik 1",
@@ -176,6 +184,12 @@ var KOTA = {
 			"jenis": "teknologi"
 		},
 		{
+			"kode": "KMY",
+			"perusahaan": "Kamiya Group",
+			"owner": "6285932520697",
+			"jenis": "berat"
+		},
+		{
 			"kode": "MJR",
 			"perusahaan": "MUJAER CORP.",
 			"owner": "6288210575589",
@@ -189,16 +203,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 84442564,
-		"KONTRAKAN": 12075366,
-		"KOS": 6028367,
-		"RUKO": 38912932,
-		"APARTEMEN": 95751346,
-		"KOSPREM": 249177564,
-		"RUKOPREM": 427552465,
-		"APARTPREM": 1209415365,
-		"KANTOR": 3962234468,
-		"RUMAH": 489056014
+		"TANAH": 84637357,
+		"KONTRAKAN": 12093152,
+		"KOS": 6038822,
+		"RUKO": 38989619,
+		"APARTEMEN": 95920655,
+		"KOSPREM": 249237786,
+		"RUKOPREM": 428314809,
+		"APARTPREM": 1208540946,
+		"KANTOR": 3960880126,
+		"RUMAH": 489397221
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -226,7 +240,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 5813473858
+			"totalNilai": 5811860541
 		},
 		{
 			"jid": "6288210575589",
@@ -237,7 +251,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5177678200
+			"totalNilai": 5175459894
 		},
 		{
 			"jid": "6285720161856",
@@ -248,7 +262,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 1
 			},
-			"totalNilai": 2020068052
+			"totalNilai": 2022638349
 		},
 		{
 			"jid": "628871456162",
@@ -257,7 +271,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84442564
+			"totalNilai": 84637357
 		},
 		{
 			"jid": "628982005656",
@@ -266,7 +280,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84442564
+			"totalNilai": 84637357
 		},
 		{
 			"jid": "628871074057",
@@ -275,7 +289,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6028367
+			"totalNilai": 6038822
 		}
 	],
 	"listings": []
