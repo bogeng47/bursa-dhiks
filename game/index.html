@@ -33,6 +33,20 @@
 	#hint { bottom: 14px; right: 14px; padding: 8px 13px; font-size: 11.5px; color: var(--mut); border-radius: 999px; }
 	#err { position: fixed; inset: auto 14px 70px 14px; padding: 14px 16px; display: none; font-size: 13px; line-height: 1.5; }
 	@media (max-width: 720px) { #members { display: none; } #hint { display: none; } }
+	#headToggle { position: absolute; top: 8px; right: 10px; background: rgba(255,255,255,.07); border: 1px solid var(--line); color: var(--txt); border-radius: 999px; padding: 4px 11px; cursor: pointer; font-size: 11.5px; font-family: inherit; }
+	#head.lipat p, #head.lipat .stats, #head.lipat #pasarBox { display: none; }
+	#head.lipat { padding: 9px 92px 9px 14px; }
+	#chipOnline { top: 14px; right: 14px; padding: 7px 13px; z-index: 7; font-size: 12.5px; display: none; }
+	#chipOnline b { color: #7ee2a8; }
+	@media (max-width: 720px) {
+		#aksiBar { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: calc(100vw - 16px); bottom: 104px; scrollbar-width: none; }
+		#aksiBar::-webkit-scrollbar { display: none; }
+		#aksiBar .gbtn { padding: 8px 11px; font-size: 12px; }
+		#hudPemain { top: 58px; max-width: calc(100vw - 20px); white-space: normal; font-size: 12px; }
+		#hudPemain .track { width: 34px; }
+		#toast { top: 128px; }
+		#chipOnline { top: auto; bottom: 168px; right: 14px; }
+	}
 	#roombar { left: 50%; transform: translateX(-50%); bottom: 14px; padding: 9px; display: none; gap: 6px; max-width: calc(100vw - 28px); flex-wrap: wrap; justify-content: center; z-index: 5; }
 	.rbtn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: var(--txt); border-radius: 999px; padding: 7px 13px; cursor: pointer; font-size: 12.5px; font-family: inherit; }
 	.rbtn:hover, .rbtn.aktif { border-color: var(--amber); background: rgba(255,180,84,.16); }
@@ -84,12 +98,13 @@
 	#btnZoomOut { bottom: 178px; }
 	#btnLompat { position: fixed; right: 26px; bottom: 96px; width: 74px; height: 74px; border-radius: 14px; background: rgba(11,16,26,.55); border: 2px solid var(--line); color: var(--txt); font-size: 26px; display: none; z-index: 7; touch-action: none; font-family: inherit; }
 </style>
-  <script type="module" crossorigin src="./assets/index-BZH9CL5W.js"></script>
+  <script type="module" crossorigin src="./assets/index-DFTsU6-z.js"></script>
 </head>
 <body>
 <div id="scene"></div>
 
 <div class="card" id="head">
+	<button id="headToggle" title="Lipat/buka panel">lipat ▴</button>
 	<h1>🏙️ KOTA <span class="a">DHIKS</span> 3D</h1>
 	<p>Peta 3D Kota Dhiks — tiap bangunan = properti & toko asli yang kepegang member di bot, berdiri di atas kavling tanah kota. Petak gelap bertuliskan kavling kosong = tanah yang belum ada pemiliknya. Geser buat muter, scroll buat zoom, klik bangunan buat detail, klik 2x bangunan buat masuk ke dalamnya.</p>
 	<div class="stats">
@@ -102,6 +117,7 @@
 	<div id="pasarBox"><div id="pasarHead">💹 Harga Pasar Kota <span id="pasarLive" style="color:#ff9d8a;text-transform:none;letter-spacing:0">menyambung…</span></div><div id="pasarIsi"></div></div>
 </div>
 
+<div class="card" id="chipOnline">🟢 <b id="onlineN">1</b> online</div>
 <div class="card" id="members"><h2>Pemilik Properti</h2><div id="mlist"></div></div>
 
 <div class="card" id="info"><button class="x" id="infoX">✕</button><h3 id="infoTitle"></h3><table id="infoTable"></table>
@@ -122,7 +138,7 @@
 </div>
 <button class="card" id="prompt"></button>
 <div class="card" id="hudPemain"></div>
-<div class="card" id="aksiBar"><button class="gbtn" id="btnMakan" title="Tombol 1">🍗 Makan <small>1</small></button><button class="gbtn" id="btnMandi" title="Tombol 2">🧼 Mandi <small>2</small></button><button class="gbtn" id="btnHiburan" title="Tombol 3">😄 Hiburan <small>3</small></button><button class="gbtn" id="btnSapa" title="Tombol 4">👋 Sapa <small>4</small></button><button class="gbtn" id="btnDekor" title="Tombol 5">🛋️ Dekor <small>5</small></button><button class="gbtn" id="btnTidur" title="Tombol 6">😴 Tidur <small>6</small></button><button class="gbtn" id="btnIstirahat" title="Tombol 7">🛋️ Istirahat <small>7</small></button></div>
+<div class="card" id="aksiBar"><button class="gbtn" id="btnKerja" title="Tombol 8">💼 Kerja <small>8</small></button><button class="gbtn" id="btnMakan" title="Tombol 1">🍗 Makan <small>1</small></button><button class="gbtn" id="btnMandi" title="Tombol 2">🧼 Mandi <small>2</small></button><button class="gbtn" id="btnHiburan" title="Tombol 3">😄 Hiburan <small>3</small></button><button class="gbtn" id="btnSapa" title="Tombol 4">👋 Sapa <small>4</small></button><button class="gbtn" id="btnDekor" title="Tombol 5">🛋️ Dekor <small>5</small></button><button class="gbtn" id="btnTidur" title="Tombol 6">😴 Tidur <small>6</small></button><button class="gbtn" id="btnIstirahat" title="Tombol 7">🛋️ Istirahat <small>7</small></button></div>
 <div class="card" id="toast"></div>
 <div id="joy"><div id="joyKnob"></div></div>
 <button id="btnLompat" title="Lompat">⬆</button>
@@ -162,18 +178,18 @@ window.__cekAksesGame = function () {
 			if (bisaRetry) retry.onclick = function () { location.reload(); };
 			resolve(false);
 		}
-		if (!token) return tolak("🔐 Game ini buat member Bursa Dhiks dan wajib login dulu.<br><br>Chat bot di WA pake perintah <b>.web</b> — link loginnya dikirim ke DM. Buka link itu, terus balik ke halaman game ini.", false);
+		if (!token) return tolak("🔐 Game ini buat member Bursa Dhiks dan wajib login dulu.<br><br>Chat bot di WA pake perintah <b>.web</b> — link loginnya dikirim ke DM, ada link Game-nya langsung. Tap link Game itu, langsung masuk sini.", false);
 		var base = (window.SNAPSHOT && SNAPSHOT.bridgeUrl) ? String(SNAPSHOT.bridgeUrl).replace(/\/+$/, "") : null;
 		if (!base) return tolak("⚠️ Jembatan ke bot lagi offline, akses belum bisa diverifikasi.<br><br>Coba lagi sebentar lagi.", true);
 		msg.textContent = "Memeriksa akses ke bot…";
 		fetch(base + "/api/me", { headers: { "Authorization": "Bearer " + token } }).then(function (r) {
 			if (r.status === 401) {
 				try { localStorage.removeItem("bursaDhiksWebToken"); } catch (e) {}
-				return tolak("🔐 Sesi web kedaluwarsa.<br><br>Login ulang: chat bot di WA pake <b>.web</b>, buka link dari DM, terus balik ke sini.", false);
+				return tolak("🔐 Sesi web kedaluwarsa.<br><br>Login ulang: chat bot di WA pake <b>.web</b>, tap link Game dari DM.", false);
 			}
 			return r.json().catch(function () { return {}; }).then(function (j) {
 				if (!j || !j.ok) return tolak("⚠️ Jembatan ke bot lagi offline, akses belum bisa diverifikasi.<br><br>Coba lagi sebentar lagi.", true);
-				window.__pemainGame = { jid: j.jid, nama: j.nama || "", token: token, base: base, saldo: j.saldo, energi: j.energi, energiMaks: j.energiMaks, rumah: j.rumah, kebutuhan: j.kebutuhan || null, dekor: j.dekor || {}, members: j.members || [] };
+				window.__pemainGame = { jid: j.jid, nama: j.nama || "", token: token, base: base, saldo: j.saldo, energi: j.energi, energiMaks: j.energiMaks, rumah: j.rumah, kebutuhan: j.kebutuhan || null, dekor: j.dekor || {}, kerja: j.kerja || null, members: j.members || [] };
 				document.getElementById("gate").style.display = "none";
 				resolve(true);
 			});
