@@ -7,303 +7,496 @@
 <meta name="description" content="Bursa Dhiks: pasar saham, properti, dan crypto Kota Dhiks. Beli, jual, panen dividen.">
 <style>
   :root{
-    --bg:#0b101a;
-    --panel:rgba(11,16,26,.86);
-    --amber:#ffb454;
-    --amber-dim:#c98a2e;
-    --teal:#3ec6a7;
-    --red:#e05d5d;
-    --txt:#f2ede4;
-    --mut:#9aa3b2;
-    --line:rgba(255,180,84,.18);
+    --bg:#0B0E11;
+    --bg2:#0d1117;
+    --panel:#12161C;
+    --panel2:#171C24;
+    --panel3:#1c2229;
+    --border:#1E242C;
+    --border2:#2A313B;
+    --text:#EAECEF;
+    --muted:#848E9C;
+    --muted2:#5E6673;
+    --green:#0ECB81;
+    --green-bg:rgba(14,203,129,.08);
+    --red:#F6465D;
+    --amber:#F0B90B;
+    --amber-dim:rgba(240,185,11,.12);
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    background:
-      radial-gradient(1200px 600px at 70% -10%, rgba(255,180,84,.08), transparent 60%),
-      radial-gradient(900px 500px at 10% 110%, rgba(62,198,167,.06), transparent 60%),
-      var(--bg);
-    color:var(--txt);
-    font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-    overflow-x:hidden;
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--amber);text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ── NAVBAR ── */
+  .nav{position:sticky;top:0;z-index:100;background:rgba(11,14,17,.92);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+  .nav-inner{max-width:1280px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:24px}
+  .nav-logo{font-weight:800;font-size:16px;letter-spacing:.12em;color:var(--text);text-decoration:none;white-space:nowrap}
+  .nav-logo span{color:var(--amber)}
+  .nav-links{display:flex;gap:4px;margin-left:12px;flex:1}
+  .nav-links a{color:var(--muted);font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:6px;transition:color .15s;white-space:nowrap}
+  .nav-links a:hover,.nav-links a.aktif{color:var(--text)}
+  .nav-links a.aktif{background:var(--panel2)}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .nav-tag{background:var(--green-bg);color:var(--green);border:1px solid rgba(14,203,129,.3);border-radius:4px;font-size:11px;font-weight:700;padding:3px 7px;letter-spacing:.04em}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(14,203,129,.18);animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
+
+  /* ── MARQUEE TAPE ── */
+  .tape{background:var(--panel);border-bottom:1px solid var(--border);overflow:hidden;height:34px;display:flex;align-items:center}
+  .tape-track{display:inline-flex;gap:0;align-items:center;white-space:nowrap;animation:marquee 55s linear infinite}
+  .tape:hover .tape-track{animation-play-state:paused}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .tape-item{display:inline-flex;align-items:baseline;gap:6px;padding:0 22px;border-right:1px solid var(--border);font-size:12.5px}
+  .tape-item .k{font-weight:700;color:var(--text);letter-spacing:.03em}
+  .tape-item .p{font-family:var(--mono);color:var(--text)}
+  .up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--muted)}
+
+  /* ── HERO ── */
+  .hero{position:relative;background:var(--bg2);overflow:hidden;padding:72px 24px 80px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 60% 50%, rgba(240,185,11,.05), transparent 70%);pointer-events:none}
+  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.18;pointer-events:none}
+  .hero-inner{position:relative;z-index:2;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .hero-left{}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--amber-dim);border:1px solid rgba(240,185,11,.28);border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--amber);margin-bottom:20px}
+  .hero-h1{font-size:clamp(32px,4vw,54px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+  .hero-h1 .accent{color:var(--amber)}
+  .hero-sub{margin-top:16px;color:var(--muted);font-size:clamp(14px,1.4vw,16px);line-height:1.7;max-width:460px}
+  .hero-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#1A1206;font-weight:700;font-size:14px;padding:12px 22px;border-radius:8px;border:0;transition:background .15s,transform .15s}
+  .btn-primary:hover{background:#ffc93d;transform:translateY(-1px)}
+  .btn-secondary{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);color:var(--text);font-weight:600;font-size:14px;padding:12px 22px;border-radius:8px;border:1px solid var(--border2);transition:border-color .15s}
+  .btn-secondary:hover{border-color:var(--amber);color:var(--amber)}
+  .hero-stats{display:flex;gap:24px;margin-top:36px;flex-wrap:wrap}
+  .hero-stat{flex:1;min-width:120px}
+  .hero-stat .val{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--text)}
+  .hero-stat .lbl{font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:.03em}
+  /* right: live ticker panel */
+  .hero-panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .hero-panel-head{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .hero-panel-head span{font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--muted)}
+  .hero-panel-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:10px 16px;border-bottom:1px solid var(--border);align-items:center}
+  .hero-panel-row:last-child{border-bottom:0}
+  .hp-kode{font-weight:700;font-size:13.5px}
+  .hp-nama{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .hp-price{font-family:var(--mono);font-size:13.5px;text-align:right}
+  .hp-chg{font-family:var(--mono);font-size:12.5px;text-align:right;padding:2px 7px;border-radius:4px;justify-self:end}
+  .hp-chg.up{background:rgba(14,203,129,.12);color:var(--green)}
+  .hp-chg.down{background:rgba(246,70,93,.12);color:var(--red)}
+
+  /* ── STAT BAR ── */
+  .statbar{background:var(--panel);border-bottom:1px solid var(--border);border-top:1px solid var(--border)}
+  .statbar-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .statbar-item{padding:16px 0;text-align:center;border-right:1px solid var(--border)}
+  .statbar-item:last-child{border-right:0}
+  .statbar-item .sv{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--text)}
+  .statbar-item .sk{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.03em}
+
+  /* ── MARKET TABLE ── */
+  .wrap{max-width:1280px;margin:0 auto;padding:32px 24px 48px}
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .section-title{font-size:16px;font-weight:700;color:var(--text)}
+  .section-link{font-size:13px;color:var(--amber)}
+  .section-link:hover{color:var(--text)}
+  .tab-row{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:20px}
+  .tab{background:0;border:0;color:var(--muted);font-size:13.5px;font-weight:600;padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
+  .tab:hover{color:var(--text)}
+  .tab.aktif{color:var(--amber);border-bottom-color:var(--amber)}
+  .mkt-table{width:100%;border-collapse:collapse}
+  .mkt-table th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border)}
+  .mkt-table th.r{text-align:right}
+  .mkt-table td{padding:11px 10px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle}
+  .mkt-table td.r{text-align:right;font-family:var(--mono)}
+  .mkt-table tr:last-child td{border-bottom:0}
+  .mkt-table tr:hover td{background:var(--panel2);cursor:pointer}
+  .asset-cell{display:flex;align-items:center;gap:10px}
+  .asset-icon{width:36px;height:36px;border-radius:50%;background:var(--amber-dim);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--amber);flex-shrink:0;letter-spacing:.02em}
+  .asset-kode{font-weight:700;font-size:14px}
+  .asset-nama{font-size:12px;color:var(--muted);margin-top:2px}
+  .badge-chg{display:inline-block;padding:3px 8px;border-radius:5px;font-family:var(--mono);font-size:12.5px;font-weight:700}
+  .badge-chg.up{background:rgba(14,203,129,.12);color:var(--green)}
+  .badge-chg.down{background:rgba(246,70,93,.12);color:var(--red)}
+  .badge-chg.flat{background:var(--panel2);color:var(--muted)}
+  .spark{width:80px;height:30px;display:block}
+
+  /* ── FEATURES ── */
+  .features{background:var(--bg2);border-top:1px solid var(--border);padding:48px 24px}
+  .feat-inner{max-width:1280px;margin:0 auto}
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+  .feat-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .2s,transform .2s}
+  .feat-card:hover{border-color:var(--amber);transform:translateY(-2px)}
+  .feat-icon{width:40px;height:40px;border-radius:10px;background:var(--amber-dim);border:1px solid rgba(240,185,11,.2);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+  .feat-title{font-size:14.5px;font-weight:700;margin-bottom:7px}
+  .feat-desc{font-size:13px;color:var(--muted);line-height:1.6}
+  .feat-card a{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--amber);font-weight:600}
+
+  /* ── FOOTER ── */
+  .foot{background:var(--panel);border-top:1px solid var(--border);padding:20px 24px}
+  .foot-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .foot-brand{font-weight:800;font-size:14px;letter-spacing:.1em;color:var(--muted2)}
+  .foot-brand span{color:var(--amber)}
+  .foot-links{display:flex;gap:16px;flex-wrap:wrap}
+  .foot-links a{color:var(--muted2);font-size:12.5px}
+  .foot-links a:hover{color:var(--muted)}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    .hero-inner{grid-template-columns:1fr}
+    .hero-panel{display:none}
+    .statbar-inner{grid-template-columns:repeat(2,1fr)}
+    .statbar-item:nth-child(2){border-right:0}
+    .statbar-item:nth-child(3){border-top:1px solid var(--border)}
+    .nav-links{display:none}
   }
-  /* ---------- HERO ---------- */
-  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column}
-  #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .hero-shade{position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg, rgba(11,16,26,.55) 0%, transparent 26%, transparent 62%, rgba(11,16,26,.92) 100%)}
-  nav{position:relative;z-index:3;display:flex;align-items:center;gap:26px;
-    padding:20px clamp(18px,5vw,56px)}
-  .brand{font-weight:800;letter-spacing:.14em;font-size:15px;color:var(--txt);text-decoration:none}
-  .brand b{color:var(--amber)}
-  nav .links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
-  nav .links a{color:var(--mut);text-decoration:none;font-size:13.5px;letter-spacing:.04em}
-  nav .links a:hover{color:var(--amber)}
-  .hero-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;
-    justify-content:center;padding:0 clamp(18px,6vw,72px);max-width:860px}
-  .kicker{color:var(--amber);font-size:12.5px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;margin-bottom:18px}
-  h1{font-size:clamp(42px,7.2vw,84px);line-height:1.02;font-weight:850;letter-spacing:-.01em}
-  h1 .thin{display:block;font-weight:300;color:var(--mut);font-size:.52em;letter-spacing:.01em;margin-top:10px}
-  .sub{margin-top:22px;color:var(--mut);font-size:clamp(15px,1.6vw,18px);line-height:1.65;max-width:560px}
-  .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s ease, background .15s ease}
-  .btn-amber{background:var(--amber);color:#1a1206}
-  .btn-amber:hover{background:#ffc274;transform:translateY(-1px)}
-  .btn-ghost{border:1px solid var(--line);color:var(--txt);background:rgba(11,16,26,.4)}
-  .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
-  /* ---------- TICKER ---------- */
-  .ticker{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(11,16,26,.72);
-    backdrop-filter:blur(6px);overflow:hidden;white-space:nowrap;padding:11px 0}
-  .ticker-track{display:inline-block;padding-left:100%;animation:tick 46s linear infinite}
-  .ticker:hover .ticker-track{animation-play-state:paused}
-  .ticker span{margin:0 26px;font-size:13.5px;color:var(--mut);letter-spacing:.03em}
-  .ticker b{color:var(--txt);font-weight:700}
-  .up{color:var(--teal)!important}.down{color:var(--red)!important}
-  @keyframes tick{to{transform:translateX(-100%)}}
-  /* ---------- SECTIONS ---------- */
-  .wrap{max-width:1120px;margin:0 auto;padding:72px clamp(18px,5vw,40px)}
-  .wrap h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:10px}
-  .wrap p.lead{color:var(--mut);line-height:1.7;max-width:640px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
-  .card{display:block;text-decoration:none;color:var(--txt);background:var(--panel);
-    border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .15s ease, transform .15s ease}
-  .card:hover{border-color:var(--amber);transform:translateY(-2px)}
-  .card .ic{font-size:26px;margin-bottom:12px}
-  .card h3{font-size:17px;margin-bottom:6px}
-  .card p{color:var(--mut);font-size:14px;line-height:1.6}
-  footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,56px);
-    color:var(--mut);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
-  @media (prefers-reduced-motion: reduce){
-    .ticker-track{animation:none;padding-left:0}
-    html{scroll-behavior:auto}
+  @media(max-width:600px){
+    .hero{padding:40px 16px 48px}
+    .statbar-inner{grid-template-columns:1fr 1fr}
+    .wrap{padding:20px 12px 32px}
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="hero-shade"></div>
-
-  <nav>
-    <a class="brand" href="index.html">BURSA <b>DHIKS</b></a>
-    <div class="links">
-      <a href="index.html">Saham</a>
-      <a href="berita.html">Berita</a>
-      <a href="properti.html">Properti</a>
-      <a href="crypto.html">Crypto</a>
-        <a href="trading.html">Trading</a>
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="./">BURSA <span>DHIKS</span></a>
+    <div class="nav-links">
+      <a href="./" class="aktif">Beranda</a>
+      <a href="saham">Saham</a>
+      <a href="berita">Berita</a>
+      <a href="properti">Properti</a>
+      <a href="crypto">Crypto</a>
+      <a href="trading.html">Trading</a>
       <a href="kota.html">Kota 3D</a>
     </div>
-  </nav>
-
-  <div class="hero-body">
-    <div class="kicker">Pasar Saham · Kota Dhiks</div>
-    <h1>Beli. Jual.<br>Panen dividen.<span class="thin">Sembilan perusahaan, satu pasar yang hidup tiap hari.</span></h1>
-    <p class="sub">Bursa Dhiks adalah lantai bursa Kota Dhiks — harga bergerak dari jual-beli warga sendiri, dividen dibayar dari kas kota, dan beritanya ditulis pasar, bukan naskah.</p>
-    <div class="cta">
-      <a class="btn btn-amber" href="index.html">Lihat Saham</a>
-      <a class="btn btn-ghost" href="kota.html">Masuk Kota 3D</a>
+    <div class="nav-right">
+      <div class="live-dot"></div>
+      <span class="nav-tag">LIVE</span>
     </div>
   </div>
+</nav>
 
-  <div class="ticker" id="ticker" hidden><div class="ticker-track" id="tickerTrack"></div></div>
-</header>
+<!-- TAPE -->
+<div class="tape" id="tape"><div class="tape-track" id="tapeTrack"></div></div>
 
-<main class="wrap">
-  <h2>Satu kota, empat pasar</h2>
-  <p class="lead">Semua harga di Bursa Dhiks berasal dari aktivitas warga Kota Dhiks di grup — bukan angka pajangan. Pilih pasar lo:</p>
-  <div class="cards">
-    <a class="card" href="index.html"><div class="ic">📈</div><h3>Saham</h3><p>Grafik harga, order book, dan arus jual-beli sembilan perusahaan warga — SAWI, PWSM, ATNB, JAWA, dan lainnya.</p></a>
-    <a class="card" href="properti.html"><div class="ic">🏠</div><h3>Properti</h3><p>Tanah, kontrakan, kos, ruko, sampai apartemen premium. Harga pasar bergerak tiap 12 jam, sewa jalan tiap hari.</p></a>
-    <a class="card" href="crypto.html"><div class="ic">🪙</div><h3>Crypto</h3><p>Token buatan warga dengan tokenomics sendiri — ada NWL, stablecoin ATNDT, staking, dan airdrop.</p></a>
-    <a class="card" href="kota.html"><div class="ic">🏙️</div><h3>Kota 3D</h3><p>Jalan-jalan di Kota Dhiks versi 3D: lihat gedung punya siapa, masuk ke dalam, tidur, masak, belanja — langsung dari web.</p></a>
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">🏙️ KOTA DHIKS · BURSA RESMI</div>
+      <h1 class="hero-h1">Pasar yang hidup<br><span class="accent">tiap hari.</span></h1>
+      <p class="hero-sub">Harga saham, properti, dan crypto Kota Dhiks bergerak dari jual-beli warga sendiri — bukan angka pajangan. Dividen dibayar dari kas kota, berita ditulis oleh pasar.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="saham">Lihat Pasar Saham →</a>
+        <a class="btn-secondary" href="trading.html">Trading Futures</a>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="hero-stat"><div class="val" id="hsSaham">—</div><div class="lbl">EMITEN AKTIF</div></div>
+        <div class="hero-stat"><div class="val" id="hsVol">—</div><div class="lbl">TOTAL VOLUME</div></div>
+        <div class="hero-stat"><div class="val" id="hsKripto">—</div><div class="lbl">TOKEN CRYPTO</div></div>
+      </div>
+    </div>
+    <div class="hero-panel" id="heroPanel">
+      <div class="hero-panel-head">
+        <span>HARGA TERKINI</span>
+        <div class="live-dot"></div>
+      </div>
+      <div id="heroPanelRows"></div>
+    </div>
   </div>
-</main>
+</section>
 
-<footer>
-  <span>Bursa Dhiks — pasar punya warga Kota Dhiks.</span>
-  <span>Data diperbarui otomatis dari aktivitas bot.</span>
+<!-- STAT BAR -->
+<div class="statbar">
+  <div class="statbar-inner" id="statbar">
+    <div class="statbar-item"><div class="sv" id="sb1">—</div><div class="sk">EMITEN SAHAM</div></div>
+    <div class="statbar-item"><div class="sv" id="sb2">—</div><div class="sk">JENIS PROPERTI</div></div>
+    <div class="statbar-item"><div class="sv" id="sb3">—</div><div class="sk">TOKEN CRYPTO</div></div>
+    <div class="statbar-item"><div class="sv" id="sb4">—</div><div class="sk">PEMBARUAN DATA</div></div>
+  </div>
+</div>
+
+<!-- MARKET TABLE -->
+<div class="wrap">
+  <div class="tab-row">
+    <button class="tab aktif" id="tabSaham" onclick="showTab('saham')">📈 Saham</button>
+    <button class="tab" id="tabProperti" onclick="showTab('properti')">🏠 Properti</button>
+    <button class="tab" id="tabKripto" onclick="showTab('kripto')">🪙 Crypto</button>
+  </div>
+  <div id="mktSaham">
+    <table class="mkt-table" id="tblSaham">
+      <thead><tr>
+        <th>NAMA</th>
+        <th class="r">HARGA</th>
+        <th class="r">24J</th>
+        <th class="r">OWNER</th>
+        <th class="r">BEREDAR</th>
+        <th class="r">TREND</th>
+        <th class="r">AKSI</th>
+      </tr></thead>
+      <tbody id="bodySaham"></tbody>
+    </table>
+  </div>
+  <div id="mktProperti" style="display:none">
+    <table class="mkt-table" id="tblProperti">
+      <thead><tr>
+        <th>TIPE</th>
+        <th class="r">HARGA PASAR</th>
+        <th class="r">TREND</th>
+        <th class="r">SEWA/PENGHUNI</th>
+        <th class="r">AKSI</th>
+      </tr></thead>
+      <tbody id="bodyProperti"></tbody>
+    </table>
+  </div>
+  <div id="mktKripto" style="display:none">
+    <table class="mkt-table" id="tblKripto">
+      <thead><tr>
+        <th>TOKEN</th>
+        <th class="r">HARGA</th>
+        <th class="r">24J</th>
+        <th class="r">SUPPLY</th>
+        <th class="r">TREND</th>
+        <th class="r">AKSI</th>
+      </tr></thead>
+      <tbody id="bodyKripto"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feat-inner">
+    <div class="section-head">
+      <div class="section-title">Jelajahi Bursa Dhiks</div>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">📈</div>
+        <div class="feat-title">Pasar Saham</div>
+        <div class="feat-desc">Grafik harga real-time, order book, dan arus transaksi 9 perusahaan warga. Dividen tiap Minggu.</div>
+        <a href="saham">Lihat Saham →</a>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏠</div>
+        <div class="feat-title">Pasar Properti</div>
+        <div class="feat-desc">Tanah, kos, ruko, sampai apartemen premium. Harga pasar naik organik, sewa jalan tiap hari.</div>
+        <a href="properti">Lihat Properti →</a>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🪙</div>
+        <div class="feat-title">Pasar Crypto</div>
+        <div class="feat-desc">Token warga dengan tokenomics sendiri — NWL, ATNDT stablecoin, staking, dan airdrop aktif.</div>
+        <a href="crypto">Lihat Crypto →</a>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">Futures Trading</div>
+        <div class="feat-desc">Long/short saham & crypto leverage 2–50×. Eksekusi real-time lewat bot. SL/TP otomatis.</div>
+        <a href="trading.html">Mulai Trading →</a>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📰</div>
+        <div class="feat-title">Berita Pasar</div>
+        <div class="feat-desc">Breaking news dari aktivitas whale, pengumuman perusahaan, dan pergerakan besar pasar.</div>
+        <a href="berita">Baca Berita →</a>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏙️</div>
+        <div class="feat-title">Kota 3D</div>
+        <div class="feat-desc">Jelajahi Kota Dhiks versi 3D — properti, toko, pabrik, semua milik warga asli.</div>
+        <a href="kota.html">Masuk Kota →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">BURSA <span>DHIKS</span> — Pasar Kota Dhiks</div>
+    <div class="foot-links">
+      <a href="saham">Saham</a>
+      <a href="properti">Properti</a>
+      <a href="crypto">Crypto</a>
+      <a href="trading.html">Trading</a>
+      <a href="berita">Berita</a>
+      <a href="kota.html">Kota 3D</a>
+    </div>
+    <div style="color:var(--muted2);font-size:12px">Data diperbarui dari bot Momoka</div>
+  </div>
 </footer>
 
 <script src="data.js"></script>
 <script>
-  // Ticker dari snapshot pasar beneran (data.js). Kalau gagal, strip disembunyikan.
-  (function(){
-    try{
-      var s = window.SNAPSHOT;
-      if(!s || !s.saham) return;
-      var items = s.saham.map(function(d){
-        var harga = d.harga, prev = d.prev || harga;
-        var pct = prev ? ((harga - prev) / prev * 100) : 0;
-        var cls = pct >= 0 ? "up" : "down";
-        var sign = pct >= 0 ? "▲" : "▼";
-        return "<span><b>" + d.kode + "</b> " + Math.round(harga).toLocaleString("id-ID") +
-               " <span class='" + cls + "'>" + sign + " " + Math.abs(pct).toFixed(1) + "%</span></span>";
-      });
-      if(!items.length) return;
-      document.getElementById("tickerTrack").innerHTML = items.join("");
-      document.getElementById("ticker").hidden = false;
-    }catch(e){ /* diam: ticker cuma bonus */ }
-  })();
+(function(){
+  "use strict";
+  var S = window.SNAPSHOT || {};
+  var saham = S.saham || [];
+  var properti = S.properti || [];
+  var kripto = S.kripto || [];
+
+  function fmt(n){ return Math.round(n).toLocaleString("id-ID"); }
+  function fmtK(n){ if(n>=1e9) return (n/1e9).toFixed(1)+"M"; if(n>=1e6) return (n/1e6).toFixed(1)+"Jt"; if(n>=1e3) return (n/1e3).toFixed(0)+"Rb"; return String(Math.round(n)); }
+  function pct(s){ if(!s.prev||!s.harga) return 0; return (s.harga-s.prev)/s.prev*100; }
+  function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+  function dir(v){ return v>0.05?"up":v<-0.05?"down":"flat"; }
+  function arw(v){ return v>0.05?"▲":v<-0.05?"▼":"●"; }
+  function sigPct(v){ return (v>0?"+":"")+(Math.abs(v).toFixed(2).replace(".",","))+"%"; }
+
+  // Tape
+  var allItems = [
+    ...saham.map(function(s){ var p=pct(s); return {kode:s.kode,harga:s.harga,p:p}; }),
+    ...kripto.filter(function(k){return k.harga>0;}).map(function(k){ var p=pct(k); return {kode:k.kode,harga:k.harga,p:p}; }),
+  ];
+  if(allItems.length){
+    var html = allItems.map(function(it){
+      var d=dir(it.p);
+      return '<span class="tape-item"><span class="k">'+esc(it.kode)+'</span><span class="p num">'+fmt(it.harga)+'</span><span class="'+d+'">'+(it.p>0?"+":"")+it.p.toFixed(2)+'%</span></span>';
+    }).join("");
+    var tt = document.getElementById("tapeTrack");
+    tt.innerHTML = html+html; // double buat seamless loop
+    tt.parentElement.hidden = false;
+  }
+
+  // Hero panel
+  var hp = document.getElementById("heroPanelRows");
+  saham.slice(0,6).forEach(function(s){
+    var p=pct(s), d=dir(p);
+    hp.innerHTML += '<div class="hero-panel-row"><div><div class="hp-kode">'+esc(s.kode)+'</div><div class="hp-nama">'+esc(s.nama)+'</div></div><div class="hp-price num">'+fmt(s.harga)+'</div><div class="hp-chg '+d+'">'+arw(p)+' '+Math.abs(p).toFixed(2)+'%</div></div>';
+  });
+
+  // Hero stats
+  document.getElementById("hsSaham").textContent = saham.length || "—";
+  document.getElementById("hsVol").textContent = fmtK(saham.reduce(function(a,s){return a+s.harga*s.beredar;},0));
+  document.getElementById("hsKripto").textContent = kripto.length || "—";
+
+  // Statbar
+  document.getElementById("sb1").textContent = saham.length;
+  document.getElementById("sb2").textContent = properti.length;
+  document.getElementById("sb3").textContent = kripto.length;
+  try {
+    var d2 = new Date(S.updated||Date.now());
+    document.getElementById("sb4").textContent = new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"}).format(d2)+" WIB";
+  } catch(e) {}
+
+  // Sparkline helper
+  function spark(hist, color){
+    var W=80,H=30;
+    if(!hist||hist.length<2) return '<svg width="'+W+'" height="'+H+'" class="spark"><text x="40" y="18" text-anchor="middle" fill="#5E6673" font-size="10">–</text></svg>';
+    var prices=hist.map(function(h){return h.p;});
+    var mn=Math.min.apply(null,prices), mx=Math.max.apply(null,prices);
+    if(mx===mn){mx=mn+1;}
+    var pts=hist.map(function(h,i){
+      var x=(i/(hist.length-1))*W;
+      var y=H-(h.p-mn)/(mx-mn)*(H-6)-3;
+      return x.toFixed(1)+","+y.toFixed(1);
+    }).join(" ");
+    return '<svg width="'+W+'" height="'+H+'" class="spark"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  // Tab saham
+  var bs = document.getElementById("bodySaham");
+  saham.forEach(function(s){
+    var p=pct(s), d=dir(p), clr=p>=0?"#0ECB81":"#F6465D";
+    var initials=esc(s.kode).slice(0,3);
+    bs.innerHTML += '<tr onclick="location.href=\'saham/'+esc(s.kode)+'.html\'">'
+      +'<td><div class="asset-cell"><div class="asset-icon">'+initials+'</div><div><div class="asset-kode">'+esc(s.kode)+'</div><div class="asset-nama">'+esc(s.nama)+'</div></div></div></td>'
+      +'<td class="r num">'+fmt(s.harga)+'</td>'
+      +'<td class="r"><span class="badge-chg '+d+'">'+arw(p)+" "+sigPct(p)+'</span></td>'
+      +'<td class="r" style="color:var(--muted);font-size:13px">'+esc(s.owner||"—")+'</td>'
+      +'<td class="r num" style="color:var(--muted)">'+fmtK(s.beredar)+'</td>'
+      +'<td class="r">'+spark(s.histori,clr)+'</td>'
+      +'<td class="r"><a href="saham/'+esc(s.kode)+'.html" style="font-size:12.5px;font-weight:700;color:var(--amber)" onclick="event.stopPropagation()">Detail →</a></td>'
+      +'</tr>';
+  });
+
+  // Tab properti
+  var bp = document.getElementById("bodyProperti");
+  properti.forEach(function(s){
+    var p=pct(s), d=dir(p), clr=p>=0?"#0ECB81":"#F6465D";
+    bp.innerHTML += '<tr onclick="location.href=\'properti\'">'
+      +'<td><div class="asset-cell"><div class="asset-icon" style="font-size:16px">🏠</div><div><div class="asset-kode">'+esc(s.kode)+'</div><div class="asset-nama">'+esc(s.nama)+'</div></div></div></td>'
+      +'<td class="r num">Rp '+fmt(s.harga)+'</td>'
+      +'<td class="r">'+spark(s.histori,clr)+'</td>'
+      +'<td class="r num" style="color:var(--muted)">'+fmt(s.sewa)+' × '+s.penghuni+' tghni</td>'
+      +'<td class="r"><a href="properti" style="font-size:12.5px;font-weight:700;color:var(--amber)" onclick="event.stopPropagation()">Detail →</a></td>'
+      +'</tr>';
+  });
+
+  // Tab kripto
+  var bk = document.getElementById("bodyKripto");
+  kripto.forEach(function(s){
+    if(!s.harga&&!s.prev) return;
+    var p=pct(s), d=dir(p), clr=p>=0?"#0ECB81":"#F6465D";
+    bk.innerHTML += '<tr onclick="location.href=\'crypto\'">'
+      +'<td><div class="asset-cell"><div class="asset-icon" style="background:rgba(99,102,241,.14);color:#818cf8">'+esc(s.kode).slice(0,3)+'</div><div><div class="asset-kode">'+esc(s.kode)+'</div><div class="asset-nama">'+esc(s.nama)+'</div></div></div></td>'
+      +'<td class="r num">'+fmt(s.harga)+'</td>'
+      +'<td class="r"><span class="badge-chg '+d+'">'+arw(p)+" "+sigPct(p)+'</span></td>'
+      +'<td class="r num" style="color:var(--muted)">'+fmtK(s.supply||0)+'</td>'
+      +'<td class="r">'+spark(s.histori||[],clr)+'</td>'
+      +'<td class="r"><a href="crypto" style="font-size:12.5px;font-weight:700;color:var(--amber)" onclick="event.stopPropagation()">Detail →</a></td>'
+      +'</tr>';
+  });
+})();
+
+function showTab(t){
+  ["saham","properti","kripto"].forEach(function(id){
+    document.getElementById("mkt"+id.charAt(0).toUpperCase()+id.slice(1)).style.display = id===t?"":"none";
+    var tab = document.getElementById("tab"+id.charAt(0).toUpperCase()+id.slice(1));
+    if(tab) tab.classList.toggle("aktif", id===t);
+  });
+}
 </script>
 
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
-</script>
+<!-- Hero canvas: animated price grid -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-
-/* ============================================================
-   Bursa Dhiks hero scene — "lantai bursa yang tenang"
-   - Garis tren naik (ribbon cahaya amber) + candlestick melayang
-   - Gerakan SANGAT pelan (sway kamera ±0.5°, bob kecil) biar ga pusing
-   - Ringan: tanpa post-processing, pixelRatio dibatasi, partikel sedikit
-   - prefers-reduced-motion: render 1 frame statis, tanpa loop
-   ============================================================ */
-
-const canvas = document.getElementById('scene');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+const cv = document.getElementById("heroCanvas");
+if(!cv) throw new Error("no canvas");
+const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-} catch (e) {
-  canvas.style.display = 'none'; // WebGL ga ada: halaman tetap utuh tanpa 3D
-  throw e;
-}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-
+try{ renderer = new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:false,powerPreference:"low-power"}); }
+catch(e){ cv.style.display="none"; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x0b101a, 16, 34);
-
-const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-camera.position.set(0, 3.1, 11.5);
-
-scene.add(new THREE.AmbientLight(0x8899bb, 0.55));
-const key = new THREE.DirectionalLight(0xfff1d6, 1.15);
-key.position.set(4, 8, 6);
-scene.add(key);
-const glow = new THREE.PointLight(0xffb454, 18, 22);
-glow.position.set(2.5, 2.2, 2.5);
-scene.add(glow);
-
-/* --- Lantai grid halus --- */
-const grid = new THREE.GridHelper(60, 60, 0xffb454, 0x2a3247);
-grid.material.transparent = true;
-grid.material.opacity = 0.16;
-grid.position.y = -1.6;
-scene.add(grid);
-
-/* --- Kurva tren naik (landai, ga agresif) --- */
-const pts = [];
-for (let i = 0; i <= 40; i++) {
-  const t = i / 40;
-  pts.push(new THREE.Vector3(
-    -8.5 + t * 17,
-    -0.9 + t * 3.1 + Math.sin(t * 5.2) * 0.32,
-    -1.2 + Math.sin(t * 3.1) * 0.5
-  ));
+const camera = new THREE.PerspectiveCamera(45,2,0.1,100);
+camera.position.set(0,2,10);
+camera.lookAt(0,0,0);
+// grid lines
+const grid = new THREE.GridHelper(60,40,0xF0B90B,0x1E242C);
+grid.material.opacity=0.3; grid.material.transparent=true;
+grid.position.y=-2; scene.add(grid);
+// tren line
+const pts=[];
+for(let i=0;i<=50;i++){const t=i/50; pts.push(new THREE.Vector3(-10+t*20,-1+t*2.8+Math.sin(t*8)*.35,0));}
+const curve=new THREE.CatmullRomCurve3(pts);
+const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,80,.025,4,false),new THREE.MeshBasicMaterial({color:0xF0B90B}));
+scene.add(tube);
+function resize(){
+  const w=cv.clientWidth,h=cv.clientHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
 }
-const curve = new THREE.CatmullRomCurve3(pts);
-const ribbon = new THREE.Mesh(
-  new THREE.TubeGeometry(curve, 80, 0.045, 6, false),
-  new THREE.MeshBasicMaterial({ color: 0xffb454 })
-);
-scene.add(ribbon);
-
-/* --- Candlestick melayang di sepanjang kurva --- */
-const candleGroup = new THREE.Group();
-const matUp = new THREE.MeshStandardMaterial({ color: 0xffb454, roughness: 0.35, metalness: 0.1, emissive: 0x3a2404 });
-const matDown = new THREE.MeshStandardMaterial({ color: 0x3ec6a7, roughness: 0.4, metalness: 0.1, emissive: 0x06302a });
-const bodyGeo = new THREE.BoxGeometry(0.34, 1, 0.34);
-const wickGeo = new THREE.BoxGeometry(0.05, 1, 0.05);
-const candles = [];
-const N = 13;
-for (let i = 0; i < N; i++) {
-  const t = 0.06 + (i / (N - 1)) * 0.88;
-  const p = curve.getPoint(t);
-  const up = i % 3 !== 2;
-  const h = 0.55 + ((i * 37) % 10) / 10 * 0.8;
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(bodyGeo, up ? matUp : matDown);
-  body.scale.y = h;
-  const wick = new THREE.Mesh(wickGeo, up ? matUp : matDown);
-  wick.scale.y = h * 1.7;
-  g.add(wick, body);
-  g.position.copy(p).y += 0.55 + (i % 4) * 0.16;
-  g.position.z -= 0.4;
-  candleGroup.add(g);
-  candles.push({ g, baseY: g.position.y, phase: i * 0.7 });
+window.addEventListener("resize",resize); resize();
+const clock=new THREE.Clock();
+function frame(){
+  const t=clock.getElapsedTime();
+  camera.position.y=2+Math.sin(t*.12)*.3;
+  camera.position.x=Math.sin(t*.07)*.5;
+  camera.lookAt(0,0,0);
+  renderer.render(scene,camera);
+  if(!reduced) requestAnimationFrame(frame);
 }
-scene.add(candleGroup);
-
-/* --- Debu cahaya (sedikit, gerak lambat) --- */
-const DUST = 220;
-const dustPos = new Float32Array(DUST * 3);
-for (let i = 0; i < DUST; i++) {
-  dustPos[i * 3] = (Math.random() - 0.5) * 22;
-  dustPos[i * 3 + 1] = Math.random() * 7 - 1.5;
-  dustPos[i * 3 + 2] = (Math.random() - 0.5) * 8;
-}
-const dustGeo = new THREE.BufferGeometry();
-dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-  color: 0xffcf90, size: 0.05, transparent: true, opacity: 0.55, depthWrite: false
-}));
-scene.add(dust);
-
-/* --- Resize --- */
-function resize() {
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-}
-window.addEventListener('resize', resize);
-resize();
-
-/* --- Parallax mouse kecil sekali (dilerp biar halus) --- */
-let mx = 0, my = 0, tx = 0, ty = 0;
-window.addEventListener('pointermove', (e) => {
-  tx = (e.clientX / window.innerWidth - 0.5) * 0.35;
-  ty = (e.clientY / window.innerHeight - 0.5) * 0.18;
-}, { passive: true });
-
-const clock = new THREE.Clock();
-let running = true;
-document.addEventListener('visibilitychange', () => { running = !document.hidden; });
-
-function frame() {
-  const t = clock.getElapsedTime();
-  // Sway kamera super pelan: ±0.5 satuan selama ~25 detik, bukan putaran
-  mx += (tx - mx) * 0.03;
-  my += (ty - my) * 0.03;
-  camera.position.x = Math.sin(t * 0.07) * 0.55 + mx;
-  camera.position.y = 3.1 + Math.sin(t * 0.05) * 0.16 - my;
-  camera.lookAt(0.4, 0.7, 0);
-  // Candlestick bobbing kecil (amplitudo 0.05, periode belasan detik)
-  for (const c of candles) c.g.position.y = c.baseY + Math.sin(t * 0.35 + c.phase) * 0.05;
-  // Debu naik sangat lambat
-  const arr = dustGeo.attributes.position.array;
-  for (let i = 0; i < DUST; i++) {
-    arr[i * 3 + 1] += 0.0011;
-    if (arr[i * 3 + 1] > 5.6) arr[i * 3 + 1] = -1.5;
-  }
-  dustGeo.attributes.position.needsUpdate = true;
-  renderer.render(scene, camera);
-  if (!reduceMotion && running) requestAnimationFrame(frame);
-  else if (!reduceMotion) requestAnimationFrame(frame); // tetap jalan saat tab aktif lagi
-}
-
-if (reduceMotion) {
-  renderer.render(scene, camera); // 1 frame statis saja
-} else {
-  requestAnimationFrame(frame);
-}
+if(reduced) renderer.render(scene,camera);
+else requestAnimationFrame(frame);
 </script>
 </body>
 </html>
