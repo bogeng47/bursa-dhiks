@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797170795245,
+	"updated": 1797171095445,
 	"apiBase": "",
 	"toko": [
 		{
@@ -226,6 +226,12 @@ var KOTA = {
 			"jenis": "berat"
 		},
 		{
+			"kode": "KMY",
+			"perusahaan": "Kamiya Group",
+			"owner": "6285932520697",
+			"jenis": "berat"
+		},
+		{
 			"kode": "MJR",
 			"perusahaan": "MUJAER CORP.",
 			"owner": "6288210575589",
@@ -239,16 +245,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 77407192,
-		"KONTRAKAN": 12489496,
-		"KOS": 6040906,
-		"RUKO": 40859446,
-		"APARTEMEN": 98646164,
-		"KOSPREM": 260862967,
-		"RUKOPREM": 433522871,
-		"APARTPREM": 1230206004,
-		"KANTOR": 4142733378,
-		"RUMAH": 468499337
+		"TANAH": 77527010,
+		"KONTRAKAN": 12494273,
+		"KOS": 6053618,
+		"RUKO": 40842753,
+		"APARTEMEN": 98683960,
+		"KOSPREM": 261927666,
+		"RUKOPREM": 435018484,
+		"APARTPREM": 1234175770,
+		"KANTOR": 4158307378,
+		"RUMAH": 470350862
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -277,7 +283,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 6231696307
+			"totalNilai": 6253489644
 		},
 		{
 			"jid": "6288210575589",
@@ -288,7 +294,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5378980288
+			"totalNilai": 5398536766
 		},
 		{
 			"jid": "6285720161856",
@@ -299,7 +305,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 23
 			},
-			"totalNilai": 3703825730
+			"totalNilai": 3710662554
 		},
 		{
 			"jid": "628871456162",
@@ -308,7 +314,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 77407192
+			"totalNilai": 77527010
 		},
 		{
 			"jid": "628982005656",
@@ -317,7 +323,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 77407192
+			"totalNilai": 77527010
 		},
 		{
 			"jid": "628871074057",
@@ -326,7 +332,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6040906
+			"totalNilai": 6053618
 		}
 	],
 	"listings": []
