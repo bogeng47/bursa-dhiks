@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797165772425,
+	"updated": 1797166834716,
 	"apiBase": "",
 	"toko": [
 		{
@@ -139,6 +139,14 @@ var KOTA = {
 			"rak": []
 		},
 		{
+			"kode": "CB6",
+			"perusahaan": "Kamiya Group",
+			"nama": "Kamiya Group Kedai/Warung 3",
+			"jenis": "makanan",
+			"owner": "6285932520697",
+			"rak": []
+		},
+		{
 			"kode": "MJR",
 			"perusahaan": "MUJAER CORP.",
 			"nama": "TOKO SERBADA",
@@ -231,16 +239,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 75344719,
-		"KONTRAKAN": 12105854,
-		"KOS": 5867839,
-		"RUKO": 39428564,
-		"APARTEMEN": 95396541,
-		"KOSPREM": 251811377,
-		"RUKOPREM": 422200651,
-		"APARTPREM": 1187769055,
-		"KANTOR": 4001153197,
-		"RUMAH": 451684664
+		"TANAH": 75836721,
+		"KONTRAKAN": 12186430,
+		"KOS": 5916237,
+		"RUKO": 39861704,
+		"APARTEMEN": 96197730,
+		"KOSPREM": 254424699,
+		"RUKOPREM": 424730524,
+		"APARTPREM": 1192762850,
+		"KANTOR": 4020766354,
+		"RUMAH": 455363553
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -269,7 +277,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 6019439871
+			"totalNilai": 6050565021
 		},
 		{
 			"jid": "6288210575589",
@@ -280,7 +288,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5194790091
+			"totalNilai": 5219445441
 		},
 		{
 			"jid": "6285720161856",
@@ -291,7 +299,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 9
 			},
-			"totalNilai": 2535437209
+			"totalNilai": 2555234895
 		},
 		{
 			"jid": "628871456162",
@@ -300,7 +308,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 75344719
+			"totalNilai": 75836721
 		},
 		{
 			"jid": "628982005656",
@@ -309,7 +317,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 75344719
+			"totalNilai": 75836721
 		},
 		{
 			"jid": "628871074057",
@@ -318,7 +326,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 5867839
+			"totalNilai": 5916237
 		}
 	],
 	"listings": []
