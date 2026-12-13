@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797137422069,
+	"updated": 1797143242288,
 	"apiBase": "",
 	"toko": [
 		{
@@ -40,10 +40,22 @@ var KOTA = {
 					"stok": 80
 				},
 				{
+					"id": "semen",
+					"nama": "semen",
+					"harga": 75000,
+					"stok": 80
+				},
+				{
+					"id": "bata",
+					"nama": "bata",
+					"harga": 97500,
+					"stok": 80
+				},
+				{
 					"id": "besi",
 					"nama": "besi",
 					"harga": 127500,
-					"stok": 50
+					"stok": 100
 				},
 				{
 					"id": "kayu",
@@ -171,16 +183,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 97178025,
-		"KONTRAKAN": 13809146,
-		"KOS": 6788083,
-		"RUKO": 44698639,
-		"APARTEMEN": 109971732,
-		"KOSPREM": 285485169,
-		"RUKOPREM": 486018731,
-		"APARTPREM": 1374755497,
-		"KANTOR": 4543559194,
-		"RUMAH": 561760721
+		"TANAH": 84299670,
+		"KONTRAKAN": 12070116,
+		"KOS": 6029619,
+		"RUKO": 38783230,
+		"APARTEMEN": 95654595,
+		"KOSPREM": 248662478,
+		"RUKOPREM": 426328507,
+		"APARTPREM": 1208470954,
+		"KANTOR": 3961308835,
+		"RUMAH": 488514325
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -208,7 +220,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 6655343012
+			"totalNilai": 5810831674
 		},
 		{
 			"jid": "6288210575589",
@@ -219,7 +231,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 5925102774
+			"totalNilai": 5175809408
 		},
 		{
 			"jid": "6285720161856",
@@ -230,7 +242,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 1
 			},
-			"totalNilai": 2320416787
+			"totalNilai": 2017874270
 		},
 		{
 			"jid": "628871456162",
@@ -239,7 +251,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 97178025
+			"totalNilai": 84299670
 		},
 		{
 			"jid": "628982005656",
@@ -248,7 +260,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 97178025
+			"totalNilai": 84299670
 		},
 		{
 			"jid": "628871074057",
@@ -257,7 +269,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6788083
+			"totalNilai": 6029619
 		}
 	],
 	"listings": []
