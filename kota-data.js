@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797246244422,
+	"updated": 1797248945041,
 	"apiBase": "",
 	"toko": [
 		{
@@ -7,7 +7,7 @@ var KOTA = {
 			"perusahaan": "PT Jawanis Tbk",
 			"nama": "Toko BUMN Jawanis",
 			"jenis": "bangunan",
-			"owner": "6287864296057",
+			"owner": "w9dc19e6a2e6e",
 			"rak": [
 				{
 					"id": "sabun",
@@ -41,200 +41,128 @@ var KOTA = {
 				},
 				{
 					"id": "semen",
-					"nama": "semen",
+					"nama": "Semen 40kg",
 					"harga": 75000,
 					"stok": 80
 				},
 				{
 					"id": "bata",
-					"nama": "bata",
+					"nama": "Bata Merah (100)",
 					"harga": 97500,
 					"stok": 80
 				},
 				{
 					"id": "besi",
-					"nama": "besi",
+					"nama": "Besi Beton",
 					"harga": 127500,
 					"stok": 80
 				},
 				{
 					"id": "kayu",
-					"nama": "kayu",
+					"nama": "Kayu Balok",
 					"harga": 82500,
 					"stok": 80
 				},
 				{
 					"id": "pasir",
-					"nama": "pasir",
+					"nama": "Pasir Bangunan",
 					"harga": 60000,
 					"stok": 80
 				},
 				{
 					"id": "cat",
-					"nama": "cat",
+					"nama": "Cat Tembok",
 					"harga": 67500,
 					"stok": 80
 				},
 				{
 					"id": "kabel-data",
-					"nama": "kabel-data",
+					"nama": "Kabel Data",
 					"harga": 12000,
 					"stok": 100
 				},
 				{
 					"id": "baterai",
-					"nama": "baterai",
+					"nama": "Baterai AA",
 					"harga": 6000,
 					"stok": 100
 				},
 				{
 					"id": "lampu-led",
-					"nama": "lampu-led",
+					"nama": "Lampu LED",
 					"harga": 9000,
 					"stok": 100
 				},
 				{
 					"id": "mouse",
-					"nama": "mouse",
+					"nama": "Mouse Wireless",
 					"harga": 15000,
 					"stok": 100
 				},
 				{
 					"id": "headset",
-					"nama": "headset",
+					"nama": "Headset Kabel",
 					"harga": 18000,
 					"stok": 100
 				}
 			]
-		},
-		{
-			"kode": "KMY",
-			"perusahaan": "Kamiya Group",
-			"nama": "Kamiya Group",
-			"jenis": "bangunan",
-			"owner": "6285932520697",
-			"rak": []
-		},
-		{
-			"kode": "CB1",
-			"perusahaan": "Kamiya Group",
-			"nama": "Kamiya Group Toko Elektronik 1",
-			"jenis": "elektronik",
-			"owner": "6285932520697",
-			"rak": []
-		},
-		{
-			"kode": "CB4",
-			"perusahaan": "Kamiya Group",
-			"nama": "Kamiya Group Kedai/Warung 2",
-			"jenis": "makanan",
-			"owner": "6285932520697",
-			"rak": []
-		},
-		{
-			"kode": "CB6",
-			"perusahaan": "Kamiya Group",
-			"nama": "Kamiya Group Kedai/Warung 3",
-			"jenis": "makanan",
-			"owner": "6285932520697",
-			"rak": []
-		},
-		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"nama": "TOKO SERBADA",
-			"jenis": "bangunan",
-			"owner": "6288210575589",
-			"rak": []
-		},
-		{
-			"kode": "CB2",
-			"perusahaan": "MUJAER CORP.",
-			"nama": "MUJAER CORP. Toko Elektronik 1",
-			"jenis": "elektronik",
-			"owner": "6288210575589",
-			"rak": []
-		},
-		{
-			"kode": "CB3",
-			"perusahaan": "MUJAER CORP.",
-			"nama": "MUJAER CORP. Kedai/Warung 2",
-			"jenis": "makanan",
-			"owner": "6288210575589",
-			"rak": []
-		},
-		{
-			"kode": "CB5",
-			"perusahaan": "MUJAER CORP.",
-			"nama": "MUJAER CORP. Kedai/Warung 3",
-			"jenis": "makanan",
-			"owner": "6288210575589",
-			"rak": []
-		},
-		{
-			"kode": "TK1",
-			"perusahaan": "DikaSukaTomboy",
-			"nama": "DhikBuild",
-			"jenis": "bangunan",
-			"owner": "628871074057",
-			"rak": []
 		}
 	],
 	"pabrik": [
 		{
 			"kode": "JAWA",
 			"perusahaan": "PT Jawanis Tbk",
-			"owner": "6287864296057",
+			"owner": "w9dc19e6a2e6e",
 			"jenis": "berat"
 		},
 		{
 			"kode": "JAWA",
 			"perusahaan": "PT Jawanis Tbk",
-			"owner": "6287864296057",
+			"owner": "w9dc19e6a2e6e",
 			"jenis": "teknologi"
 		},
 		{
 			"kode": "KMY",
 			"perusahaan": "Kamiya Group",
-			"owner": "6285932520697",
+			"owner": "wcc95a402ed01",
 			"jenis": "teknologi"
 		},
 		{
 			"kode": "KMY",
 			"perusahaan": "Kamiya Group",
-			"owner": "6285932520697",
+			"owner": "wcc95a402ed01",
 			"jenis": "berat"
 		},
 		{
 			"kode": "KMY",
 			"perusahaan": "Kamiya Group",
-			"owner": "6285932520697",
+			"owner": "wcc95a402ed01",
 			"jenis": "berat"
 		},
 		{
 			"kode": "MJR",
 			"perusahaan": "MUJAER CORP.",
-			"owner": "6288210575589",
+			"owner": "w5ccb6284d248",
 			"jenis": "teknologi"
 		},
 		{
 			"kode": "MJR",
 			"perusahaan": "MUJAER CORP.",
-			"owner": "6288210575589",
+			"owner": "w5ccb6284d248",
 			"jenis": "berat"
 		}
 	],
 	"harga": {
-		"TANAH": 82730674,
-		"KONTRAKAN": 14078958,
-		"KOS": 6939139,
-		"RUKO": 46998345,
-		"APARTEMEN": 115034536,
-		"KOSPREM": 310470684,
-		"RUKOPREM": 516370429,
-		"APARTPREM": 1447195323,
-		"KANTOR": 4714842769,
-		"RUMAH": 514050948
+		"TANAH": 83944164,
+		"KONTRAKAN": 14347700,
+		"KOS": 7048040,
+		"RUKO": 47845511,
+		"APARTEMEN": 116578773,
+		"KOSPREM": 314281566,
+		"RUKOPREM": 527741000,
+		"APARTPREM": 1475047263,
+		"KANTOR": 4835875354,
+		"RUMAH": 518926569
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -250,7 +178,7 @@ var KOTA = {
 	},
 	"owners": [
 		{
-			"jid": "6285178521781",
+			"jid": "wae0c4cf08c54",
 			"nama": "Zut",
 			"bot": false,
 			"items": {
@@ -263,10 +191,10 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 7107332040
+			"totalNilai": 7267501702
 		},
 		{
-			"jid": "6288210575589",
+			"jid": "w5ccb6284d248",
 			"nama": "mawas aja",
 			"bot": false,
 			"items": {
@@ -274,19 +202,19 @@ var KOTA = {
 				"APARTPREM": 1,
 				"KOS": 1
 			},
-			"totalNilai": 6168977231
+			"totalNilai": 6317970657
 		},
 		{
-			"jid": "6285932520697",
+			"jid": "wcc95a402ed01",
 			"nama": "Kamiya",
 			"bot": false,
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 4714842769
+			"totalNilai": 4835875354
 		},
 		{
-			"jid": "6285720161856",
+			"jid": "w9f5198c5a27e",
 			"nama": "Kamiya",
 			"bot": false,
 			"items": {
@@ -294,34 +222,34 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 22
 			},
-			"totalNilai": 3998522084
+			"totalNilai": 4050412476
 		},
 		{
-			"jid": "628871456162",
+			"jid": "w542f7bbb551e",
 			"nama": "Kizora",
 			"bot": false,
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 82730674
+			"totalNilai": 83944164
 		},
 		{
-			"jid": "628982005656",
+			"jid": "wc022eddd6004",
 			"nama": "Rad_S",
 			"bot": false,
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 82730674
+			"totalNilai": 83944164
 		},
 		{
-			"jid": "628871074057",
+			"jid": "wdf804cfc56a2",
 			"nama": "DikaSukaTomboy",
 			"bot": false,
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 6939139
+			"totalNilai": 7048040
 		}
 	],
 	"listings": []
