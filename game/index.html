@@ -154,8 +154,44 @@
 		#chatIsi { max-height: 26dvh; }
 		#err { left: 8px; right: 8px; bottom: 66px; }
 	}
+	/* ---- [LANDSCAPE HP 2026-12-14] HP miring (layar pendek): aksiBar SATU baris
+	   scroll samping nempel bawah kayak portrait, bukan kotak gede di tengah.
+	   HUD + gamebar ringkas di pojok, joystick/lompat/zoom kecil. ---- */
+	@media (orientation: landscape) and (max-height: 520px) {
+		#gamebar { top: 6px; left: 6px; transform: none; padding: 4px; gap: 4px; max-width: calc(100vw - 150px); overflow-x: auto; scrollbar-width: none; }
+		#gamebar::-webkit-scrollbar { display: none; }
+		#gamebar .judul { display: none; }
+		#gamebar .gbtn { padding: 5px 9px; font-size: 11.5px; }
+		#hudPemain { top: 44px; left: 6px; transform: none; padding: 5px 9px; font-size: 11px; max-width: min(560px, calc(100vw - 170px)); white-space: normal; text-align: left; }
+		#hudPemain .bars { gap: 6px; margin-top: 3px; justify-content: flex-start; }
+		#hudPemain .bar { font-size: 10px; }
+		#hudPemain .track { width: 26px; }
+		#chipOnline { top: 6px; right: 6px; bottom: auto; padding: 5px 9px; font-size: 11.5px; }
+		#members, #hint { display: none; }
+		#head { top: 44px; left: 6px; max-width: min(380px, calc(100vw - 24px)); padding: 9px 12px; max-height: calc(100dvh - 108px); overflow-y: auto; }
+		#head h1 { font-size: 15px; }
+		#aksiBar { left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); padding: 5px; gap: 5px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: min(640px, calc(100vw - 216px)); scrollbar-width: none; z-index: 13; }
+		#aksiBar::-webkit-scrollbar { display: none; }
+		#aksiBar .gbtn { padding: 6px 9px; font-size: 11.5px; }
+		#aksiBar .gbtn small { display: none; }
+		#joy { left: 14px; bottom: 54px; width: 92px; height: 92px; }
+		#joyKnob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+		#btnLompat { right: 14px; bottom: 54px; width: 58px; height: 58px; font-size: 22px; }
+		.btnZoom { right: 18px; width: 40px; height: 40px; font-size: 19px; }
+		#btnZoomOut { bottom: 120px; }
+		#btnZoomIn { bottom: 166px; }
+		#prompt { bottom: 106px; max-width: calc(100vw - 240px); padding: 8px 13px; font-size: 12.5px; text-align: center; }
+		#toast { top: 88px; max-width: calc(100vw - 240px); font-size: 12.5px; padding: 8px 13px; }
+		#chipMasak { top: 44px; max-width: calc(100vw - 240px); text-align: center; }
+		#aksiPanel, #chatBox { bottom: 54px; max-height: calc(100dvh - 104px); width: min(430px, calc(100vw - 28px)); }
+		#info { bottom: 54px; max-height: calc(100dvh - 104px); overflow-y: auto; }
+		#chatIsi { max-height: 30dvh; }
+		#roombar { bottom: calc(env(safe-area-inset-bottom, 0px) + 54px); flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+		#roombar::-webkit-scrollbar { display: none; }
+		#err { bottom: 58px; }
+	}
 </style>
-  <script type="module" crossorigin src="./assets/index-DDJQUMUO.js"></script>
+  <script type="module" crossorigin src="./assets/index-DU5uJdd_.js"></script>
 </head>
 <body>
 <div id="scene"></div>
