@@ -253,8 +253,37 @@
 	</div>
 </div>
 
-<script src="../data.js"></script>
+<script>document.write('<script src="../data.js?t='+Date.now()+'"><\/script>');</script> <!-- [2026-12-15] cache-buster: bridgeUrl basi = jembatan offline -->
 <script>document.write('<script src="../kota-data.js?t='+Date.now()+'"><\/script>');</script> <!-- [TAHAP1] cache-buster data kota -->
+<script>
+// [2026-12-15] Anti tab basi: tab HP yang direstore dari kemarin bisa pegang gate
+// versi lama tanpa retry -> nyangkut "jembatan offline" selamanya. bfcache restore
+// = reload; berkala cek asset index live, kalau beda dan gate masih tampil = reload sekali.
+window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
+(function () {
+	var assetSaya = null;
+	var scripts = document.getElementsByTagName("script");
+	for (var i = 0; i < scripts.length; i++) {
+		var m = String(scripts[i].src || "").match(/assets\/index-[^"]+\.js/);
+		if (m) assetSaya = m[0];
+	}
+	function cekVersi() {
+		var gate = document.getElementById("gate");
+		if (!gate || gate.style.display === "none") return;
+		fetch("./index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+			var m = t.match(/assets\/index-[^"]+\.js/);
+			if (!m || !assetSaya || m[0] === assetSaya) return;
+			try {
+				if (sessionStorage.getItem("kotaReloadAsset") === m[0]) return;
+				sessionStorage.setItem("kotaReloadAsset", m[0]);
+			} catch (e) {}
+			location.reload();
+		}).catch(function () {});
+	}
+	setInterval(cekVersi, 60000);
+	document.addEventListener("visibilitychange", function () { if (!document.hidden) cekVersi(); });
+})();
+</script>
 <script>
 // [LUNA 2026-12-13] Tunnel localhost.run free ROTASI domain tiap burst habis (~1 mnt).
 // bridgeUrl di data.js yang dimuat sekali pas halaman dibuka cepat basi -> "jembatan
