@@ -103,7 +103,7 @@
 	#btnZoomOut { bottom: 178px; }
 	#btnLompat { position: fixed; right: 26px; bottom: 96px; width: 74px; height: 74px; border-radius: 14px; background: rgba(11,16,26,.55); border: 2px solid var(--line); color: var(--txt); font-size: 26px; display: none; z-index: 7; touch-action: none; font-family: inherit; }
 </style>
-  <script type="module" crossorigin src="./assets/index-5Im5nIP3.js"></script>
+  <script type="module" crossorigin src="./assets/index-BrvTYWtX.js"></script>
 </head>
 <body>
 <div id="scene"></div>
@@ -212,7 +212,7 @@ window.__cekAksesGame = function () {
 		var base = (window.SNAPSHOT && SNAPSHOT.bridgeUrl) ? String(SNAPSHOT.bridgeUrl).replace(/\/+$/, "") : null;
 		if (!base) return tolak("⚠️ Jembatan ke bot lagi offline, akses belum bisa diverifikasi.<br><br>Coba lagi sebentar lagi.", true);
 		msg.textContent = "Memeriksa akses ke bot…";
-		fetch(base + "/api/me", { headers: { "Authorization": "Bearer " + token } }).then(function (r) {
+		fetch(base + "/api/me", { headers: { "X-Pinggy-No-Screen": "1", "Authorization": "Bearer " + token } }).then(function (r) {
 			if (r.status === 401) {
 				try { localStorage.removeItem("bursaDhiksWebToken"); } catch (e) {}
 				return tolak("🔐 Sesi web kedaluwarsa.<br><br>Login ulang: chat bot di WA pake <b>.web</b>, tap link Game dari DM.", false);
