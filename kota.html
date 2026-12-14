@@ -621,7 +621,7 @@ function updatePasar(d) {
 async function streamPasar() {
 	const base = bridgeBaseK(); if (!base) return false;
 	try {
-		const r = await fetch(base + "/api/market-stream");
+		const r = await fetch(base + "/api/market-stream", { headers: { "X-Pinggy-No-Screen": "1" } });
 		if (!r.ok || !r.body) return false;
 		const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
 		while (true) {
@@ -635,7 +635,7 @@ async function streamPasar() {
 }
 async function pollPasar() {
 	const base = bridgeBaseK(); if (!base) return;
-	try { const r = await fetch(base + "/api/market"); if (r.ok) updatePasar(await r.json()); } catch (e) {}
+	try { const r = await fetch(base + "/api/market", { headers: { "X-Pinggy-No-Screen": "1" } }); if (r.ok) updatePasar(await r.json()); } catch (e) {}
 }
 (async () => { let jalan = await streamPasar(); while (!jalan) { await pollPasar(); await new Promise((res) => setTimeout(res, 2000)); jalan = await streamPasar(); } })();
 
