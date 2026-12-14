@@ -537,7 +537,7 @@ function boot(S){
   async function stream(){
     var b = base(); if (!b) return false;
     try {
-      var r = await fetch(b + "/api/market-stream"); if (!r.ok || !r.body) return false;
+      var r = await fetch(b + "/api/market-stream", { headers: { "X-Pinggy-No-Screen": "1" } }); if (!r.ok || !r.body) return false;
       var reader = r.body.getReader(), dec = new TextDecoder(), buf = "";
       while (true) {
         var x = await reader.read(); if (x.done) break;
@@ -550,7 +550,7 @@ function boot(S){
   }
   async function poll(){
     var b = base(); if (!b) return;
-    try { var r = await fetch(b + "/api/market"); if (r.ok) apply(await r.json()); } catch (e) {}
+    try { var r = await fetch(b + "/api/market", { headers: { "X-Pinggy-No-Screen": "1" } }); if (r.ok) apply(await r.json()); } catch (e) {}
   }
   (async function(){ var ok = await stream(); while (!ok) { await poll(); await new Promise(function(res){ setTimeout(res, 2000); }); ok = await stream(); } })();
 })();
