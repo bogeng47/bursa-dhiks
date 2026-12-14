@@ -330,7 +330,7 @@
     var base = bridgeBase();
     if (!base || !WEB.token) return Promise.reject(new Error("offline"));
     opts = opts || {};
-    opts.headers = Object.assign({}, opts.headers || {}, { "Authorization": "Bearer " + WEB.token, "Content-Type": "application/json" });
+    opts.headers = Object.assign({}, opts.headers || {}, { "X-Pinggy-No-Screen": "1", "Authorization": "Bearer " + WEB.token, "Content-Type": "application/json" });
     return fetch(base + path, opts).then(function(r){
       return r.json().catch(function(){ return {}; }).then(function(j){ if (r.status === 401) { throw new Error("401"); } return j; });
     });
@@ -358,7 +358,7 @@
     if (!base || !WEB.token || streamCtl) return;
     var ctl = { mati: false };
     streamCtl = ctl;
-    fetch(base + "/api/stream", { headers: { "Authorization": "Bearer " + WEB.token } }).then(function(r){
+    fetch(base + "/api/stream", { headers: { "X-Pinggy-No-Screen": "1", "Authorization": "Bearer " + WEB.token } }).then(function(r){
       if (r.status === 401) throw new Error("401");
       if (!r.ok || !r.body) throw new Error("stream gagal");
       WEB.streamHidup = true;
