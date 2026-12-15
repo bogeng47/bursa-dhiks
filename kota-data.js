@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797377317085,
+	"updated": 1797377437754,
 	"apiBase": "",
 	"toko": [
 		{
@@ -110,6 +110,12 @@ var KOTA = {
 			"jenis": "berat"
 		},
 		{
+			"kode": "KMY",
+			"perusahaan": "Kamiya Group",
+			"owner": "wcc95a402ed01",
+			"jenis": "berat"
+		},
+		{
 			"kode": "MJR",
 			"perusahaan": "MUJAER CORP.",
 			"owner": "w5ccb6284d248",
@@ -123,16 +129,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 72817431,
-		"KONTRAKAN": 14591031,
-		"KOS": 7071388,
-		"RUKO": 47872275,
-		"APARTEMEN": 117531592,
-		"KOSPREM": 308389261,
-		"RUKOPREM": 547612027,
-		"APARTPREM": 1464643370,
-		"KANTOR": 4981188337,
-		"RUMAH": 487915390
+		"TANAH": 72957985,
+		"KONTRAKAN": 14616289,
+		"KOS": 7073066,
+		"RUKO": 47926354,
+		"APARTEMEN": 117711268,
+		"KOSPREM": 308075519,
+		"RUKOPREM": 548166128,
+		"APARTPREM": 1463904864,
+		"KANTOR": 4985038019,
+		"RUMAH": 488300558
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -160,7 +166,7 @@ var KOTA = {
 				"TANAH": 4,
 				"KOSPREM": 1
 			},
-			"totalNilai": 9063920277
+			"totalNilai": 9068991210
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -176,7 +182,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 7339265676
+			"totalNilai": 7343444373
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -185,7 +191,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 4981188337
+			"totalNilai": 4985038019
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -196,7 +202,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 21
 			},
-			"totalNilai": 3680312751
+			"totalNilai": 3685831481
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -205,7 +211,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 72817431
+			"totalNilai": 72957985
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -214,7 +220,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 72817431
+			"totalNilai": 72957985
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -223,7 +229,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 7071388
+			"totalNilai": 7073066
 		}
 	],
 	"listings": []
