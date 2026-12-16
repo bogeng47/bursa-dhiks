@@ -156,6 +156,45 @@
     .brand-sub{display:none}
   }
 </style>
+
+<style id="kiro-redesign">
+/* Redesign Kiro ronde 2 (hitam-emas) diterapkan sebagai lapisan tampilan saja.
+   Dirapikan anti-slop: flat, tanpa gradient/blur/glow. Fungsi live tidak diubah. */
+:root{
+  --bg:#0a0a0a; --bg2:#0f0f0f; --panel:#111111; --panel-2:#1a1a1a; --panel2:#1a1a1a;
+  --panel-3:#202020; --panel3:#202020; --border:#2a2a2a; --border2:#333333;
+  --border-strong:#333333; --text:#ededed; --muted:#999999; --muted-2:#666666; --muted2:#666666;
+  --amber:#c9a84c; --gold:#c9a84c; --gold2:#e2c27d;
+}
+html,body{background:#0a0a0a}
+*{backdrop-filter:none !important; box-shadow:none !important}
+.topbar,header{background:#000; border-bottom:1px solid #2a2a2a}
+.brand h1,.brand,.logo{letter-spacing:.14em}
+.brand-sub{color:#999}
+a{color:#c9a84c}
+.menu-btn{background:#111; border:1px solid #2a2a2a; color:#ededed; border-radius:6px}
+.menu-btn:hover{border-color:#c9a84c}
+.menu-panel{background:#111; border:1px solid #2a2a2a; border-radius:8px}
+.menu-panel a{color:#ededed}
+.menu-panel a:hover{background:#1a1a1a}
+.menu-panel a.aktif,.aktif{color:#c9a84c}
+.panel,.feat-card,.hero-panel,.chart-box,.prop-card,.card{background:#111; border:1px solid #2a2a2a; border-radius:8px}
+.panel-head,.ph,.chart-head{border-bottom:1px solid #2a2a2a}
+.btn-primary,.btn-gold{background:#c9a84c; color:#000; border:1px solid #c9a84c; border-radius:6px; font-weight:700}
+.btn-primary:hover,.btn-gold:hover{background:#e2c27d; border-color:#e2c27d}
+.btn-secondary,.btn-outline{background:transparent; color:#ededed; border:1px solid #333; border-radius:6px}
+.btn-secondary:hover,.btn-outline:hover{border-color:#c9a84c; color:#c9a84c}
+.hero-h1,.hero-h{letter-spacing:-.01em}
+.hero-badge,.hero-tag{background:#111; border:1px solid #c9a84c; color:#c9a84c; border-radius:999px}
+.accent{color:#c9a84c}
+input,select,textarea{background:#0f0f0f; border:1px solid #2a2a2a; color:#ededed; border-radius:6px}
+input:focus,select:focus,textarea:focus{border-color:#c9a84c; outline:none}
+button{border-radius:6px}
+table th{color:#999; border-bottom:1px solid #2a2a2a}
+table td{border-bottom:1px solid #1a1a1a}
+.foot,footer{background:#000; border-top:1px solid #2a2a2a; color:#999}
+::selection{background:#c9a84c; color:#000}
+</style>
 </head>
 <body>
 
