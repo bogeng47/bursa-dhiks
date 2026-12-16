@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797414244503,
+	"updated": 1797414450205,
 	"apiBase": "",
 	"toko": [
 		{
