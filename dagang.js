@@ -162,7 +162,7 @@
     bind();
   }
   function num(id) { var el = document.getElementById(id); return el ? Number(String(el.value).replace(/\./g, "").replace(",", ".")) || 0 : 0; }
-  function mintaKonfirmasi(payload, teks) { state.konfirmasi = { payload: payload, teks: teks }; state.pesan = ""; render(); }
+  function mintaKonfirmasi(payload, teks) { payload.clientId = "dg" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); state.konfirmasi = { payload: payload, teks: teks }; state.pesan = ""; render(); }
   function eksekusi() {
     if (!state.konfirmasi || state.sibuk) return;
     state.sibuk = true; render();
