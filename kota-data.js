@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797410687213,
+	"updated": 1797410747377,
 	"apiBase": "",
 	"toko": [
 		{
@@ -162,19 +162,25 @@ var KOTA = {
 			"perusahaan": "MUJAER CORP.",
 			"owner": "w5ccb6284d248",
 			"jenis": "berat"
+		},
+		{
+			"kode": "MAYO",
+			"perusahaan": "Mayora",
+			"owner": "wdf804cfc56a2",
+			"jenis": "makanan"
 		}
 	],
 	"harga": {
-		"TANAH": 91707010,
-		"KONTRAKAN": 17617250,
-		"KOS": 8521501,
-		"RUKO": 60329061,
-		"APARTEMEN": 146360567,
-		"KOSPREM": 382781367,
-		"RUKOPREM": 687359164,
-		"APARTPREM": 1773928848,
-		"KANTOR": 6243592370,
-		"RUMAH": 585061965
+		"TANAH": 91768614,
+		"KONTRAKAN": 17642497,
+		"KOS": 8522719,
+		"RUKO": 60347565,
+		"APARTEMEN": 146472553,
+		"KOSPREM": 382694120,
+		"RUKOPREM": 688404909,
+		"APARTPREM": 1774686252,
+		"KANTOR": 6244569254,
+		"RUMAH": 585515559
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -202,7 +208,7 @@ var KOTA = {
 				"TANAH": 4,
 				"KOSPREM": 1
 			},
-			"totalNilai": 12992126033
+			"totalNilai": 12997184639
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -218,7 +224,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 9110532592
+			"totalNilai": 9113062241
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -227,7 +233,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 6243592370
+			"totalNilai": 6244569254
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -238,7 +244,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 21
 			},
-			"totalNilai": 4559576810
+			"totalNilai": 4562897542
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -247,7 +253,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 91707010
+			"totalNilai": 91768614
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -256,7 +262,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 91707010
+			"totalNilai": 91768614
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -265,7 +271,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 8521501
+			"totalNilai": 8522719
 		}
 	],
 	"listings": []
