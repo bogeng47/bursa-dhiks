@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797501444211,
+	"updated": 1797501503858,
 	"apiBase": "",
 	"toko": [
 		{
@@ -186,16 +186,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 80170974,
-		"KONTRAKAN": 16258495,
-		"KOS": 7974931,
-		"RUKO": 54668009,
-		"APARTEMEN": 135314842,
-		"KOSPREM": 354672321,
-		"RUKOPREM": 616484663,
-		"APARTPREM": 1633725555,
-		"KANTOR": 5526878986,
-		"RUMAH": 537221368
+		"TANAH": 80090301,
+		"KONTRAKAN": 16261432,
+		"KOS": 7975538,
+		"RUKO": 54652270,
+		"APARTEMEN": 135449616,
+		"KOSPREM": 354277831,
+		"RUKOPREM": 616990465,
+		"APARTPREM": 1633701103,
+		"KANTOR": 5527660722,
+		"RUMAH": 538131323
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -222,9 +222,9 @@ var KOTA = {
 				"RUKOPREM": 1,
 				"KOSPREM": 1,
 				"APARTEMEN": 5,
-				"TANAH": 11
+				"TANAH": 12
 			},
-			"totalNilai": 12943581039
+			"totalNilai": 13027032423
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -240,7 +240,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 8152555108
+			"totalNilai": 8154102907
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -249,7 +249,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 5526878986
+			"totalNilai": 5527660722
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -259,7 +259,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 20
 			},
-			"totalNilai": 3780739576
+			"totalNilai": 3785254966
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -268,7 +268,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 80170974
+			"totalNilai": 80090301
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -277,7 +277,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 80170974
+			"totalNilai": 80090301
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -286,17 +286,10 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 7974931
+			"totalNilai": 7975538
 		}
 	],
-	"listings": [
-		{
-			"id": "V5JD",
-			"kode": "TANAH",
-			"harga": 10000,
-			"penjual": "Kamiya"
-		}
-	],
+	"listings": [],
 	"proyek": [
 		{
 			"id": 1797375182857,
