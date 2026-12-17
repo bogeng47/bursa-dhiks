@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797501083859,
+	"updated": 1797501144073,
 	"apiBase": "",
 	"toko": [
 		{
@@ -186,16 +186,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 80304318,
-		"KONTRAKAN": 16224842,
-		"KOS": 7942629,
-		"RUKO": 54469272,
-		"APARTEMEN": 134878095,
-		"KOSPREM": 353303526,
-		"RUKOPREM": 613431343,
-		"APARTPREM": 1635672892,
-		"KANTOR": 5510141775,
-		"RUMAH": 535286146
+		"TANAH": 80295053,
+		"KONTRAKAN": 16216862,
+		"KOS": 7959632,
+		"RUKO": 54526731,
+		"APARTEMEN": 134927069,
+		"KOSPREM": 353682476,
+		"RUKOPREM": 614108385,
+		"APARTPREM": 1636049864,
+		"KANTOR": 5515670106,
+		"RUMAH": 535435670
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -220,10 +220,10 @@ var KOTA = {
 				"KOS": 1,
 				"RUMAH": 3,
 				"RUKOPREM": 1,
-				"TANAH": 5,
-				"KOSPREM": 1
+				"KOSPREM": 1,
+				"APARTEMEN": 5
 			},
-			"totalNilai": 11763545085
+			"totalNilai": 12044462682
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 8135528605
+			"totalNilai": 8141671093
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -248,7 +248,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 5510141775
+			"totalNilai": 5515670106
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -256,10 +256,10 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"RUMAH": 2,
-				"APARTEMEN": 12,
-				"TANAH": 20
+				"APARTEMEN": 20,
+				"TANAH": 12
 			},
-			"totalNilai": 4295195792
+			"totalNilai": 4732953356
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -268,7 +268,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 80304318
+			"totalNilai": 80295053
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -277,7 +277,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 80304318
+			"totalNilai": 80295053
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -286,7 +286,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 7942629
+			"totalNilai": 7959632
 		}
 	],
 	"listings": [],
