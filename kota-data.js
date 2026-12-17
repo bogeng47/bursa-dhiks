@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797480611004,
+	"updated": 1797481452106,
 	"apiBase": "",
 	"toko": [
 		{
@@ -141,16 +141,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 100584279,
-		"KONTRAKAN": 20173764,
-		"KOS": 9972246,
-		"RUKO": 69991604,
-		"APARTEMEN": 171395578,
-		"KOSPREM": 443753645,
-		"RUKOPREM": 755261168,
-		"APARTPREM": 2048859299,
-		"KANTOR": 7032379294,
-		"RUMAH": 667420734
+		"TANAH": 100967846,
+		"KONTRAKAN": 20315436,
+		"KOS": 10027908,
+		"RUKO": 70445636,
+		"APARTEMEN": 172343447,
+		"KOSPREM": 447181334,
+		"RUKOPREM": 761168193,
+		"APARTPREM": 2053342179,
+		"KANTOR": 7064538745,
+		"RUMAH": 672771217
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -178,7 +178,7 @@ var KOTA = {
 				"TANAH": 4,
 				"KOSPREM": 1
 			},
-			"totalNilai": 14743684269
+			"totalNilai": 14811785573
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -194,7 +194,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 10321945356
+			"totalNilai": 10366688106
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -203,7 +203,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 7032379294
+			"totalNilai": 7064538745
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -214,7 +214,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 21
 			},
-			"totalNilai": 5161067107
+			"totalNilai": 5189301670
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -223,7 +223,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 100584279
+			"totalNilai": 100967846
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -232,7 +232,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 100584279
+			"totalNilai": 100967846
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -241,7 +241,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 9972246
+			"totalNilai": 10027908
 		}
 	],
 	"listings": [],
@@ -265,7 +265,7 @@ var KOTA = {
 			"jenis": "berat",
 			"mulai": 1797250754835,
 			"selesai": 1797509954835,
-			"persen": 88
+			"persen": 89
 		}
 	],
 	"proyekKota": {
