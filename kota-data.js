@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797516925451,
+	"updated": 1797517285872,
 	"apiBase": "",
 	"toko": [
 		{
@@ -38,18 +38,6 @@ var KOTA = {
 					"nama": "Tisu",
 					"harga": 4500,
 					"stok": 80
-				},
-				{
-					"id": "semen",
-					"nama": "Semen 40kg",
-					"harga": 75000,
-					"stok": 60
-				},
-				{
-					"id": "bata",
-					"nama": "Bata Merah (100)",
-					"harga": 97500,
-					"stok": 60
 				},
 				{
 					"id": "besi",
@@ -104,21 +92,6 @@ var KOTA = {
 					"nama": "Headset Kabel",
 					"harga": 18000,
 					"stok": 100
-				}
-			]
-		},
-		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"nama": "TOKO SERBADA",
-			"jenis": "bangunan",
-			"owner": "w5ccb6284d248",
-			"rak": [
-				{
-					"id": "semen",
-					"nama": "Semen 40kg",
-					"harga": 10000,
-					"stok": 10
 				}
 			]
 		}
@@ -195,19 +168,31 @@ var KOTA = {
 			"perusahaan": "KMY Entertainment",
 			"owner": "w9f5198c5a27e",
 			"jenis": "berat"
+		},
+		{
+			"kode": "MND",
+			"perusahaan": "KMY Entertainment",
+			"owner": "w9f5198c5a27e",
+			"jenis": "berat"
+		},
+		{
+			"kode": "MND",
+			"perusahaan": "KMY Entertainment",
+			"owner": "w9f5198c5a27e",
+			"jenis": "berat"
 		}
 	],
 	"harga": {
-		"TANAH": 89084136,
-		"KONTRAKAN": 17613717,
-		"KOS": 8760324,
-		"RUKO": 59886256,
-		"APARTEMEN": 150823538,
-		"KOSPREM": 377072839,
-		"RUKOPREM": 693545940,
-		"APARTPREM": 1781854696,
-		"KANTOR": 6115438157,
-		"RUMAH": 588956486
+		"TANAH": 89371615,
+		"KONTRAKAN": 17668915,
+		"KOS": 8779416,
+		"RUKO": 59989597,
+		"APARTEMEN": 151267950,
+		"KOSPREM": 377793879,
+		"RUKOPREM": 694852677,
+		"APARTPREM": 1783656086,
+		"KANTOR": 6139517456,
+		"RUMAH": 589295551
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -236,7 +221,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 14348523432
+			"totalNilai": 14384941383
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -252,7 +237,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 8990585582
+			"totalNilai": 9018289816
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -261,7 +246,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 6115438157
+			"totalNilai": 6139517456
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -271,7 +256,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 20
 			},
-			"totalNilai": 4194383732
+			"totalNilai": 4203950102
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -280,7 +265,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 89084136
+			"totalNilai": 89371615
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -289,7 +274,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 89084136
+			"totalNilai": 89371615
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -298,7 +283,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 8760324
+			"totalNilai": 8779416
 		}
 	],
 	"listings": [],
