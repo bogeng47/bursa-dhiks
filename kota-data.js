@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797508284648,
+	"updated": 1797509964829,
 	"apiBase": "",
 	"toko": [
 		{
@@ -186,16 +186,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 84598534,
-		"KONTRAKAN": 16762649,
-		"KOS": 8327942,
-		"RUKO": 56817919,
-		"APARTEMEN": 142391493,
-		"KOSPREM": 364719469,
-		"RUKOPREM": 653264639,
-		"APARTPREM": 1706344214,
-		"KANTOR": 5773203014,
-		"RUMAH": 559468449
+		"TANAH": 85389583,
+		"KONTRAKAN": 16803951,
+		"KOS": 8419771,
+		"RUKO": 57061771,
+		"APARTEMEN": 143474532,
+		"KOSPREM": 366073367,
+		"RUKOPREM": 665397197,
+		"APARTPREM": 1727433834,
+		"KANTOR": 5847844100,
+		"RUMAH": 564481771
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -224,7 +224,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 13617748712
+			"totalNilai": 13778095072
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -240,7 +240,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 8517111282
+			"totalNilai": 8621688479
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -249,7 +249,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 5773203014
+			"totalNilai": 5847844100
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -259,7 +259,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 20
 			},
-			"totalNilai": 3966766758
+			"totalNilai": 3998454182
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -268,7 +268,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84598534
+			"totalNilai": 85389583
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -277,7 +277,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 84598534
+			"totalNilai": 85389583
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -286,7 +286,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 8327942
+			"totalNilai": 8419771
 		}
 	],
 	"listings": [],
@@ -302,17 +302,7 @@ var KOTA = {
 			"persen": 77
 		}
 	],
-	"proyekPabrik": [
-		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"owner": "w5ccb6284d248",
-			"jenis": "berat",
-			"mulai": 1797250754835,
-			"selesai": 1797509954835,
-			"persen": 99
-		}
-	],
+	"proyekPabrik": [],
 	"proyekKota": {
 		"nama": "Renovasi Alun-Alun Kota",
 		"persen": 0,
