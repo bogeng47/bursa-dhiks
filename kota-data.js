@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797501203970,
+	"updated": 1797501265743,
 	"apiBase": "",
 	"toko": [
 		{
@@ -186,16 +186,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 80344500,
-		"KONTRAKAN": 16232831,
-		"KOS": 7956698,
-		"RUKO": 54510324,
-		"APARTEMEN": 134994966,
-		"KOSPREM": 354165980,
-		"RUKOPREM": 614434450,
-		"APARTPREM": 1633719616,
-		"KANTOR": 5516976993,
-		"RUMAH": 535223058
+		"TANAH": 80311440,
+		"KONTRAKAN": 16230437,
+		"KOS": 7962820,
+		"RUKO": 54583060,
+		"APARTEMEN": 135191122,
+		"KOSPREM": 354234877,
+		"RUKOPREM": 614196554,
+		"APARTPREM": 1634300829,
+		"KANTOR": 5518413148,
+		"RUMAH": 536047980
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -224,7 +224,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 1
 			},
-			"totalNilai": 12121961857
+			"totalNilai": 12127820047
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -240,7 +240,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 8140647986
+			"totalNilai": 8143663716
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -249,7 +249,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 5516976993
+			"totalNilai": 5518413148
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -258,9 +258,9 @@ var KOTA = {
 			"items": {
 				"RUMAH": 2,
 				"APARTEMEN": 20,
-				"TANAH": 11
+				"TANAH": 8
 			},
-			"totalNilai": 4654134936
+			"totalNilai": 4418409920
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -269,7 +269,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 80344500
+			"totalNilai": 80311440
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -278,7 +278,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 80344500
+			"totalNilai": 80311440
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -287,10 +287,29 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 7956698
+			"totalNilai": 7962820
 		}
 	],
-	"listings": [],
+	"listings": [
+		{
+			"id": "UVG4",
+			"kode": "TANAH",
+			"harga": 10000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "AZB5",
+			"kode": "TANAH",
+			"harga": 10000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "A7GF",
+			"kode": "TANAH",
+			"harga": 10000,
+			"penjual": "Kamiya"
+		}
+	],
 	"proyek": [
 		{
 			"id": 1797375182857,
