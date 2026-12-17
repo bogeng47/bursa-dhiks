@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797498130790,
+	"updated": 1797499451505,
 	"apiBase": "",
 	"toko": [
 		{
@@ -106,6 +106,21 @@ var KOTA = {
 					"stok": 100
 				}
 			]
+		},
+		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"nama": "TOKO SERBADA",
+			"jenis": "bangunan",
+			"owner": "w5ccb6284d248",
+			"rak": [
+				{
+					"id": "semen",
+					"nama": "Semen 40kg",
+					"harga": 10000,
+					"stok": 10
+				}
+			]
 		}
 	],
 	"pabrik": [
@@ -171,16 +186,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 45534116,
-		"KONTRAKAN": 9156378,
-		"KOS": 4555568,
-		"RUKO": 30359022,
-		"APARTEMEN": 75988235,
-		"KOSPREM": 198059675,
-		"RUKOPREM": 350583691,
-		"APARTPREM": 957928483,
-		"KANTOR": 3075402405,
-		"RUMAH": 304301867
+		"TANAH": 76435084,
+		"KONTRAKAN": 15577384,
+		"KOS": 7581993,
+		"RUKO": 52063340,
+		"APARTEMEN": 128616079,
+		"KOSPREM": 335928183,
+		"RUKOPREM": 586163623,
+		"APARTPREM": 1569200714,
+		"KANTOR": 5214915958,
+		"RUMAH": 512170800
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -208,7 +223,7 @@ var KOTA = {
 				"TANAH": 5,
 				"KOSPREM": 1
 			},
-			"totalNilai": 6685034486
+			"totalNilai": 11201679005
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -224,7 +239,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 4594294306
+			"totalNilai": 7729431520
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -233,7 +248,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 3075402405
+			"totalNilai": 5214915958
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -244,7 +259,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 21
 			},
-			"totalNilai": 2324702520
+			"totalNilai": 3915639154
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -253,7 +268,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 45534116
+			"totalNilai": 76435084
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -262,7 +277,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 45534116
+			"totalNilai": 76435084
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -271,7 +286,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 4555568
+			"totalNilai": 7581993
 		}
 	],
 	"listings": [],
