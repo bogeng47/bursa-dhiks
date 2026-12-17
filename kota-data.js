@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797517285872,
+	"updated": 1797517345630,
 	"apiBase": "",
 	"toko": [
 		{
@@ -180,19 +180,25 @@ var KOTA = {
 			"perusahaan": "KMY Entertainment",
 			"owner": "w9f5198c5a27e",
 			"jenis": "berat"
+		},
+		{
+			"kode": "MND",
+			"perusahaan": "KMY Entertainment",
+			"owner": "w9f5198c5a27e",
+			"jenis": "berat"
 		}
 	],
 	"harga": {
-		"TANAH": 89371615,
-		"KONTRAKAN": 17668915,
-		"KOS": 8779416,
-		"RUKO": 59989597,
-		"APARTEMEN": 151267950,
-		"KOSPREM": 377793879,
-		"RUKOPREM": 694852677,
-		"APARTPREM": 1783656086,
-		"KANTOR": 6139517456,
-		"RUMAH": 589295551
+		"TANAH": 89392444,
+		"KONTRAKAN": 17678932,
+		"KOS": 8790952,
+		"RUKO": 59978660,
+		"APARTEMEN": 151259711,
+		"KOSPREM": 377248984,
+		"RUKOPREM": 694619457,
+		"APARTPREM": 1786274608,
+		"KANTOR": 6142008090,
+		"RUMAH": 589700634
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -221,7 +227,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 14384941383
+			"totalNilai": 14393326484
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -237,7 +243,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 9018289816
+			"totalNilai": 9023868919
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -246,7 +252,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 6139517456
+			"totalNilai": 6142008090
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -256,7 +262,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 20
 			},
-			"totalNilai": 4203950102
+			"totalNilai": 4204595488
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -265,7 +271,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 89371615
+			"totalNilai": 89392444
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -274,7 +280,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 89371615
+			"totalNilai": 89392444
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -283,7 +289,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 8779416
+			"totalNilai": 8790952
 		}
 	],
 	"listings": [],
