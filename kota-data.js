@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797546283541,
+	"updated": 1797562725806,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,26 +201,26 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 94613876,
-		"KONTRAKAN": 18945789,
-		"KOS": 9270680,
-		"RUKO": 64526803,
-		"APARTEMEN": 160285376,
-		"KOSPREM": 397065574,
-		"RUKOPREM": 721830681,
-		"APARTPREM": 1886534178,
-		"KANTOR": 6534208495,
-		"RUMAH": 630587043
+		"TANAH": 2717639,
+		"KONTRAKAN": 530435,
+		"KOS": 259838,
+		"RUKO": 1909920,
+		"APARTEMEN": 4604874,
+		"KOSPREM": 11375796,
+		"RUKOPREM": 21204886,
+		"APARTPREM": 58260913,
+		"KANTOR": 193829843,
+		"RUMAH": 19610360
 	},
 	"penghuni": {
 		"TANAH": 0,
-		"KONTRAKAN": 3,
-		"KOS": 2,
-		"RUKO": 3,
-		"APARTEMEN": 10,
+		"KONTRAKAN": 4,
+		"KOS": 3,
+		"RUKO": 4,
+		"APARTEMEN": 9,
 		"KOSPREM": 12,
 		"RUKOPREM": 4,
-		"APARTPREM": 9,
+		"APARTPREM": 10,
 		"KANTOR": 0,
 		"RUMAH": 1
 	},
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 15263998307
+			"totalNilai": 457659307
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -255,7 +255,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 9588199992
+			"totalNilai": 287159100
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -264,7 +264,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 6534208495
+			"totalNilai": 193829843
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -274,7 +274,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 20
 			},
-			"totalNilai": 4466881606
+			"totalNilai": 131318200
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -283,7 +283,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 94613876
+			"totalNilai": 2717639
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -292,7 +292,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 94613876
+			"totalNilai": 2717639
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -301,7 +301,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 9270680
+			"totalNilai": 259838
 		}
 	],
 	"listings": [],
