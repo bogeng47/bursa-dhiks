@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797562785383,
+	"updated": 1797580963457,
 	"apiBase": "",
 	"toko": [
 		{
@@ -43,13 +43,13 @@ var KOTA = {
 					"id": "semen",
 					"nama": "Semen 40kg",
 					"harga": 75000,
-					"stok": 80
+					"stok": 100
 				},
 				{
 					"id": "bata",
 					"nama": "Bata Merah (100)",
 					"harga": 97500,
-					"stok": 80
+					"stok": 100
 				},
 				{
 					"id": "besi",
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 2666773,
-		"KONTRAKAN": 519706,
-		"KOS": 253433,
-		"RUKO": 1880202,
-		"APARTEMEN": 4503190,
-		"KOSPREM": 11133251,
-		"RUKOPREM": 20775721,
-		"APARTPREM": 57387146,
-		"KANTOR": 189119390,
-		"RUMAH": 19161867
+		"TANAH": 6372,
+		"KONTRAKAN": 1283,
+		"KOS": 1000,
+		"RUKO": 4806,
+		"APARTEMEN": 11645,
+		"KOSPREM": 27852,
+		"RUKOPREM": 53098,
+		"APARTPREM": 141701,
+		"KANTOR": 432361,
+		"RUMAH": 49429
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 448058914
+			"totalNilai": 1080689
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -255,7 +255,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 280825253
+			"totalNilai": 661341
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -265,7 +265,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 242454850
+			"totalNilai": 559801
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -275,7 +275,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 20
 			},
-			"totalNilai": 128387534
+			"totalNilai": 331758
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -284,7 +284,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 2666773
+			"totalNilai": 6372
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -293,7 +293,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 2666773
+			"totalNilai": 6372
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -302,7 +302,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 253433
+			"totalNilai": 1000
 		}
 	],
 	"listings": [],
