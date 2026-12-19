@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797642969674,
+	"updated": 1797643329784,
 	"apiBase": "",
 	"toko": [
 		{
@@ -177,16 +177,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 5324,
+		"TANAH": 5351,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
-		"RUKO": 3652,
-		"APARTEMEN": 9783,
-		"KOSPREM": 20701,
-		"RUKOPREM": 42000,
-		"APARTPREM": 108466,
-		"KANTOR": 305539,
-		"RUMAH": 37116
+		"RUKO": 3686,
+		"APARTEMEN": 9790,
+		"KOSPREM": 20730,
+		"RUKOPREM": 42010,
+		"APARTPREM": 108610,
+		"KANTOR": 306190,
+		"RUMAH": 37256
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -207,7 +207,7 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"KANTOR": 1,
-				"APARTPREM": 3,
+				"APARTPREM": 4,
 				"KOS": 1,
 				"RUMAH": 3,
 				"RUKOPREM": 1,
@@ -215,7 +215,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 1121175
+			"totalNilai": 1232712
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -231,7 +231,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 483067
+			"totalNilai": 484124
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -241,7 +241,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 412019
+			"totalNilai": 413210
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -252,7 +252,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 376372
+			"totalNilai": 377332
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -261,7 +261,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5324
+			"totalNilai": 5351
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -270,7 +270,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5324
+			"totalNilai": 5351
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -284,16 +284,6 @@ var KOTA = {
 	],
 	"listings": [],
 	"proyek": [
-		{
-			"id": 1797640154006,
-			"pemilik": "w5ccb6284d248",
-			"nama": "mawas aja",
-			"kode": "APARTPREM",
-			"mulai": 1797640154006,
-			"butuhJam": 48,
-			"progres": 42,
-			"persen": 89
-		},
 		{
 			"id": 1797640547887,
 			"pemilik": "w5ccb6284d248",
