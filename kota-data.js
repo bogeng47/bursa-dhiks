@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797688283402,
+	"updated": 1797688342355,
 	"apiBase": "",
 	"toko": [
 		{
@@ -43,12 +43,6 @@ var KOTA = {
 					"id": "semen",
 					"nama": "Semen 40kg",
 					"harga": 75000,
-					"stok": 80
-				},
-				{
-					"id": "bata",
-					"nama": "Bata Merah (100)",
-					"harga": 97500,
 					"stok": 80
 				},
 				{
@@ -207,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 7078,
+		"TANAH": 7081,
 		"KONTRAKAN": 1495,
 		"KOS": 1098,
 		"RUKO": 4712,
-		"APARTEMEN": 12850,
-		"KOSPREM": 27531,
-		"RUKOPREM": 56257,
-		"APARTPREM": 144120,
-		"KANTOR": 412556,
-		"RUMAH": 50295
+		"APARTEMEN": 12839,
+		"KOSPREM": 27535,
+		"RUKOPREM": 56286,
+		"APARTPREM": 144189,
+		"KANTOR": 412411,
+		"RUMAH": 50297
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -245,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 2219437
+			"totalNilai": 2219978
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -261,7 +255,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 648360
+			"totalNilai": 648284
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -269,9 +263,9 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"KANTOR": 1,
-				"TANAH": 17
+				"TANAH": 15
 			},
-			"totalNilai": 532882
+			"totalNilai": 518626
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -282,7 +276,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 499150
+			"totalNilai": 498994
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -291,7 +285,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7078
+			"totalNilai": 7081
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -300,7 +294,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7078
+			"totalNilai": 7081
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -350,6 +344,26 @@ var KOTA = {
 			"nama": "Kamiya",
 			"kode": "APARTPREM",
 			"mulai": 1797688228607,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797688262506,
+			"pemilik": "wcc95a402ed01",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797688262506,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797688285116,
+			"pemilik": "wcc95a402ed01",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797688285116,
 			"butuhJam": 48,
 			"progres": 0,
 			"persen": 0
