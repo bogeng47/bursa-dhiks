@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797670165284,
+	"updated": 1797670224263,
 	"apiBase": "",
 	"toko": [
 		{
@@ -177,16 +177,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 6388,
+		"TANAH": 6384,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
 		"RUKO": 4135,
-		"APARTEMEN": 11369,
-		"KOSPREM": 24667,
-		"RUKOPREM": 49098,
-		"APARTPREM": 125244,
-		"KANTOR": 367374,
-		"RUMAH": 45397
+		"APARTEMEN": 11374,
+		"KOSPREM": 24671,
+		"RUKOPREM": 49133,
+		"APARTPREM": 125493,
+		"KANTOR": 367648,
+		"RUMAH": 45475
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -207,7 +207,7 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"KANTOR": 1,
-				"APARTPREM": 7,
+				"APARTPREM": 8,
 				"KOS": 1,
 				"RUMAH": 3,
 				"RUKOPREM": 1,
@@ -215,7 +215,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 1831357
+			"totalNilai": 1958965
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -231,7 +231,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 575222
+			"totalNilai": 575816
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -241,7 +241,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 495134
+			"totalNilai": 495328
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -252,7 +252,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 445934
+			"totalNilai": 446110
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -261,7 +261,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 6388
+			"totalNilai": 6384
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -270,7 +270,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 6388
+			"totalNilai": 6384
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -284,16 +284,6 @@ var KOTA = {
 	],
 	"listings": [],
 	"proyek": [
-		{
-			"id": 1797640755091,
-			"pemilik": "w5ccb6284d248",
-			"nama": "mawas aja",
-			"kode": "APARTPREM",
-			"mulai": 1797640755091,
-			"butuhJam": 48,
-			"progres": 0,
-			"persen": 17
-		},
 		{
 			"id": 1797640756882,
 			"pemilik": "w5ccb6284d248",
