@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797580963457,
+	"updated": 1797639189043,
 	"apiBase": "",
 	"toko": [
 		{
@@ -164,6 +164,12 @@ var KOTA = {
 			"jenis": "berat"
 		},
 		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"owner": "w5ccb6284d248",
+			"jenis": "berat"
+		},
+		{
 			"kode": "MAYO",
 			"perusahaan": "Mayora",
 			"owner": "wdf804cfc56a2",
@@ -201,28 +207,28 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 6372,
-		"KONTRAKAN": 1283,
-		"KOS": 1000,
-		"RUKO": 4806,
-		"APARTEMEN": 11645,
-		"KOSPREM": 27852,
-		"RUKOPREM": 53098,
-		"APARTPREM": 141701,
-		"KANTOR": 432361,
-		"RUMAH": 49429
+		"TANAH": 5251,
+		"KONTRAKAN": 1465,
+		"KOS": 1074,
+		"RUKO": 3618,
+		"APARTEMEN": 9559,
+		"KOSPREM": 20399,
+		"RUKOPREM": 41057,
+		"APARTPREM": 106390,
+		"KANTOR": 298399,
+		"RUMAH": 36533
 	},
 	"penghuni": {
 		"TANAH": 0,
-		"KONTRAKAN": 4,
-		"KOS": 3,
+		"KONTRAKAN": 5,
+		"KOS": 2,
 		"RUKO": 4,
 		"APARTEMEN": 9,
-		"KOSPREM": 12,
-		"RUKOPREM": 4,
-		"APARTPREM": 10,
+		"KOSPREM": 11,
+		"RUKOPREM": 5,
+		"APARTPREM": 9,
 		"KANTOR": 0,
-		"RUMAH": 1
+		"RUMAH": 2
 	},
 	"owners": [
 		{
@@ -239,7 +245,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 1080689
+			"totalNilai": 794115
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -255,7 +261,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 661341
+			"totalNilai": 472791
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -265,7 +271,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 559801
+			"totalNilai": 403419
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -275,7 +281,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 20
 			},
-			"totalNilai": 331758
+			"totalNilai": 264246
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -284,7 +290,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 6372
+			"totalNilai": 5251
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -293,7 +299,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 6372
+			"totalNilai": 5251
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -302,7 +308,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 1000
+			"totalNilai": 1074
 		}
 	],
 	"listings": [],
