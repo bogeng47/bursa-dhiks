@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797710778311,
+	"updated": 1797713662602,
 	"apiBase": "",
 	"toko": [
 		{
@@ -293,7 +293,7 @@ var KOTA = {
 			"mulai": 1797688225533,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 13
+			"persen": 14
 		},
 		{
 			"id": 1797688228607,
@@ -303,7 +303,7 @@ var KOTA = {
 			"mulai": 1797688228607,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 13
+			"persen": 14
 		},
 		{
 			"id": 1797688262506,
@@ -313,7 +313,7 @@ var KOTA = {
 			"mulai": 1797688262506,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 13
+			"persen": 14
 		},
 		{
 			"id": 1797688285116,
@@ -323,7 +323,7 @@ var KOTA = {
 			"mulai": 1797688285116,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 13
+			"persen": 14
 		}
 	],
 	"proyekPabrik": [
@@ -334,7 +334,7 @@ var KOTA = {
 			"jenis": "berat",
 			"mulai": 1797640361804,
 			"selesai": 1797899561804,
-			"persen": 27
+			"persen": 28
 		}
 	],
 	"proyekKota": {
