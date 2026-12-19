@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797640209274,
+	"updated": 1797640449035,
 	"apiBase": "",
 	"toko": [
 		{
@@ -189,16 +189,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 5276,
+		"TANAH": 5292,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
-		"RUKO": 3616,
-		"APARTEMEN": 9653,
-		"KOSPREM": 20486,
-		"RUKOPREM": 41455,
-		"APARTPREM": 107535,
-		"KANTOR": 299429,
-		"RUMAH": 36578
+		"RUKO": 3630,
+		"APARTEMEN": 9663,
+		"KOSPREM": 20534,
+		"RUKOPREM": 41562,
+		"APARTPREM": 107883,
+		"KANTOR": 299979,
+		"RUMAH": 36678
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -227,7 +227,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 54
 			},
-			"totalNilai": 1127952
+			"totalNilai": 1130915
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -243,7 +243,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 475178
+			"totalNilai": 476248
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -253,7 +253,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 404949
+			"totalNilai": 405819
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -264,7 +264,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 371736
+			"totalNilai": 372456
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -273,7 +273,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5276
+			"totalNilai": 5292
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -282,7 +282,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5276
+			"totalNilai": 5292
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -303,11 +303,21 @@ var KOTA = {
 			"kode": "APARTPREM",
 			"mulai": 1797640154006,
 			"butuhJam": 48,
-			"progres": 0,
+			"progres": 42,
+			"persen": 87
+		}
+	],
+	"proyekPabrik": [
+		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"owner": "w5ccb6284d248",
+			"jenis": "berat",
+			"mulai": 1797640361804,
+			"selesai": 1797899561804,
 			"persen": 0
 		}
 	],
-	"proyekPabrik": [],
 	"proyekKota": {
 		"nama": "Renovasi Alun-Alun Kota",
 		"persen": 0,
