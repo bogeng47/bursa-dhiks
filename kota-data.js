@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797693504913,
+	"updated": 1797693564919,
 	"apiBase": "",
 	"toko": [
 		{
@@ -37,30 +37,6 @@ var KOTA = {
 					"id": "tisu",
 					"nama": "Tisu",
 					"harga": 4500,
-					"stok": 80
-				},
-				{
-					"id": "semen",
-					"nama": "Semen 40kg",
-					"harga": 75000,
-					"stok": 80
-				},
-				{
-					"id": "besi",
-					"nama": "Besi Beton",
-					"harga": 127500,
-					"stok": 80
-				},
-				{
-					"id": "kayu",
-					"nama": "Kayu Balok",
-					"harga": 82500,
-					"stok": 80
-				},
-				{
-					"id": "pasir",
-					"nama": "Pasir Bangunan",
-					"harga": 60000,
 					"stok": 80
 				},
 				{
@@ -201,16 +177,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 7130,
+		"TANAH": 7131,
 		"KONTRAKAN": 1495,
 		"KOS": 1098,
-		"RUKO": 4725,
-		"APARTEMEN": 12926,
-		"KOSPREM": 27837,
-		"RUKOPREM": 56907,
-		"APARTPREM": 144677,
-		"KANTOR": 418051,
-		"RUMAH": 50475
+		"RUKO": 4730,
+		"APARTEMEN": 12927,
+		"KOSPREM": 27851,
+		"RUKOPREM": 56928,
+		"APARTPREM": 144465,
+		"KANTOR": 418299,
+		"RUMAH": 50495
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +215,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 2378541
+			"totalNilai": 2377031
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -250,7 +226,7 @@ var KOTA = {
 				"TANAH": 15,
 				"APARTPREM": 1
 			},
-			"totalNilai": 669678
+			"totalNilai": 669729
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -266,7 +242,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 654837
+			"totalNilai": 654902
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -277,7 +253,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 502070
+			"totalNilai": 502150
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -286,7 +262,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7130
+			"totalNilai": 7131
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -295,7 +271,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7130
+			"totalNilai": 7131
 		},
 		{
 			"jid": "wdf804cfc56a2",
