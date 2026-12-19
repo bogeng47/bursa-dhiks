@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797688342355,
+	"updated": 1797688403161,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 7081,
+		"TANAH": 7086,
 		"KONTRAKAN": 1495,
 		"KOS": 1098,
 		"RUKO": 4712,
-		"APARTEMEN": 12839,
-		"KOSPREM": 27535,
-		"RUKOPREM": 56286,
-		"APARTPREM": 144189,
-		"KANTOR": 412411,
-		"RUMAH": 50297
+		"APARTEMEN": 12845,
+		"KOSPREM": 27549,
+		"RUKOPREM": 56287,
+		"APARTPREM": 144218,
+		"KANTOR": 412502,
+		"RUMAH": 50241
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -231,7 +231,7 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"KANTOR": 1,
-				"APARTPREM": 8,
+				"APARTPREM": 9,
 				"KOS": 1,
 				"RUMAH": 3,
 				"RUKOPREM": 1,
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 2219978
+			"totalNilai": 2364646
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -255,7 +255,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 648284
+			"totalNilai": 648369
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -265,7 +265,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 15
 			},
-			"totalNilai": 518626
+			"totalNilai": 518792
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -276,7 +276,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 498994
+			"totalNilai": 499102
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -285,7 +285,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7081
+			"totalNilai": 7086
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -294,7 +294,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7081
+			"totalNilai": 7086
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -309,24 +309,14 @@ var KOTA = {
 	"listings": [],
 	"proyek": [
 		{
-			"id": 1797640756882,
-			"pemilik": "w5ccb6284d248",
-			"nama": "mawas aja",
-			"kode": "APARTPREM",
-			"mulai": 1797640756882,
-			"butuhJam": 48,
-			"progres": 0,
-			"persen": 27
-		},
-		{
 			"id": 1797688221818,
 			"pemilik": "wcc95a402ed01",
 			"nama": "Kamiya",
 			"kode": "APARTPREM",
 			"mulai": 1797688221818,
 			"butuhJam": 48,
-			"progres": 0,
-			"persen": 0
+			"progres": 44,
+			"persen": 91
 		},
 		{
 			"id": 1797688225533,
