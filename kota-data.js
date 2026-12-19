@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797645799420,
+	"updated": 1797645979678,
 	"apiBase": "",
 	"toko": [
 		{
@@ -177,16 +177,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 5455,
+		"TANAH": 5474,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
-		"RUKO": 3723,
-		"APARTEMEN": 9891,
-		"KOSPREM": 21008,
-		"RUKOPREM": 42364,
-		"APARTPREM": 109423,
-		"KANTOR": 311743,
-		"RUMAH": 37727
+		"RUKO": 3734,
+		"APARTEMEN": 9892,
+		"KOSPREM": 21050,
+		"RUKOPREM": 42449,
+		"APARTPREM": 109623,
+		"KANTOR": 311983,
+		"RUMAH": 37688
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -215,7 +215,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 1249267
+			"totalNilai": 1251272
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -231,7 +231,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 491411
+			"totalNilai": 491881
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -241,7 +241,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 420843
+			"totalNilai": 421463
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -252,7 +252,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 382374
+			"totalNilai": 382696
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -261,7 +261,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5455
+			"totalNilai": 5474
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -270,7 +270,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5455
+			"totalNilai": 5474
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -312,7 +312,7 @@ var KOTA = {
 			"mulai": 1797640753285,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 2
+			"persen": 3
 		},
 		{
 			"id": 1797640755091,
@@ -322,7 +322,7 @@ var KOTA = {
 			"mulai": 1797640755091,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 2
+			"persen": 3
 		},
 		{
 			"id": 1797640756882,
@@ -332,7 +332,7 @@ var KOTA = {
 			"mulai": 1797640756882,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 2
+			"persen": 3
 		}
 	],
 	"proyekPabrik": [
