@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797639969306,
+	"updated": 1797640029788,
 	"apiBase": "",
 	"toko": [
 		{
@@ -40,16 +40,10 @@ var KOTA = {
 					"stok": 80
 				},
 				{
-					"id": "semen",
-					"nama": "Semen 40kg",
-					"harga": 75000,
-					"stok": 20
-				},
-				{
 					"id": "bata",
 					"nama": "Bata Merah (100)",
 					"harga": 97500,
-					"stok": 100
+					"stok": 20
 				},
 				{
 					"id": "besi",
@@ -67,7 +61,7 @@ var KOTA = {
 					"id": "pasir",
 					"nama": "Pasir Bangunan",
 					"harga": 60000,
-					"stok": 100
+					"stok": 80
 				},
 				{
 					"id": "cat",
@@ -207,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 5262,
+		"TANAH": 5263,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
-		"RUKO": 3615,
-		"APARTEMEN": 9631,
-		"KOSPREM": 20471,
-		"RUKOPREM": 41378,
-		"APARTPREM": 107152,
-		"KANTOR": 299197,
-		"RUMAH": 36536
+		"RUKO": 3617,
+		"APARTEMEN": 9634,
+		"KOSPREM": 20504,
+		"RUKOPREM": 41421,
+		"APARTPREM": 107125,
+		"KANTOR": 299474,
+		"RUMAH": 36573
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -245,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 904483
+			"totalNilai": 904893
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -261,7 +255,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 474456
+			"totalNilai": 474751
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -271,7 +265,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 404437
+			"totalNilai": 404734
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -282,7 +276,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 370932
+			"totalNilai": 371086
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -291,7 +285,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5262
+			"totalNilai": 5263
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -300,7 +294,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5262
+			"totalNilai": 5263
 		},
 		{
 			"jid": "wdf804cfc56a2",
