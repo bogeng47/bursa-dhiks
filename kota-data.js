@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797639909617,
+	"updated": 1797639969306,
 	"apiBase": "",
 	"toko": [
 		{
@@ -55,13 +55,13 @@ var KOTA = {
 					"id": "besi",
 					"nama": "Besi Beton",
 					"harga": 127500,
-					"stok": 100
+					"stok": 80
 				},
 				{
 					"id": "kayu",
 					"nama": "Kayu Balok",
 					"harga": 82500,
-					"stok": 100
+					"stok": 80
 				},
 				{
 					"id": "pasir",
@@ -207,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 5259,
+		"TANAH": 5262,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
-		"RUKO": 3619,
-		"APARTEMEN": 9633,
-		"KOSPREM": 20470,
-		"RUKOPREM": 41325,
-		"APARTPREM": 107019,
-		"KANTOR": 299208,
-		"RUMAH": 36552
+		"RUKO": 3615,
+		"APARTEMEN": 9631,
+		"KOSPREM": 20471,
+		"RUKOPREM": 41378,
+		"APARTPREM": 107152,
+		"KANTOR": 299197,
+		"RUMAH": 36536
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -245,7 +245,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 904063
+			"totalNilai": 904483
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -261,7 +261,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 474347
+			"totalNilai": 474456
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -271,7 +271,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 404388
+			"totalNilai": 404437
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -282,7 +282,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 370944
+			"totalNilai": 370932
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -291,7 +291,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5259
+			"totalNilai": 5262
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -300,7 +300,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5259
+			"totalNilai": 5262
 		},
 		{
 			"jid": "wdf804cfc56a2",
