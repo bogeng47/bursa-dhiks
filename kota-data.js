@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797640689607,
+	"updated": 1797640810005,
 	"apiBase": "",
 	"toko": [
 		{
@@ -177,16 +177,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 5291,
+		"TANAH": 5294,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
-		"RUKO": 3639,
-		"APARTEMEN": 9700,
-		"KOSPREM": 20552,
-		"RUKOPREM": 41547,
-		"APARTPREM": 107902,
-		"KANTOR": 301348,
-		"RUMAH": 36727
+		"RUKO": 3638,
+		"APARTEMEN": 9730,
+		"KOSPREM": 20588,
+		"RUKOPREM": 41586,
+		"APARTPREM": 107943,
+		"KANTOR": 301382,
+		"RUMAH": 36777
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -213,9 +213,9 @@ var KOTA = {
 				"RUKOPREM": 1,
 				"KOSPREM": 1,
 				"APARTEMEN": 5,
-				"TANAH": 52
+				"TANAH": 49
 			},
-			"totalNilai": 1122040
+			"totalNilai": 1106846
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -231,7 +231,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 477728
+			"totalNilai": 477891
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -241,7 +241,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 407168
+			"totalNilai": 407262
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -252,7 +252,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 373274
+			"totalNilai": 374034
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -261,7 +261,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5291
+			"totalNilai": 5294
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -270,7 +270,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5291
+			"totalNilai": 5294
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -310,6 +310,36 @@ var KOTA = {
 			"nama": "mawas aja",
 			"kode": "APARTPREM",
 			"mulai": 1797640554027,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797640753285,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797640753285,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797640755091,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797640755091,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797640756882,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797640756882,
 			"butuhJam": 48,
 			"progres": 0,
 			"persen": 0
