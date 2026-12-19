@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797693445663,
+	"updated": 1797693504913,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 7134,
+		"TANAH": 7130,
 		"KONTRAKAN": 1495,
 		"KOS": 1098,
-		"RUKO": 4729,
-		"APARTEMEN": 12899,
-		"KOSPREM": 27827,
-		"RUKOPREM": 56780,
-		"APARTPREM": 144470,
-		"KANTOR": 417582,
-		"RUMAH": 50457
+		"RUKO": 4725,
+		"APARTEMEN": 12926,
+		"KOSPREM": 27837,
+		"RUKOPREM": 56907,
+		"APARTPREM": 144677,
+		"KANTOR": 418051,
+		"RUMAH": 50475
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +239,18 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 2376083
+			"totalNilai": 2378541
+		},
+		{
+			"jid": "wcc95a402ed01",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"KANTOR": 1,
+				"TANAH": 15,
+				"APARTPREM": 1
+			},
+			"totalNilai": 669678
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -255,17 +266,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 654132
-		},
-		{
-			"jid": "wcc95a402ed01",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"KANTOR": 1,
-				"TANAH": 15
-			},
-			"totalNilai": 524592
+			"totalNilai": 654837
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -276,7 +277,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 501574
+			"totalNilai": 502070
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -285,7 +286,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7134
+			"totalNilai": 7130
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -294,7 +295,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7134
+			"totalNilai": 7130
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -308,16 +309,6 @@ var KOTA = {
 	],
 	"listings": [],
 	"proyek": [
-		{
-			"id": 1797688221818,
-			"pemilik": "wcc95a402ed01",
-			"nama": "Kamiya",
-			"kode": "APARTPREM",
-			"mulai": 1797688221818,
-			"butuhJam": 48,
-			"progres": 46,
-			"persen": 98
-		},
 		{
 			"id": 1797688225533,
 			"pemilik": "wcc95a402ed01",
@@ -346,7 +337,7 @@ var KOTA = {
 			"mulai": 1797688262506,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 2
+			"persen": 3
 		},
 		{
 			"id": 1797688285116,
@@ -356,7 +347,7 @@ var KOTA = {
 			"mulai": 1797688285116,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 2
+			"persen": 3
 		}
 	],
 	"proyekPabrik": [
