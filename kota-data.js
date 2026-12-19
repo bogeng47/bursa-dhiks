@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797653839693,
+	"updated": 1797654620323,
 	"apiBase": "",
 	"toko": [
 		{
@@ -177,16 +177,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 5645,
+		"TANAH": 5676,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
-		"RUKO": 3885,
-		"APARTEMEN": 10318,
-		"KOSPREM": 22338,
-		"RUKOPREM": 44708,
-		"APARTPREM": 115147,
-		"KANTOR": 323160,
-		"RUMAH": 40100
+		"RUKO": 3881,
+		"APARTEMEN": 10333,
+		"KOSPREM": 22498,
+		"RUKOPREM": 44977,
+		"APARTPREM": 115555,
+		"KANTOR": 324338,
+		"RUMAH": 40445
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -215,7 +215,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 1421155
+			"totalNilai": 1427462
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -231,7 +231,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 512084
+			"totalNilai": 514119
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -241,7 +241,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 436060
+			"totalNilai": 437858
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -252,7 +252,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 399460
+			"totalNilai": 401070
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -261,7 +261,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5645
+			"totalNilai": 5676
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -270,7 +270,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5645
+			"totalNilai": 5676
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -302,7 +302,7 @@ var KOTA = {
 			"mulai": 1797640753285,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 7
+			"persen": 8
 		},
 		{
 			"id": 1797640755091,
@@ -312,7 +312,7 @@ var KOTA = {
 			"mulai": 1797640755091,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 7
+			"persen": 8
 		},
 		{
 			"id": 1797640756882,
@@ -322,7 +322,7 @@ var KOTA = {
 			"mulai": 1797640756882,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 7
+			"persen": 8
 		}
 	],
 	"proyekPabrik": [
