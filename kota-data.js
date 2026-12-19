@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797639189043,
+	"updated": 1797639310114,
 	"apiBase": "",
 	"toko": [
 		{
@@ -210,13 +210,13 @@ var KOTA = {
 		"TANAH": 5251,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
-		"RUKO": 3618,
-		"APARTEMEN": 9559,
-		"KOSPREM": 20399,
-		"RUKOPREM": 41057,
-		"APARTPREM": 106390,
-		"KANTOR": 298399,
-		"RUMAH": 36533
+		"RUKO": 3610,
+		"APARTEMEN": 9596,
+		"KOSPREM": 20445,
+		"RUKOPREM": 41126,
+		"APARTPREM": 106511,
+		"KANTOR": 298401,
+		"RUMAH": 36498
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -237,7 +237,7 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"KANTOR": 1,
-				"APARTPREM": 2,
+				"APARTPREM": 3,
 				"KOS": 1,
 				"RUMAH": 3,
 				"RUKOPREM": 1,
@@ -245,7 +245,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 794115
+			"totalNilai": 901065
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -261,7 +261,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 472791
+			"totalNilai": 472908
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -271,7 +271,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 403419
+			"totalNilai": 403421
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -279,9 +279,10 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"RUMAH": 2,
-				"APARTEMEN": 20
+				"APARTEMEN": 20,
+				"TANAH": 4
 			},
-			"totalNilai": 264246
+			"totalNilai": 285920
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -312,18 +313,7 @@ var KOTA = {
 		}
 	],
 	"listings": [],
-	"proyek": [
-		{
-			"id": 1797375182857,
-			"pemilik": "w5ccb6284d248",
-			"nama": "mawas aja",
-			"kode": "APARTPREM",
-			"mulai": 1797375182857,
-			"butuhJam": 48,
-			"progres": 0,
-			"persen": 99
-		}
-	],
+	"proyek": [],
 	"proyekPabrik": [],
 	"proyekKota": {
 		"nama": "Renovasi Alun-Alun Kota",
