@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797721112536,
+	"updated": 1797721173085,
 	"apiBase": "",
 	"toko": [
 		{
@@ -40,10 +40,40 @@ var KOTA = {
 					"stok": 80
 				},
 				{
+					"id": "semen",
+					"nama": "Semen 40kg",
+					"harga": 75000,
+					"stok": 80
+				},
+				{
+					"id": "bata",
+					"nama": "Bata Merah (100)",
+					"harga": 97500,
+					"stok": 80
+				},
+				{
+					"id": "besi",
+					"nama": "Besi Beton",
+					"harga": 127500,
+					"stok": 80
+				},
+				{
+					"id": "kayu",
+					"nama": "Kayu Balok",
+					"harga": 82500,
+					"stok": 80
+				},
+				{
+					"id": "pasir",
+					"nama": "Pasir Bangunan",
+					"harga": 60000,
+					"stok": 80
+				},
+				{
 					"id": "cat",
 					"nama": "Cat Tembok",
 					"harga": 67500,
-					"stok": 30
+					"stok": 100
 				},
 				{
 					"id": "kabel-data",
@@ -177,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 7896,
+		"TANAH": 7897,
 		"KONTRAKAN": 1495,
 		"KOS": 1098,
-		"RUKO": 5442,
-		"APARTEMEN": 14686,
-		"KOSPREM": 31968,
-		"RUKOPREM": 65051,
-		"APARTPREM": 167801,
-		"KANTOR": 469146,
-		"RUMAH": 58524
+		"RUKO": 5446,
+		"APARTEMEN": 14683,
+		"KOSPREM": 31996,
+		"RUKOPREM": 65012,
+		"APARTPREM": 167749,
+		"KANTOR": 469276,
+		"RUMAH": 58533
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -215,7 +245,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 2721274
+			"totalNilai": 2720987
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -226,7 +256,7 @@ var KOTA = {
 				"TANAH": 15,
 				"APARTPREM": 1
 			},
-			"totalNilai": 755387
+			"totalNilai": 755480
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -242,7 +272,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 741880
+			"totalNilai": 741971
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -253,7 +283,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 568688
+			"totalNilai": 568666
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -262,7 +292,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7896
+			"totalNilai": 7897
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -271,7 +301,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 7896
+			"totalNilai": 7897
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -323,7 +353,7 @@ var KOTA = {
 			"mulai": 1797688285116,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 18
+			"persen": 19
 		}
 	],
 	"proyekPabrik": [
