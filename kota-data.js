@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797640029788,
+	"updated": 1797640089303,
 	"apiBase": "",
 	"toko": [
 		{
@@ -52,22 +52,10 @@ var KOTA = {
 					"stok": 80
 				},
 				{
-					"id": "kayu",
-					"nama": "Kayu Balok",
-					"harga": 82500,
-					"stok": 80
-				},
-				{
-					"id": "pasir",
-					"nama": "Pasir Bangunan",
-					"harga": 60000,
-					"stok": 80
-				},
-				{
 					"id": "cat",
 					"nama": "Cat Tembok",
 					"harga": 67500,
-					"stok": 100
+					"stok": 50
 				},
 				{
 					"id": "kabel-data",
@@ -201,16 +189,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 5263,
+		"TANAH": 5266,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
 		"RUKO": 3617,
-		"APARTEMEN": 9634,
-		"KOSPREM": 20504,
-		"RUKOPREM": 41421,
-		"APARTPREM": 107125,
-		"KANTOR": 299474,
-		"RUMAH": 36573
+		"APARTEMEN": 9646,
+		"KOSPREM": 20497,
+		"RUKOPREM": 41431,
+		"APARTPREM": 107129,
+		"KANTOR": 299645,
+		"RUMAH": 36601
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +227,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 12
 			},
-			"totalNilai": 904893
+			"totalNilai": 905259
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -255,7 +243,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 474751
+			"totalNilai": 474975
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -265,7 +253,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 404734
+			"totalNilai": 404965
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -276,7 +264,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 371086
+			"totalNilai": 371442
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -285,7 +273,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5263
+			"totalNilai": 5266
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -294,7 +282,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5263
+			"totalNilai": 5266
 		},
 		{
 			"jid": "wdf804cfc56a2",
