@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797657260259,
+	"updated": 1797658040819,
 	"apiBase": "",
 	"toko": [
 		{
@@ -177,16 +177,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 5849,
+		"TANAH": 5881,
 		"KONTRAKAN": 1465,
 		"KOS": 1074,
-		"RUKO": 3926,
-		"APARTEMEN": 10412,
-		"KOSPREM": 22991,
-		"RUKOPREM": 45598,
-		"APARTPREM": 116924,
-		"KANTOR": 334192,
-		"RUMAH": 41405
+		"RUKO": 3919,
+		"APARTEMEN": 10503,
+		"KOSPREM": 23097,
+		"RUKOPREM": 45677,
+		"APARTPREM": 117397,
+		"KANTOR": 334659,
+		"RUMAH": 41802
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -215,7 +215,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 1457200
+			"totalNilai": 1463463
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -231,7 +231,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 526945
+			"totalNilai": 528462
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -241,7 +241,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 451172
+			"totalNilai": 452279
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -252,7 +252,7 @@ var KOTA = {
 				"APARTEMEN": 20,
 				"TANAH": 20
 			},
-			"totalNilai": 408030
+			"totalNilai": 411284
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -261,7 +261,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5849
+			"totalNilai": 5881
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -270,7 +270,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 5849
+			"totalNilai": 5881
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -302,7 +302,7 @@ var KOTA = {
 			"mulai": 1797640753285,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 9
+			"persen": 10
 		},
 		{
 			"id": 1797640755091,
@@ -312,7 +312,7 @@ var KOTA = {
 			"mulai": 1797640755091,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 9
+			"persen": 10
 		},
 		{
 			"id": 1797640756882,
@@ -322,7 +322,7 @@ var KOTA = {
 			"mulai": 1797640756882,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 9
+			"persen": 10
 		}
 	],
 	"proyekPabrik": [
