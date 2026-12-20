@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797769301073,
+	"updated": 1797769421354,
 	"apiBase": "",
 	"toko": [
 		{
@@ -68,6 +68,21 @@ var KOTA = {
 					"nama": "Headset Kabel",
 					"harga": 18000,
 					"stok": 100
+				}
+			]
+		},
+		{
+			"kode": "KMY",
+			"perusahaan": "Kamiya Group",
+			"nama": "Kamiya Group",
+			"jenis": "bangunan",
+			"owner": "wcc95a402ed01",
+			"rak": [
+				{
+					"id": "semen",
+					"nama": "Semen 40kg",
+					"harga": 1000,
+					"stok": 240
 				}
 			]
 		}
@@ -171,16 +186,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 10875,
+		"TANAH": 10876,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 7413,
-		"APARTEMEN": 20365,
-		"KOSPREM": 43590,
-		"RUKOPREM": 88841,
-		"APARTPREM": 222167,
-		"KANTOR": 676236,
-		"RUMAH": 79002
+		"RUKO": 7421,
+		"APARTEMEN": 20359,
+		"KOSPREM": 43580,
+		"RUKOPREM": 88863,
+		"APARTPREM": 222272,
+		"KANTOR": 677410,
+		"RUMAH": 79174
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -209,7 +224,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 3691901
+			"totalNilai": 3694568
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -221,7 +236,7 @@ var KOTA = {
 				"TANAH": 32,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1135471
+			"totalNilai": 1135832
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -237,7 +252,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1040513
+			"totalNilai": 1041969
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -247,7 +262,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 687111
+			"totalNilai": 688286
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -256,7 +271,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10875
+			"totalNilai": 10876
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -265,7 +280,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10875
+			"totalNilai": 10876
 		},
 		{
 			"jid": "wdf804cfc56a2",
