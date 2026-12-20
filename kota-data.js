@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797779498687,
+	"updated": 1797779858985,
 	"apiBase": "",
 	"toko": [
 		{
@@ -171,16 +171,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 11755,
+		"TANAH": 11802,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 7799,
-		"APARTEMEN": 21378,
-		"KOSPREM": 46462,
+		"RUKO": 7822,
+		"APARTEMEN": 21406,
+		"KOSPREM": 46532,
 		"RUKOPREM": 95412,
-		"APARTPREM": 238919,
-		"KANTOR": 714956,
-		"RUMAH": 83501
+		"APARTPREM": 239291,
+		"KANTOR": 715197,
+		"RUMAH": 83686
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -209,7 +209,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 3953394
+			"totalNilai": 3960098
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -221,7 +221,7 @@ var KOTA = {
 				"TANAH": 32,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1209641
+			"totalNilai": 1212447
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -237,7 +237,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1104523
+			"totalNilai": 1105513
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -247,7 +247,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 726711
+			"totalNilai": 726999
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -256,7 +256,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 11755
+			"totalNilai": 11802
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -265,7 +265,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 11755
+			"totalNilai": 11802
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -287,7 +287,7 @@ var KOTA = {
 			"mulai": 1797688225533,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 52
+			"persen": 53
 		},
 		{
 			"id": 1797688228607,
@@ -297,7 +297,7 @@ var KOTA = {
 			"mulai": 1797688228607,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 52
+			"persen": 53
 		},
 		{
 			"id": 1797688262506,
@@ -307,7 +307,7 @@ var KOTA = {
 			"mulai": 1797688262506,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 52
+			"persen": 53
 		},
 		{
 			"id": 1797688285116,
