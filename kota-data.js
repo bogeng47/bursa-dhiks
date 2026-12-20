@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797768880977,
+	"updated": 1797769001231,
 	"apiBase": "",
 	"toko": [
 		{
@@ -207,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 10830,
+		"TANAH": 10839,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 7382,
-		"APARTEMEN": 20354,
-		"KOSPREM": 43478,
-		"RUKOPREM": 88624,
-		"APARTPREM": 221937,
-		"KANTOR": 675258,
-		"RUMAH": 78829
+		"RUKO": 7394,
+		"APARTEMEN": 20389,
+		"KOSPREM": 43588,
+		"RUKOPREM": 88803,
+		"APARTPREM": 222213,
+		"KANTOR": 674853,
+		"RUMAH": 79005
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -245,7 +245,19 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 3685700
+			"totalNilai": 3689221
+		},
+		{
+			"jid": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"RUMAH": 2,
+				"APARTEMEN": 20,
+				"TANAH": 33,
+				"APARTPREM": 1
+			},
+			"totalNilai": 1145690
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -261,18 +273,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1038955
-		},
-		{
-			"jid": "w9f5198c5a27e",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"RUMAH": 2,
-				"APARTEMEN": 20,
-				"TANAH": 35
-			},
-			"totalNilai": 943788
+			"totalNilai": 1039076
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -280,9 +281,9 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"KANTOR": 1,
-				"APARTPREM": 1
+				"TANAH": 1
 			},
-			"totalNilai": 897195
+			"totalNilai": 685692
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -291,7 +292,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10830
+			"totalNilai": 10839
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -300,7 +301,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10830
+			"totalNilai": 10839
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -353,6 +354,16 @@ var KOTA = {
 			"butuhJam": 48,
 			"progres": 0,
 			"persen": 46
+		},
+		{
+			"id": 1797768989525,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797768989525,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
 		}
 	],
 	"proyekPabrik": [
