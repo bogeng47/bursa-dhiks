@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797769060960,
+	"updated": 1797769121739,
 	"apiBase": "",
 	"toko": [
 		{
@@ -40,28 +40,10 @@ var KOTA = {
 					"stok": 80
 				},
 				{
-					"id": "besi",
-					"nama": "Besi Beton",
-					"harga": 127500,
-					"stok": 100
-				},
-				{
-					"id": "kayu",
-					"nama": "Kayu Balok",
-					"harga": 82500,
-					"stok": 100
-				},
-				{
-					"id": "pasir",
-					"nama": "Pasir Bangunan",
-					"harga": 60000,
-					"stok": 100
-				},
-				{
 					"id": "cat",
 					"nama": "Cat Tembok",
 					"harga": 67500,
-					"stok": 100
+					"stok": 30
 				},
 				{
 					"id": "kabel-data",
@@ -195,16 +177,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 10842,
+		"TANAH": 10851,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 7398,
-		"APARTEMEN": 20378,
-		"KOSPREM": 43557,
-		"RUKOPREM": 88945,
-		"APARTPREM": 222096,
-		"KANTOR": 674644,
-		"RUMAH": 79113
+		"RUKO": 7401,
+		"APARTEMEN": 20386,
+		"KOSPREM": 43605,
+		"RUKOPREM": 88965,
+		"APARTPREM": 221860,
+		"KANTOR": 675583,
+		"RUMAH": 79022
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -233,7 +215,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 3688489
+			"totalNilai": 3687589
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -245,7 +227,7 @@ var KOTA = {
 				"TANAH": 33,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1145668
+			"totalNilai": 1145707
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -261,7 +243,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1038860
+			"totalNilai": 1039510
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -271,7 +253,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 685486
+			"totalNilai": 686434
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -280,7 +262,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10842
+			"totalNilai": 10851
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -289,7 +271,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10842
+			"totalNilai": 10851
 		},
 		{
 			"jid": "wdf804cfc56a2",
