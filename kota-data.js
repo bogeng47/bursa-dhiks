@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797768701127,
+	"updated": 1797768760881,
 	"apiBase": "",
 	"toko": [
 		{
@@ -207,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 10823,
+		"TANAH": 10835,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 7368,
-		"APARTEMEN": 20278,
-		"KOSPREM": 43327,
-		"RUKOPREM": 88433,
-		"APARTPREM": 221884,
-		"KANTOR": 674807,
-		"RUMAH": 78654
+		"RUKO": 7379,
+		"APARTEMEN": 20314,
+		"KOSPREM": 43337,
+		"RUKOPREM": 88599,
+		"APARTPREM": 222101,
+		"KANTOR": 674813,
+		"RUMAH": 78657
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -245,18 +245,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 3683175
-		},
-		{
-			"jid": "wcc95a402ed01",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"KANTOR": 1,
-				"TANAH": 14,
-				"APARTPREM": 1
-			},
-			"totalNilai": 1048213
+			"totalNilai": 3686099
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -272,7 +261,17 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1038165
+			"totalNilai": 1038474
+		},
+		{
+			"jid": "wcc95a402ed01",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"KANTOR": 1,
+				"APARTPREM": 1
+			},
+			"totalNilai": 896914
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -281,9 +280,9 @@ var KOTA = {
 			"items": {
 				"RUMAH": 2,
 				"APARTEMEN": 20,
-				"TANAH": 20
+				"TANAH": 22
 			},
-			"totalNilai": 779328
+			"totalNilai": 801964
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -292,7 +291,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10823
+			"totalNilai": 10835
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -301,7 +300,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10823
+			"totalNilai": 10835
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -315,7 +314,79 @@ var KOTA = {
 	],
 	"listings": [
 		{
-			"id": "7F3S",
+			"id": "2F8F",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "Z8YK",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "E8G4",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "MNJK",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "G658",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "WGP9",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "AGY8",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "QN3Z",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "FVX5",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "PB4M",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "566R",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "QUCT",
+			"kode": "TANAH",
+			"harga": 1000,
+			"penjual": "Kamiya"
+		},
+		{
+			"id": "FSZZ",
 			"kode": "TANAH",
 			"harga": 1000,
 			"penjual": "Kamiya"
