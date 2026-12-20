@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797768821022,
+	"updated": 1797768880977,
 	"apiBase": "",
 	"toko": [
 		{
@@ -207,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 10841,
+		"TANAH": 10830,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 7377,
-		"APARTEMEN": 20334,
-		"KOSPREM": 43391,
-		"RUKOPREM": 88568,
-		"APARTPREM": 222004,
-		"KANTOR": 675263,
-		"RUMAH": 78671
+		"RUKO": 7382,
+		"APARTEMEN": 20354,
+		"KOSPREM": 43478,
+		"RUKOPREM": 88624,
+		"APARTPREM": 221937,
+		"KANTOR": 675258,
+		"RUMAH": 78829
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -245,7 +245,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 3686141
+			"totalNilai": 3685700
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -261,7 +261,18 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1038877
+			"totalNilai": 1038955
+		},
+		{
+			"jid": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"RUMAH": 2,
+				"APARTEMEN": 20,
+				"TANAH": 35
+			},
+			"totalNilai": 943788
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -271,18 +282,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 1
 			},
-			"totalNilai": 897267
-		},
-		{
-			"jid": "w9f5198c5a27e",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"RUMAH": 2,
-				"APARTEMEN": 20,
-				"TANAH": 29
-			},
-			"totalNilai": 878411
+			"totalNilai": 897195
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -291,7 +291,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10841
+			"totalNilai": 10830
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -300,7 +300,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10841
+			"totalNilai": 10830
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -312,44 +312,7 @@ var KOTA = {
 			"totalNilai": 1150
 		}
 	],
-	"listings": [
-		{
-			"id": "QN3Z",
-			"kode": "TANAH",
-			"harga": 1000,
-			"penjual": "Kamiya"
-		},
-		{
-			"id": "FVX5",
-			"kode": "TANAH",
-			"harga": 1000,
-			"penjual": "Kamiya"
-		},
-		{
-			"id": "PB4M",
-			"kode": "TANAH",
-			"harga": 1000,
-			"penjual": "Kamiya"
-		},
-		{
-			"id": "566R",
-			"kode": "TANAH",
-			"harga": 1000,
-			"penjual": "Kamiya"
-		},
-		{
-			"id": "QUCT",
-			"kode": "TANAH",
-			"harga": 1000,
-			"penjual": "Kamiya"
-		},
-		{
-			"id": "FSZZ",
-			"kode": "TANAH",
-			"harga": 1000,
-			"penjual": "Kamiya"
-		}
-	],
+	"listings": [],
 	"proyek": [
 		{
 			"id": 1797688225533,
