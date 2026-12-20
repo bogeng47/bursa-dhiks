@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797781538921,
+	"updated": 1797781598742,
 	"apiBase": "",
 	"toko": [
 		{
@@ -171,16 +171,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 11965,
+		"TANAH": 11974,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 7870,
-		"APARTEMEN": 21668,
-		"KOSPREM": 47258,
-		"RUKOPREM": 96307,
-		"APARTPREM": 241400,
-		"KANTOR": 723413,
-		"RUMAH": 85019
+		"RUKO": 7881,
+		"APARTEMEN": 21626,
+		"KOSPREM": 47231,
+		"RUKOPREM": 96182,
+		"APARTPREM": 241177,
+		"KANTOR": 723363,
+		"RUMAH": 85044
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -207,9 +207,9 @@ var KOTA = {
 				"RUKOPREM": 1,
 				"KOSPREM": 1,
 				"APARTEMEN": 5,
-				"TANAH": 51
+				"TANAH": 56
 			},
-			"totalNilai": 4014340
+			"totalNilai": 4072325
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -221,7 +221,7 @@ var KOTA = {
 				"TANAH": 32,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1227678
+			"totalNilai": 1226953
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -237,7 +237,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1117970
+			"totalNilai": 1117718
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -247,7 +247,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 735378
+			"totalNilai": 735337
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -256,7 +256,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 11965
+			"totalNilai": 11974
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -265,7 +265,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 11965
+			"totalNilai": 11974
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -297,7 +297,7 @@ var KOTA = {
 			"mulai": 1797688228607,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 53
+			"persen": 54
 		},
 		{
 			"id": 1797688262506,
@@ -307,7 +307,7 @@ var KOTA = {
 			"mulai": 1797688262506,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 53
+			"persen": 54
 		},
 		{
 			"id": 1797688285116,
@@ -317,7 +317,7 @@ var KOTA = {
 			"mulai": 1797688285116,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 53
+			"persen": 54
 		},
 		{
 			"id": 1797768989525,
