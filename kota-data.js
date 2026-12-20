@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797781718524,
+	"updated": 1797781778709,
 	"apiBase": "",
 	"toko": [
 		{
@@ -171,16 +171,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 11996,
+		"TANAH": 11998,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 7904,
-		"APARTEMEN": 21618,
-		"KOSPREM": 47257,
-		"RUKOPREM": 96315,
-		"APARTPREM": 241020,
-		"KANTOR": 723099,
-		"RUMAH": 85139
+		"RUKO": 7910,
+		"APARTEMEN": 21631,
+		"KOSPREM": 47256,
+		"RUKOPREM": 96409,
+		"APARTPREM": 241362,
+		"KANTOR": 723531,
+		"RUMAH": 85111
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -207,9 +207,9 @@ var KOTA = {
 				"RUKOPREM": 1,
 				"KOSPREM": 1,
 				"APARTEMEN": 5,
-				"TANAH": 68
+				"TANAH": 66
 			},
-			"totalNilai": 4386514
+			"totalNilai": 4366182
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -221,7 +221,7 @@ var KOTA = {
 				"TANAH": 32,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1227530
+			"totalNilai": 1228140
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -237,7 +237,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1117473
+			"totalNilai": 1118244
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -247,7 +247,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 735095
+			"totalNilai": 735529
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -256,7 +256,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 11996
+			"totalNilai": 11998
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -265,7 +265,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 11996
+			"totalNilai": 11998
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -338,6 +338,26 @@ var KOTA = {
 			"butuhJam": 48,
 			"progres": 0,
 			"persen": 7
+		},
+		{
+			"id": 1797781759696,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797781759696,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797781765496,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797781765496,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
 		}
 	],
 	"proyekPabrik": [
