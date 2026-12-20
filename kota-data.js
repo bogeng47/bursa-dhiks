@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797769421354,
+	"updated": 1797769480914,
 	"apiBase": "",
 	"toko": [
 		{
@@ -68,21 +68,6 @@ var KOTA = {
 					"nama": "Headset Kabel",
 					"harga": 18000,
 					"stok": 100
-				}
-			]
-		},
-		{
-			"kode": "KMY",
-			"perusahaan": "Kamiya Group",
-			"nama": "Kamiya Group",
-			"jenis": "bangunan",
-			"owner": "wcc95a402ed01",
-			"rak": [
-				{
-					"id": "semen",
-					"nama": "Semen 40kg",
-					"harga": 1000,
-					"stok": 240
 				}
 			]
 		}
@@ -186,16 +171,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 10876,
+		"TANAH": 10874,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 7421,
-		"APARTEMEN": 20359,
-		"KOSPREM": 43580,
+		"RUKO": 7422,
+		"APARTEMEN": 20355,
+		"KOSPREM": 43542,
 		"RUKOPREM": 88863,
-		"APARTPREM": 222272,
-		"KANTOR": 677410,
-		"RUMAH": 79174
+		"APARTPREM": 222381,
+		"KANTOR": 676644,
+		"RUMAH": 79168
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -224,7 +209,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 50
 			},
-			"totalNilai": 3694568
+			"totalNilai": 3694607
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -236,7 +221,7 @@ var KOTA = {
 				"TANAH": 32,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1135832
+			"totalNilai": 1135785
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -252,7 +237,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1041969
+			"totalNilai": 1041297
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -262,7 +247,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 688286
+			"totalNilai": 687518
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -271,7 +256,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10876
+			"totalNilai": 10874
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -280,7 +265,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 10876
+			"totalNilai": 10874
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -302,7 +287,7 @@ var KOTA = {
 			"mulai": 1797688225533,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 46
+			"persen": 47
 		},
 		{
 			"id": 1797688228607,
@@ -312,7 +297,7 @@ var KOTA = {
 			"mulai": 1797688228607,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 46
+			"persen": 47
 		},
 		{
 			"id": 1797688262506,
@@ -322,7 +307,7 @@ var KOTA = {
 			"mulai": 1797688262506,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 46
+			"persen": 47
 		},
 		{
 			"id": 1797688285116,
