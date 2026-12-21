@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797841613479,
+	"updated": 1797841673678,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 17318,
+		"TANAH": 17311,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 11912,
-		"APARTEMEN": 32132,
-		"KOSPREM": 68087,
-		"RUKOPREM": 142028,
-		"APARTPREM": 355880,
-		"KANTOR": 1060206,
-		"RUMAH": 121916
+		"RUKO": 11920,
+		"APARTEMEN": 32185,
+		"KOSPREM": 68119,
+		"RUKOPREM": 142106,
+		"APARTPREM": 356094,
+		"KANTOR": 1060924,
+		"RUMAH": 121814
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 105
 			},
-			"totalNilai": 7184958
+			"totalNilai": 7186630
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -250,7 +250,7 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 4
 			},
-			"totalNilai": 2501044
+			"totalNilai": 2502611
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -262,7 +262,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 3
 			},
-			"totalNilai": 2265836
+			"totalNilai": 2267208
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -278,7 +278,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1636754
+			"totalNilai": 1637624
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -288,7 +288,7 @@ var KOTA = {
 				"KOS": 1,
 				"APARTEMEN": 1
 			},
-			"totalNilai": 33303
+			"totalNilai": 33356
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -297,7 +297,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 17318
+			"totalNilai": 17311
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -306,7 +306,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 17318
+			"totalNilai": 17311
 		}
 	],
 	"listings": [],
@@ -659,7 +659,7 @@ var KOTA = {
 			"mulai": 1797817422666,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 13
+			"persen": 14
 		},
 		{
 			"id": 1797817423954,
@@ -669,7 +669,7 @@ var KOTA = {
 			"mulai": 1797817423954,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 13
+			"persen": 14
 		}
 	],
 	"proyekPabrik": [
