@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797815805447,
+	"updated": 1797815983282,
 	"apiBase": "",
 	"toko": [
 		{
@@ -171,28 +171,28 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 14480,
-		"KONTRAKAN": 1555,
-		"KOS": 1150,
-		"RUKO": 9788,
-		"APARTEMEN": 26630,
-		"KOSPREM": 57553,
-		"RUKOPREM": 119951,
-		"APARTPREM": 295681,
-		"KANTOR": 889044,
-		"RUMAH": 101991
+		"TANAH": 14777,
+		"KONTRAKAN": 1583,
+		"KOS": 1171,
+		"RUKO": 10010,
+		"APARTEMEN": 27296,
+		"KOSPREM": 58879,
+		"RUKOPREM": 122502,
+		"APARTPREM": 301579,
+		"KANTOR": 910777,
+		"RUMAH": 104050
 	},
 	"penghuni": {
 		"TANAH": 0,
 		"KONTRAKAN": 5,
-		"KOS": 4,
-		"RUKO": 3,
+		"KOS": 5,
+		"RUKO": 2,
 		"APARTEMEN": 7,
 		"KOSPREM": 11,
-		"RUKOPREM": 6,
-		"APARTPREM": 9,
+		"RUKOPREM": 5,
+		"APARTPREM": 10,
 		"KANTOR": 0,
-		"RUMAH": 2
+		"RUMAH": 1
 	},
 	"owners": [
 		{
@@ -209,7 +209,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 66
 			},
-			"totalNilai": 5327612
+			"totalNilai": 5439552
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -221,7 +221,7 @@ var KOTA = {
 				"TANAH": 32,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1495623
+			"totalNilai": 1528463
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -237,7 +237,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1369279
+			"totalNilai": 1400797
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -245,9 +245,10 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"KANTOR": 1,
-				"TANAH": 1
+				"TANAH": 1,
+				"APARTPREM": 1
 			},
-			"totalNilai": 903524
+			"totalNilai": 1227133
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -256,7 +257,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14480
+			"totalNilai": 14777
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -265,7 +266,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14480
+			"totalNilai": 14777
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -274,21 +275,11 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 1150
+			"totalNilai": 1171
 		}
 	],
 	"listings": [],
 	"proyek": [
-		{
-			"id": 1797688225533,
-			"pemilik": "wcc95a402ed01",
-			"nama": "Kamiya",
-			"kode": "APARTPREM",
-			"mulai": 1797688225533,
-			"butuhJam": 48,
-			"progres": 0,
-			"persen": 73
-		},
 		{
 			"id": 1797688228607,
 			"pemilik": "wcc95a402ed01",
