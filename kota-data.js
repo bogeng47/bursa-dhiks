@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797829311004,
+	"updated": 1797829371030,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 16085,
+		"TANAH": 16092,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 11033,
-		"APARTEMEN": 29227,
-		"KOSPREM": 62980,
-		"RUKOPREM": 134433,
-		"APARTPREM": 326118,
-		"KANTOR": 978298,
-		"RUMAH": 114218
+		"RUKO": 11037,
+		"APARTEMEN": 29272,
+		"KOSPREM": 62950,
+		"RUKOPREM": 134404,
+		"APARTPREM": 326063,
+		"KANTOR": 978005,
+		"RUMAH": 114267
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 46
 			},
-			"totalNilai": 5569079
+			"totalNilai": 5569024
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -250,7 +250,19 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 4
 			},
-			"totalNilai": 2298855
+			"totalNilai": 2298349
+		},
+		{
+			"jid": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"RUMAH": 2,
+				"APARTEMEN": 20,
+				"TANAH": 18,
+				"APARTPREM": 2
+			},
+			"totalNilai": 1755756
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -266,19 +278,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1509903
-		},
-		{
-			"jid": "w9f5198c5a27e",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"RUMAH": 2,
-				"APARTEMEN": 20,
-				"TANAH": 18,
-				"APARTPREM": 1
-			},
-			"totalNilai": 1428624
+			"totalNilai": 1509674
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -287,7 +287,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16085
+			"totalNilai": 16092
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -296,7 +296,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16085
+			"totalNilai": 16092
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -310,16 +310,6 @@ var KOTA = {
 	],
 	"listings": [],
 	"proyek": [
-		{
-			"id": 1797768989525,
-			"pemilik": "w9f5198c5a27e",
-			"nama": "Kamiya",
-			"kode": "APARTPREM",
-			"mulai": 1797768989525,
-			"butuhJam": 48,
-			"progres": 2,
-			"persen": 39
-		},
 		{
 			"id": 1797769116218,
 			"pemilik": "w9f5198c5a27e",
