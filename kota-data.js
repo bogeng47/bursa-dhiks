@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797835915295,
+	"updated": 1797836214073,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 16757,
+		"TANAH": 16787,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 11398,
-		"APARTEMEN": 30561,
-		"KOSPREM": 65634,
-		"RUKOPREM": 138083,
-		"APARTPREM": 336615,
-		"KANTOR": 1025758,
-		"RUMAH": 117551
+		"RUKO": 11437,
+		"APARTEMEN": 30640,
+		"KOSPREM": 65675,
+		"RUKOPREM": 138295,
+		"APARTPREM": 337584,
+		"KANTOR": 1029560,
+		"RUMAH": 117781
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 105
 			},
-			"totalNilai": 6877777
+			"totalNilai": 6895478
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -250,7 +250,7 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 4
 			},
-			"totalNilai": 2388975
+			"totalNilai": 2396683
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -262,7 +262,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 3
 			},
-			"totalNilai": 2157793
+			"totalNilai": 2163280
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -278,7 +278,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1574908
+			"totalNilai": 1580117
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -288,7 +288,7 @@ var KOTA = {
 				"KOS": 1,
 				"APARTEMEN": 1
 			},
-			"totalNilai": 31732
+			"totalNilai": 31811
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -297,7 +297,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16757
+			"totalNilai": 16787
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -306,7 +306,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16757
+			"totalNilai": 16787
 		}
 	],
 	"listings": [],
@@ -519,7 +519,7 @@ var KOTA = {
 			"mulai": 1797817199435,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 10
+			"persen": 11
 		},
 		{
 			"id": 1797817205483,
@@ -529,7 +529,7 @@ var KOTA = {
 			"mulai": 1797817205483,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 10
+			"persen": 11
 		},
 		{
 			"id": 1797817206953,
