@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797816225350,
+	"updated": 1797816285055,
 	"apiBase": "",
 	"toko": [
 		{
@@ -207,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 14772,
+		"TANAH": 14789,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 9965,
-		"APARTEMEN": 27185,
-		"KOSPREM": 58719,
-		"RUKOPREM": 122691,
-		"APARTPREM": 301232,
-		"KANTOR": 908728,
-		"RUMAH": 104039
+		"RUKO": 9971,
+		"APARTEMEN": 27162,
+		"KOSPREM": 58702,
+		"RUKOPREM": 122724,
+		"APARTPREM": 301346,
+		"KANTOR": 909164,
+		"RUMAH": 104073
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -245,7 +245,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 66
 			},
-			"totalNilai": 5433469
+			"totalNilai": 5436124
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -254,21 +254,9 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1,
 				"TANAH": 1,
-				"APARTPREM": 2
+				"APARTPREM": 3
 			},
-			"totalNilai": 1525964
-		},
-		{
-			"jid": "w9f5198c5a27e",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"RUMAH": 2,
-				"APARTEMEN": 20,
-				"TANAH": 31,
-				"APARTPREM": 1
-			},
-			"totalNilai": 1510942
+			"totalNilai": 1827991
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -284,7 +272,19 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1398219
+			"totalNilai": 1398837
+		},
+		{
+			"jid": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"RUMAH": 2,
+				"APARTEMEN": 20,
+				"TANAH": 22,
+				"APARTPREM": 1
+			},
+			"totalNilai": 1378090
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -293,7 +293,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14772
+			"totalNilai": 14789
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -302,7 +302,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14772
+			"totalNilai": 14789
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -316,16 +316,6 @@ var KOTA = {
 	],
 	"listings": [],
 	"proyek": [
-		{
-			"id": 1797688262506,
-			"pemilik": "wcc95a402ed01",
-			"nama": "Kamiya",
-			"kode": "APARTPREM",
-			"mulai": 1797688262506,
-			"butuhJam": 48,
-			"progres": 0,
-			"persen": 74
-		},
 		{
 			"id": 1797688285116,
 			"pemilik": "wcc95a402ed01",
@@ -382,6 +372,96 @@ var KOTA = {
 			"nama": "Kamiya",
 			"kode": "APARTPREM",
 			"mulai": 1797816204976,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797816211848,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797816211848,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797816213076,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797816213076,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797816216648,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797816216648,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797816218881,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797816218881,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797816222472,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797816222472,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797816225290,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797816225290,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797816227346,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797816227346,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797816229551,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797816229551,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797816231774,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797816231774,
 			"butuhJam": 48,
 			"progres": 0,
 			"persen": 0
