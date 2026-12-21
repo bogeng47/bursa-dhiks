@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797870109172,
+	"updated": 1797870234406,
 	"apiBase": "",
 	"toko": [
 		{
@@ -207,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 19465389,
-		"KONTRAKAN": 3884765,
-		"KOS": 1937722,
-		"RUKO": 12925120,
-		"APARTEMEN": 32369346,
-		"KOSPREM": 84189852,
-		"RUKOPREM": 149114004,
-		"APARTPREM": 407260883,
-		"KANTOR": 1316039627,
-		"RUMAH": 129347861
+		"TANAH": 19468577,
+		"KONTRAKAN": 3884707,
+		"KOS": 1937546,
+		"RUKO": 12924849,
+		"APARTEMEN": 32365344,
+		"KOSPREM": 84196910,
+		"RUKOPREM": 149118700,
+		"APARTPREM": 407195761,
+		"KANTOR": 1316326003,
+		"RUMAH": 129374671
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -242,9 +242,9 @@ var KOTA = {
 				"RUMAH": 3,
 				"RUKOPREM": 1,
 				"KOSPREM": 1,
-				"TANAH": 10
+				"TANAH": 6
 			},
-			"totalNilai": 2948500444
+			"totalNilai": 2870906156
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -260,7 +260,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1962161491
+			"totalNilai": 1962414612
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -269,7 +269,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 1316039627
+			"totalNilai": 1316326003
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -279,7 +279,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 10
 			},
-			"totalNilai": 582389182
+			"totalNilai": 582402782
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -288,7 +288,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 19465389
+			"totalNilai": 19468577
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -297,7 +297,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 19465389
+			"totalNilai": 19468577
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -306,7 +306,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 1937722
+			"totalNilai": 1937546
 		}
 	],
 	"listings": [],
@@ -717,6 +717,46 @@ var KOTA = {
 			"nama": "Kamiya",
 			"kode": "APARTPREM",
 			"mulai": 1797869361546,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797870204047,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797870204047,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797870205677,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797870205677,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797870207176,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797870207176,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797870208804,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797870208804,
 			"butuhJam": 48,
 			"progres": 0,
 			"persen": 0
