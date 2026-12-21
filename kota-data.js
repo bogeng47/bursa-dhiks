@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797818982381,
+	"updated": 1797819042386,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 15191,
+		"TANAH": 15203,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 10087,
-		"APARTEMEN": 27662,
-		"KOSPREM": 59631,
-		"RUKOPREM": 125929,
-		"APARTPREM": 306449,
-		"KANTOR": 918587,
-		"RUMAH": 106993
+		"RUKO": 10080,
+		"APARTEMEN": 27661,
+		"KOSPREM": 59611,
+		"RUKOPREM": 125872,
+		"APARTPREM": 306661,
+		"KANTOR": 919976,
+		"RUMAH": 107051
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 46
 			},
-			"totalNilai": 5235420
+			"totalNilai": 5239477
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -248,9 +248,9 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1,
 				"TANAH": 1,
-				"APARTPREM": 3
+				"APARTPREM": 4
 			},
-			"totalNilai": 1853125
+			"totalNilai": 2161823
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -266,7 +266,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1418105
+			"totalNilai": 1419792
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -278,7 +278,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1347113
+			"totalNilai": 1347637
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -287,7 +287,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 15191
+			"totalNilai": 15203
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -296,7 +296,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 15191
+			"totalNilai": 15203
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -310,16 +310,6 @@ var KOTA = {
 	],
 	"listings": [],
 	"proyek": [
-		{
-			"id": 1797688285116,
-			"pemilik": "wcc95a402ed01",
-			"nama": "Kamiya",
-			"kode": "APARTPREM",
-			"mulai": 1797688285116,
-			"butuhJam": 48,
-			"progres": 0,
-			"persen": 75
-		},
 		{
 			"id": 1797768989525,
 			"pemilik": "w9f5198c5a27e",
@@ -618,7 +608,7 @@ var KOTA = {
 			"mulai": 1797817279359,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 0
+			"persen": 1
 		},
 		{
 			"id": 1797817415184,
