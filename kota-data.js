@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797895923483,
+	"updated": 1797895982871,
 	"apiBase": "",
 	"toko": [
 		{
@@ -106,21 +106,6 @@ var KOTA = {
 					"stok": 100
 				}
 			]
-		},
-		{
-			"kode": "MND",
-			"perusahaan": "KMY Entertainment",
-			"nama": "Sinar",
-			"jenis": "bangunan",
-			"owner": "w9f5198c5a27e",
-			"rak": [
-				{
-					"id": "bata",
-					"nama": "Bata Merah (100)",
-					"harga": 6000,
-					"stok": 280
-				}
-			]
 		}
 	],
 	"pabrik": [
@@ -222,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 22207826,
-		"KONTRAKAN": 4457485,
-		"KOS": 2222742,
-		"RUKO": 14787438,
-		"APARTEMEN": 37059928,
-		"KOSPREM": 96404079,
-		"RUKOPREM": 170585085,
-		"APARTPREM": 465765465,
-		"KANTOR": 1510327443,
-		"RUMAH": 148649461
+		"TANAH": 22201766,
+		"KONTRAKAN": 4460670,
+		"KOS": 2225495,
+		"RUKO": 14797958,
+		"APARTEMEN": 37057064,
+		"KOSPREM": 96455867,
+		"RUKOPREM": 170654954,
+		"APARTPREM": 465887794,
+		"KANTOR": 1510483992,
+		"RUMAH": 148636295
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -259,7 +244,7 @@ var KOTA = {
 				"KOSPREM": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 5384968714
+			"totalNilai": 5385175641
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -275,7 +260,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 2249893440
+			"totalNilai": 2250154566
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -284,7 +269,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 1510327443
+			"totalNilai": 1510483992
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -294,7 +279,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 10
 			},
-			"totalNilai": 667898202
+			"totalNilai": 667843230
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -303,7 +288,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 22207826
+			"totalNilai": 22201766
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -312,7 +297,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 22207826
+			"totalNilai": 22201766
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -321,7 +306,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 2222742
+			"totalNilai": 2225495
 		}
 	],
 	"listings": [],
