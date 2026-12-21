@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797832974758,
+	"updated": 1797833034354,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 16511,
+		"TANAH": 16521,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 11224,
-		"APARTEMEN": 30196,
-		"KOSPREM": 64539,
-		"RUKOPREM": 137475,
-		"APARTPREM": 333736,
-		"KANTOR": 1008548,
-		"RUMAH": 116611
+		"RUKO": 11243,
+		"APARTEMEN": 30208,
+		"KOSPREM": 64582,
+		"RUKOPREM": 137318,
+		"APARTPREM": 334004,
+		"KANTOR": 1008565,
+		"RUMAH": 116578
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 105
 			},
-			"totalNilai": 6799658
+			"totalNilai": 6802885
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -250,7 +250,7 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 4
 			},
-			"totalNilai": 2360003
+			"totalNilai": 2361102
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -262,7 +262,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 3
 			},
-			"totalNilai": 2135548
+			"totalNilai": 2136706
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -278,7 +278,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1552602
+			"totalNilai": 1552915
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -288,7 +288,7 @@ var KOTA = {
 				"KOS": 1,
 				"APARTEMEN": 1
 			},
-			"totalNilai": 31367
+			"totalNilai": 31379
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -297,7 +297,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16511
+			"totalNilai": 16521
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -306,7 +306,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16511
+			"totalNilai": 16521
 		}
 	],
 	"listings": [],
@@ -659,7 +659,7 @@ var KOTA = {
 			"mulai": 1797817422666,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 8
+			"persen": 9
 		},
 		{
 			"id": 1797817423954,
@@ -669,7 +669,7 @@ var KOTA = {
 			"mulai": 1797817423954,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 8
+			"persen": 9
 		}
 	],
 	"proyekPabrik": [
