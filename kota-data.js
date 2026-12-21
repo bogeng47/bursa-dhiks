@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797824204811,
+	"updated": 1797824384752,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 15677,
+		"TANAH": 15708,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 10644,
-		"APARTEMEN": 28329,
-		"KOSPREM": 61207,
-		"RUKOPREM": 129381,
-		"APARTPREM": 315790,
-		"KANTOR": 938507,
-		"RUMAH": 109380
+		"RUKO": 10664,
+		"APARTEMEN": 28390,
+		"KOSPREM": 61270,
+		"RUKOPREM": 129783,
+		"APARTPREM": 315802,
+		"KANTOR": 937681,
+		"RUMAH": 109434
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 46
 			},
-			"totalNilai": 5382063
+			"totalNilai": 5383811
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -250,7 +250,7 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 4
 			},
-			"totalNilai": 2217344
+			"totalNilai": 2216597
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -266,7 +266,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1452435
+			"totalNilai": 1451849
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -278,7 +278,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1383316
+			"totalNilai": 1385214
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -287,7 +287,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 15677
+			"totalNilai": 15708
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -296,7 +296,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 15677
+			"totalNilai": 15708
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -618,7 +618,7 @@ var KOTA = {
 			"mulai": 1797817415184,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 3
+			"persen": 4
 		},
 		{
 			"id": 1797817415339,
@@ -628,7 +628,7 @@ var KOTA = {
 			"mulai": 1797817415339,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 3
+			"persen": 4
 		},
 		{
 			"id": 1797817417315,
@@ -638,7 +638,7 @@ var KOTA = {
 			"mulai": 1797817417315,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 3
+			"persen": 4
 		},
 		{
 			"id": 1797817418271,
@@ -648,7 +648,7 @@ var KOTA = {
 			"mulai": 1797817418271,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 3
+			"persen": 4
 		},
 		{
 			"id": 1797817419787,
@@ -658,7 +658,7 @@ var KOTA = {
 			"mulai": 1797817419787,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 3
+			"persen": 4
 		},
 		{
 			"id": 1797817421299,
@@ -668,7 +668,7 @@ var KOTA = {
 			"mulai": 1797817421299,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 3
+			"persen": 4
 		},
 		{
 			"id": 1797817422666,
@@ -678,7 +678,7 @@ var KOTA = {
 			"mulai": 1797817422666,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 3
+			"persen": 4
 		},
 		{
 			"id": 1797817423954,
@@ -688,7 +688,7 @@ var KOTA = {
 			"mulai": 1797817423954,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 3
+			"persen": 4
 		}
 	],
 	"proyekPabrik": [
