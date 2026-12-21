@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797812318028,
+	"updated": 1797812686776,
 	"apiBase": "",
 	"toko": [
 		{
@@ -171,16 +171,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 14167,
+		"TANAH": 14178,
 		"KONTRAKAN": 1555,
 		"KOS": 1150,
-		"RUKO": 9536,
-		"APARTEMEN": 25839,
-		"KOSPREM": 56433,
-		"RUKOPREM": 117454,
-		"APARTPREM": 287311,
-		"KANTOR": 869628,
-		"RUMAH": 100779
+		"RUKO": 9543,
+		"APARTEMEN": 25881,
+		"KOSPREM": 56515,
+		"RUKOPREM": 117452,
+		"APARTPREM": 288144,
+		"KANTOR": 871996,
+		"RUMAH": 100958
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -209,7 +209,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 66
 			},
-			"totalNilai": 5198576
+			"totalNilai": 5210352
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -221,7 +221,7 @@ var KOTA = {
 				"TANAH": 32,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1458993
+			"totalNilai": 1461376
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -237,7 +237,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1338299
+			"totalNilai": 1341761
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -247,7 +247,7 @@ var KOTA = {
 				"KANTOR": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 883795
+			"totalNilai": 886174
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -256,7 +256,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14167
+			"totalNilai": 14178
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -265,7 +265,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14167
+			"totalNilai": 14178
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -287,7 +287,7 @@ var KOTA = {
 			"mulai": 1797688225533,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 71
+			"persen": 72
 		},
 		{
 			"id": 1797688228607,
@@ -297,7 +297,7 @@ var KOTA = {
 			"mulai": 1797688228607,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 71
+			"persen": 72
 		},
 		{
 			"id": 1797688262506,
@@ -307,7 +307,7 @@ var KOTA = {
 			"mulai": 1797688262506,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 71
+			"persen": 72
 		},
 		{
 			"id": 1797688285116,
