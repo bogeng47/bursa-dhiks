@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797829551815,
+	"updated": 1797829671183,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 16151,
+		"TANAH": 16188,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 11051,
-		"APARTEMEN": 29324,
-		"KOSPREM": 62881,
-		"RUKOPREM": 134728,
-		"APARTPREM": 326001,
-		"KANTOR": 979350,
-		"RUMAH": 114531
+		"RUKO": 11053,
+		"APARTEMEN": 29351,
+		"KOSPREM": 62817,
+		"RUKOPREM": 134712,
+		"APARTPREM": 325967,
+		"KANTOR": 980375,
+		"RUMAH": 114494
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -233,13 +233,13 @@ var KOTA = {
 				"KANTOR": 1,
 				"APARTPREM": 9,
 				"KOS": 1,
-				"RUMAH": 5,
+				"RUMAH": 6,
 				"RUKOPREM": 1,
 				"KOSPREM": 1,
 				"APARTEMEN": 5,
-				"TANAH": 46
+				"TANAH": 59
 			},
-			"totalNilai": 5574360
+			"totalNilai": 5901589
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -250,7 +250,7 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 4
 			},
-			"totalNilai": 2299505
+			"totalNilai": 2300431
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -262,7 +262,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 2
 			},
-			"totalNilai": 1758262
+			"totalNilai": 1759326
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -278,7 +278,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1511464
+			"totalNilai": 1512558
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -287,7 +287,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16151
+			"totalNilai": 16188
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -296,7 +296,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16151
+			"totalNilai": 16188
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -318,7 +318,7 @@ var KOTA = {
 			"mulai": 1797769116218,
 			"butuhJam": 48,
 			"progres": 24,
-			"persen": 84
+			"persen": 85
 		},
 		{
 			"id": 1797781759696,
@@ -689,7 +689,7 @@ var KOTA = {
 			"jenis": "berat",
 			"mulai": 1797640361804,
 			"selesai": 1797899561804,
-			"persen": 72
+			"persen": 73
 		}
 	],
 	"proyekKota": {
