@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797817182509,
+	"updated": 1797817242382,
 	"apiBase": "",
 	"toko": [
 		{
@@ -106,21 +106,6 @@ var KOTA = {
 					"stok": 100
 				}
 			]
-		},
-		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"nama": "TOKO SERBADA",
-			"jenis": "bangunan",
-			"owner": "w5ccb6284d248",
-			"rak": [
-				{
-					"id": "bata",
-					"nama": "Bata Merah (100)",
-					"harga": 50000,
-					"stok": 500
-				}
-			]
 		}
 	],
 	"pabrik": [
@@ -222,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 14894,
+		"TANAH": 14907,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 10033,
-		"APARTEMEN": 27341,
-		"KOSPREM": 59183,
-		"RUKOPREM": 123718,
-		"APARTPREM": 303176,
-		"KANTOR": 909496,
-		"RUMAH": 104867
+		"RUKO": 10028,
+		"APARTEMEN": 27336,
+		"KOSPREM": 59158,
+		"RUKOPREM": 123783,
+		"APARTPREM": 302882,
+		"KANTOR": 909821,
+		"RUMAH": 105030
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -258,9 +243,9 @@ var KOTA = {
 				"RUKOPREM": 1,
 				"KOSPREM": 1,
 				"APARTEMEN": 5,
-				"TANAH": 62
+				"TANAH": 55
 			},
-			"totalNilai": 5406620
+			"totalNilai": 5301586
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -271,7 +256,7 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 3
 			},
-			"totalNilai": 1833918
+			"totalNilai": 1833374
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -287,7 +272,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1402349
+			"totalNilai": 1402572
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -299,7 +284,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1327822
+			"totalNilai": 1327988
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -308,7 +293,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14894
+			"totalNilai": 14907
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -317,7 +302,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14894
+			"totalNilai": 14907
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -557,6 +542,76 @@ var KOTA = {
 			"nama": "mawas aja",
 			"kode": "APARTPREM",
 			"mulai": 1797816851858,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797817199435,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797817199435,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797817205483,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797817205483,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797817206953,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797817206953,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797817208265,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797817208265,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797817209726,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797817209726,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797817211003,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797817211003,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797817212418,
+			"pemilik": "w5ccb6284d248",
+			"nama": "mawas aja",
+			"kode": "APARTPREM",
+			"mulai": 1797817212418,
 			"butuhJam": 48,
 			"progres": 0,
 			"persen": 0
