@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797816104353,
+	"updated": 1797816165845,
 	"apiBase": "",
 	"toko": [
 		{
@@ -207,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 14778,
+		"TANAH": 14777,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 9968,
-		"APARTEMEN": 27193,
-		"KOSPREM": 58777,
-		"RUKOPREM": 122421,
-		"APARTPREM": 300834,
-		"KANTOR": 908292,
-		"RUMAH": 104113
+		"RUKO": 9969,
+		"APARTEMEN": 27175,
+		"KOSPREM": 58745,
+		"RUKOPREM": 122748,
+		"APARTPREM": 301013,
+		"KANTOR": 908832,
+		"RUMAH": 104029
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -245,7 +245,18 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 66
 			},
-			"totalNilai": 5430045
+			"totalNilai": 5431915
+		},
+		{
+			"jid": "wcc95a402ed01",
+			"nama": "Kamiya",
+			"bot": false,
+			"items": {
+				"KANTOR": 1,
+				"TANAH": 1,
+				"APARTPREM": 2
+			},
+			"totalNilai": 1525635
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -257,7 +268,7 @@ var KOTA = {
 				"TANAH": 32,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1525816
+			"totalNilai": 1525435
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -273,18 +284,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1397488
-		},
-		{
-			"jid": "wcc95a402ed01",
-			"nama": "Kamiya",
-			"bot": false,
-			"items": {
-				"KANTOR": 1,
-				"TANAH": 1,
-				"APARTPREM": 1
-			},
-			"totalNilai": 1223904
+			"totalNilai": 1398103
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -293,7 +293,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14778
+			"totalNilai": 14777
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -302,7 +302,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14778
+			"totalNilai": 14777
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -317,16 +317,6 @@ var KOTA = {
 	"listings": [],
 	"proyek": [
 		{
-			"id": 1797688228607,
-			"pemilik": "wcc95a402ed01",
-			"nama": "Kamiya",
-			"kode": "APARTPREM",
-			"mulai": 1797688228607,
-			"butuhJam": 48,
-			"progres": 2,
-			"persen": 78
-		},
-		{
 			"id": 1797688262506,
 			"pemilik": "wcc95a402ed01",
 			"nama": "Kamiya",
@@ -334,7 +324,7 @@ var KOTA = {
 			"mulai": 1797688262506,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 73
+			"persen": 74
 		},
 		{
 			"id": 1797688285116,
@@ -344,7 +334,7 @@ var KOTA = {
 			"mulai": 1797688285116,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 73
+			"persen": 74
 		},
 		{
 			"id": 1797768989525,
