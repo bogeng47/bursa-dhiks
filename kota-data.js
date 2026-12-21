@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797859734800,
+	"updated": 1797860034572,
 	"apiBase": "",
 	"toko": [
 		{
@@ -207,26 +207,26 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 19171,
-		"KONTRAKAN": 1583,
-		"KOS": 1171,
-		"RUKO": 13410,
-		"APARTEMEN": 36776,
-		"KOSPREM": 75922,
-		"RUKOPREM": 157281,
-		"APARTPREM": 397272,
-		"KANTOR": 1212993,
-		"RUMAH": 136089
+		"TANAH": 19617,
+		"KONTRAKAN": 1616,
+		"KOS": 1197,
+		"RUKO": 13781,
+		"APARTEMEN": 37468,
+		"KOSPREM": 77413,
+		"RUKOPREM": 161299,
+		"APARTPREM": 406416,
+		"KANTOR": 1239466,
+		"RUMAH": 139351
 	},
 	"penghuni": {
 		"TANAH": 0,
 		"KONTRAKAN": 5,
 		"KOS": 5,
-		"RUKO": 2,
-		"APARTEMEN": 7,
-		"KOSPREM": 11,
-		"RUKOPREM": 5,
-		"APARTPREM": 10,
+		"RUKO": 3,
+		"APARTEMEN": 6,
+		"KOSPREM": 12,
+		"RUKOPREM": 6,
+		"APARTPREM": 9,
 		"KANTOR": 0,
 		"RUMAH": 1
 	},
@@ -245,7 +245,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 105
 			},
-			"totalNilai": 8433456
+			"totalNilai": 8626766
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -256,7 +256,7 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 4
 			},
-			"totalNilai": 2821252
+			"totalNilai": 2884747
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -268,7 +268,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 3
 			},
-			"totalNilai": 2544592
+			"totalNilai": 2600416
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -284,7 +284,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1856807
+			"totalNilai": 1898146
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -294,7 +294,7 @@ var KOTA = {
 				"KOS": 1,
 				"APARTEMEN": 1
 			},
-			"totalNilai": 37947
+			"totalNilai": 38665
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -303,7 +303,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 19171
+			"totalNilai": 19617
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -312,7 +312,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 19171
+			"totalNilai": 19617
 		}
 	],
 	"listings": [],
@@ -324,8 +324,8 @@ var KOTA = {
 			"kode": "APARTPREM",
 			"mulai": 1797781765496,
 			"butuhJam": 48,
-			"progres": 6,
-			"persen": 57
+			"progres": 8,
+			"persen": 61
 		},
 		{
 			"id": 1797816204976,
