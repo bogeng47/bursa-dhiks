@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797868193536,
+	"updated": 1797868313984,
 	"apiBase": "",
 	"toko": [
 		{
@@ -207,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 19259030,
-		"KONTRAKAN": 3846980,
-		"KOS": 1924372,
-		"RUKO": 12785788,
-		"APARTEMEN": 31954943,
-		"KOSPREM": 83377453,
-		"RUKOPREM": 147736065,
-		"APARTPREM": 403673958,
-		"KANTOR": 1306273809,
-		"RUMAH": 127884325
+		"TANAH": 19266365,
+		"KONTRAKAN": 3848459,
+		"KOS": 1924119,
+		"RUKO": 12790044,
+		"APARTEMEN": 31991194,
+		"KOSPREM": 83404893,
+		"RUKOPREM": 147793836,
+		"APARTPREM": 404117494,
+		"KANTOR": 1307350627,
+		"RUMAH": 127963767
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -244,7 +244,7 @@ var KOTA = {
 				"KOSPREM": 1,
 				"TANAH": 8
 			},
-			"totalNilai": 2884384830
+			"totalNilai": 2886730684
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -260,7 +260,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1946121265
+			"totalNilai": 1947784799
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -269,7 +269,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 1306273809
+			"totalNilai": 1307350627
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -280,7 +280,7 @@ var KOTA = {
 				"APARTEMEN": 10,
 				"TANAH": 4
 			},
-			"totalNilai": 652354200
+			"totalNilai": 652904934
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -289,7 +289,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 19259030
+			"totalNilai": 19266365
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -298,7 +298,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 19259030
+			"totalNilai": 19266365
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -307,7 +307,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 1924372
+			"totalNilai": 1924119
 		}
 	],
 	"listings": [],
@@ -319,8 +319,8 @@ var KOTA = {
 			"kode": "APARTPREM",
 			"mulai": 1797863159589,
 			"butuhJam": 48,
-			"progres": 40,
-			"persen": 86
+			"progres": 44,
+			"persen": 94
 		},
 		{
 			"id": 1797863166998,
