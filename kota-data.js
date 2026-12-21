@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797828471279,
+	"updated": 1797828952022,
 	"apiBase": "",
 	"toko": [
 		{
@@ -201,16 +201,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 16075,
+		"TANAH": 16110,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 10977,
-		"APARTEMEN": 29147,
-		"KOSPREM": 62920,
-		"RUKOPREM": 133504,
-		"APARTPREM": 323339,
-		"KANTOR": 972979,
-		"RUMAH": 113091
+		"RUKO": 11015,
+		"APARTEMEN": 29273,
+		"KOSPREM": 62987,
+		"RUKOPREM": 134107,
+		"APARTPREM": 325125,
+		"KANTOR": 976364,
+		"RUMAH": 113902
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -239,7 +239,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 46
 			},
-			"totalNilai": 5531265
+			"totalNilai": 5557689
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -250,7 +250,7 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 4
 			},
-			"totalNilai": 2282410
+			"totalNilai": 2292974
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -266,7 +266,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1500512
+			"totalNilai": 1506763
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -278,7 +278,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1421811
+			"totalNilai": 1428369
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -287,7 +287,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16075
+			"totalNilai": 16110
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -296,7 +296,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 16075
+			"totalNilai": 16110
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -498,7 +498,7 @@ var KOTA = {
 			"mulai": 1797816838252,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 6
+			"persen": 7
 		},
 		{
 			"id": 1797816842857,
@@ -508,7 +508,7 @@ var KOTA = {
 			"mulai": 1797816842857,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 6
+			"persen": 7
 		},
 		{
 			"id": 1797816847675,
@@ -518,7 +518,7 @@ var KOTA = {
 			"mulai": 1797816847675,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 6
+			"persen": 7
 		},
 		{
 			"id": 1797816851858,
@@ -528,7 +528,7 @@ var KOTA = {
 			"mulai": 1797816851858,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 6
+			"persen": 7
 		},
 		{
 			"id": 1797817199435,
