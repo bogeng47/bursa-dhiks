@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797868973554,
+	"updated": 1797869393406,
 	"apiBase": "",
 	"toko": [
 		{
@@ -55,7 +55,7 @@ var KOTA = {
 					"id": "besi",
 					"nama": "Besi Beton",
 					"harga": 127500,
-					"stok": 100
+					"stok": 60
 				},
 				{
 					"id": "kayu",
@@ -207,16 +207,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 19296863,
-		"KONTRAKAN": 3861303,
-		"KOS": 1929096,
-		"RUKO": 12835658,
-		"APARTEMEN": 32116167,
-		"KOSPREM": 83691610,
-		"RUKOPREM": 148146146,
-		"APARTPREM": 404741368,
-		"KANTOR": 1308387647,
-		"RUMAH": 128478790
+		"TANAH": 19354172,
+		"KONTRAKAN": 3868576,
+		"KOS": 1934609,
+		"RUKO": 12859288,
+		"APARTEMEN": 32229412,
+		"KOSPREM": 83884238,
+		"RUKOPREM": 148513808,
+		"APARTPREM": 405368353,
+		"KANTOR": 1309419745,
+		"RUMAH": 128746216
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -244,7 +244,7 @@ var KOTA = {
 				"KOSPREM": 1,
 				"TANAH": 8
 			},
-			"totalNilai": 2891448509
+			"totalNilai": 2895561130
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -260,7 +260,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1950240618
+			"totalNilai": 1952488715
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -269,7 +269,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 1308387647
+			"totalNilai": 1309419745
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -277,10 +277,9 @@ var KOTA = {
 			"bot": false,
 			"items": {
 				"RUMAH": 2,
-				"APARTEMEN": 10,
-				"TANAH": 4
+				"APARTEMEN": 10
 			},
-			"totalNilai": 655306702
+			"totalNilai": 579786552
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -289,7 +288,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 19296863
+			"totalNilai": 19354172
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -298,7 +297,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 19296863
+			"totalNilai": 19354172
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -307,7 +306,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 1929096
+			"totalNilai": 1934609
 		}
 	],
 	"listings": [],
@@ -678,6 +677,46 @@ var KOTA = {
 			"nama": "Kamiya",
 			"kode": "APARTPREM",
 			"mulai": 1797868125618,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797869322418,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797869322418,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797869329623,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797869329623,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797869353665,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797869353665,
+			"butuhJam": 48,
+			"progres": 0,
+			"persen": 0
+		},
+		{
+			"id": 1797869361546,
+			"pemilik": "w9f5198c5a27e",
+			"nama": "Kamiya",
+			"kode": "APARTPREM",
+			"mulai": 1797869361546,
 			"butuhJam": 48,
 			"progres": 0,
 			"persen": 0
