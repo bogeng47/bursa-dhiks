@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797863214272,
+	"updated": 1797863329086,
 	"apiBase": "",
 	"toko": [
 		{
@@ -521,7 +521,7 @@ var KOTA = {
 			"jenis": "berat",
 			"mulai": 1797640361804,
 			"selesai": 1797899561804,
-			"persen": 85
+			"persen": 86
 		}
 	],
 	"proyekKota": null
