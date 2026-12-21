@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797816885167,
+	"updated": 1797817182509,
 	"apiBase": "",
 	"toko": [
 		{
@@ -106,6 +106,21 @@ var KOTA = {
 					"stok": 100
 				}
 			]
+		},
+		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"nama": "TOKO SERBADA",
+			"jenis": "bangunan",
+			"owner": "w5ccb6284d248",
+			"rak": [
+				{
+					"id": "bata",
+					"nama": "Bata Merah (100)",
+					"harga": 50000,
+					"stok": 500
+				}
+			]
 		}
 	],
 	"pabrik": [
@@ -207,16 +222,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 14856,
+		"TANAH": 14894,
 		"KONTRAKAN": 1583,
 		"KOS": 1171,
-		"RUKO": 10007,
-		"APARTEMEN": 27310,
-		"KOSPREM": 59052,
-		"RUKOPREM": 122902,
-		"APARTPREM": 302546,
-		"KANTOR": 909926,
-		"RUMAH": 104741
+		"RUKO": 10033,
+		"APARTEMEN": 27341,
+		"KOSPREM": 59183,
+		"RUKOPREM": 123718,
+		"APARTPREM": 303176,
+		"KANTOR": 909496,
+		"RUMAH": 104867
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -245,7 +260,7 @@ var KOTA = {
 				"APARTEMEN": 5,
 				"TANAH": 62
 			},
-			"totalNilai": 5397292
+			"totalNilai": 5406620
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -256,7 +271,7 @@ var KOTA = {
 				"TANAH": 1,
 				"APARTPREM": 3
 			},
-			"totalNilai": 1832420
+			"totalNilai": 1833918
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -272,7 +287,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1401852
+			"totalNilai": 1402349
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -284,7 +299,7 @@ var KOTA = {
 				"TANAH": 18,
 				"APARTPREM": 1
 			},
-			"totalNilai": 1325636
+			"totalNilai": 1327822
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -293,7 +308,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14856
+			"totalNilai": 14894
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -302,7 +317,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 14856
+			"totalNilai": 14894
 		},
 		{
 			"jid": "wdf804cfc56a2",
