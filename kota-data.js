@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797936387937,
+	"updated": 1797936688015,
 	"apiBase": "",
 	"toko": [
 		{
@@ -170,6 +170,18 @@ var KOTA = {
 			"jenis": "berat"
 		},
 		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"owner": "w5ccb6284d248",
+			"jenis": "berat"
+		},
+		{
+			"kode": "ZC",
+			"perusahaan": "Zuto Corporation",
+			"owner": "wae0c4cf08c54",
+			"jenis": "teknologi"
+		},
+		{
 			"kode": "ZC",
 			"perusahaan": "Zuto Corporation",
 			"owner": "wae0c4cf08c54",
@@ -213,16 +225,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 25263635,
-		"KONTRAKAN": 5022548,
-		"KOS": 2510149,
-		"RUKO": 16768261,
-		"APARTEMEN": 41980712,
-		"KOSPREM": 109132952,
-		"RUKOPREM": 193257734,
-		"APARTPREM": 527207600,
-		"KANTOR": 1706262805,
-		"RUMAH": 167851742
+		"TANAH": 25251122,
+		"KONTRAKAN": 5026061,
+		"KOS": 2510681,
+		"RUKO": 16760640,
+		"APARTEMEN": 41942102,
+		"KOSPREM": 109062059,
+		"RUKOPREM": 193192051,
+		"APARTPREM": 526914053,
+		"KANTOR": 1704602182,
+		"RUMAH": 167704931
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -250,7 +262,7 @@ var KOTA = {
 				"KOSPREM": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 7143042870
+			"totalNilai": 7137619590
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -266,7 +278,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 2543394722
+			"totalNilai": 2541214016
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -275,7 +287,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 1706262805
+			"totalNilai": 1704602182
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -285,7 +297,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 10
 			},
-			"totalNilai": 755510604
+			"totalNilai": 754830882
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -294,7 +306,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 25263635
+			"totalNilai": 25251122
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -303,7 +315,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 25263635
+			"totalNilai": 25251122
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -312,7 +324,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 2510149
+			"totalNilai": 2510681
 		}
 	],
 	"listings": [],
@@ -828,6 +840,16 @@ var KOTA = {
 			"persen": 37
 		}
 	],
-	"proyekPabrik": [],
+	"proyekPabrik": [
+		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"owner": "w5ccb6284d248",
+			"jenis": "berat",
+			"mulai": 1797936648434,
+			"selesai": 1798195848434,
+			"persen": 0
+		}
+	],
 	"proyekKota": null
 };
