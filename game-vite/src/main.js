@@ -663,12 +663,17 @@ function papanJalan(teks, x, z) {
 	const lb = labelSprite(teks, { size: 40, color: "#ffffff", h: 0.8, maxW: 4.2 }); lb.position.set(0, 3.1, 0.35); g.add(lb);
 	g.position.set(x, 0, z); scene.add(g);
 }
-papanJalan("Jl. Utama", 7, 15.4); papanJalan("Jl. Niaga", 7, 59.8); papanJalan("Jl. Industri", 7, 69.8);
+papanJalan("Jl. Utama", 7, 15.4); papanJalan("Jl. Niaga", 7, 59.8); papanJalan("Jl. Selatan", 7, 69.8); papanJalan("Jl. Industri", 7, 111.8); papanJalan("Jl. Barat", -55, 15.4); papanJalan("Jl. Timur", 55, 15.4);
+zebraCross(-52, 10, true); zebraCross(52, 10, true); zebraCross(0, 56, false); zebraCross(-52, 56, true);
 for (let x = -96; x <= 96; x += 32) { lampuJalan(x, 52.4); }
 for (let z = -76; z <= 44; z += 24) { lampuJalan(-48.4, z); lampuJalan(48.4, z); }
 // [TATA-LETAK 2026-12-22] jalan lingkungan/akses per segmen: aspal + trotoar + garis tengah,
 // semua masuk daftar instancing (2 draw call total), nyambung ke jalan vertikal x=+-52.
 const SEG_JALAN = [], SEG_TROTOAR = [];
+const KOTAK_DETAIL = []; // [DETAIL-RP 2026-12-22] kotak kecil kota (halte, tong sampah, pot, pagar, kios, motor parkir, bangunan dekoratif) -> InstancedMesh per warna
+const kotakDetail = (x, y, z, sx, sy, sz, c) => KOTAK_DETAIL.push({ x, y, z, sx, sy, sz, c });
+const ZEBRA = []; // zebra cross tambahan -> 1 InstancedMesh
+const zebraCross = (x, z, vertikal) => { for (let i = -2; i <= 2; i++) ZEBRA.push(vertikal ? [x, z + i * 2.1, 6.2, 1.1] : [x + i * 2.1, z, 1.1, 6.2]); };
 function jalanSeg(z, x1 = -52, x2 = 52, w = 6) {
 	const mid = (x1 + x2) / 2, len = x2 - x1;
 	SEG_JALAN.push([mid, z, len, w]);
@@ -810,9 +815,11 @@ if (tokoList.length) {
 	const lbN = labelSprite("KAWASAN NIAGA", { color: "#7ee2a8", size: 40, h: 1.9, maxW: 16 });
 	lbN.position.set(0, 15, niagaZ + 7); grupKota.add(lbN);
 }
-// kawasan industri: pabrik asli punya perusahaan, di selatan kawasan niaga
-const industriZ = 76;
-jalan(66, 6);
+// [TATA-LETAK] kawasan industri dipindah agak jauh ke selatan (perintah Dhika: pabrik agak
+// jauhan dari permukiman), dipisah sabuk hijau + deret gudang dekoratif, tapi tetap nyambung:
+// Jl. Industri (z=107) ketemu jalan vertikal x=+-52 yang diperpanjang ke selatan.
+const industriZ = 118;
+jalan(66, 6); // Jl. Selatan: penghubung niaga -> sabuk hijau -> industri
 for (let x = -96; x <= 96; x += 32) lampuJalan(x, 62.4);
 const pabrikList = (typeof KOTA !== "undefined" && KOTA.pabrik) || [];
 const JENIS_NAMA = { makanan: "Makanan", berat: "Berat", teknologi: "Teknologi" };
@@ -821,6 +828,11 @@ const proyekPabrikList = KOTA.proyekPabrik || []; // [PROYEK-KONSTRUKSI] pabrik 
 const slotIndustri = Math.max(6, pabrikList.length + proyekPabrikList.length);
 const perRowIndustri = Math.min(8, slotIndustri); // [TATA-LETAK] maks 8 kavling/baris, sisanya baris berikutnya di selatan
 const barisIndustri = Math.ceil(slotIndustri / perRowIndustri);
+jalanSeg(107, -68, 68); // Jl. Industri: jalan depan deret pabrik pertama
+jalanV(-52, 6, 118, 68); jalanV(52, 6, 118, 68); // perpanjangan Jl. Barat/Timur sampai kawasan industri
+SEG_TROTOAR.push([-55.8, 118, 1.6, 68], [-48.2, 118, 1.6, 68], [48.2, 118, 1.6, 68], [55.8, 118, 1.6, 68]);
+for (let z = 92; z <= 140; z += 24) { lampuJalan(-48.4, z); lampuJalan(48.4, z); }
+zebraCross(0, 107, false);
 for (let bI = 1; bI < barisIndustri; bI++) jalanSeg(industriZ + (bI - 0.5) * PITCH_BARIS, -68, 68); // jalan akses antar baris pabrik/proyek pabrik
 for (let s = 0; s < slotIndustri; s++) {
 	const colI = s % perRowIndustri, barisI = Math.floor(s / perRowIndustri);
@@ -848,7 +860,7 @@ for (let s = 0; s < slotIndustri; s++) {
 }
 if (pabrikList.length) {
 	const lbI = labelSprite("KAWASAN INDUSTRI", { color: "#ffa94d", size: 40, h: 1.9, maxW: 16 });
-	lbI.position.set(0, 16, industriZ + 7); grupKota.add(lbI);
+	lbI.position.set(0, 16, industriZ - 14); // di atas Jl. Industri grupKota.add(lbI);
 }
 const POHON_KOTA = []; // [THREEJS-UPGRADE] pohon kota/taman/alun-alun -> InstancedMesh per bagian
 // awan kotak ala Minecraft, melayang pelan
@@ -954,6 +966,93 @@ if (KOTA.proyekKota) {
 	COLLIDERS.push({ minX: 88.4, maxX: 95.6, minZ: 6.4, maxZ: 13.6, info: infoPk });
 	SEMUA_INFO.push(infoPk);
 	fokusMap["proyekkota"] = { x: 92, z: 10, tinggi: 24, jarak: 34 };
+}
+
+// [DETAIL-RP + BANGUNAN ACAK 2026-12-22] perintah Dhika: kota dikasih detail kecil selayaknya
+// game RP + bangunan random buat ngisi kota. Semua kotak masuk KOTAK_DETAIL (instancing per
+// warna, material Lambert flat) jadi draw call tetap kecil. Bangunan dekoratif BUKAN properti
+// member: ga masuk data bot, ga bisa dimasuki, cuma pengisi kota + collider biar ga ditembus.
+{
+	const WARNA_DEKOR = [0xe8dcc0, 0xc96f4a, 0x9db38a, 0x8aa5b8, 0xd9b36c, 0xb8a888, 0xa88f7a, 0x7a9e7e];
+	const WARNA_ATAP_DEKOR = [0x8a3b2a, 0x5a4a3a, 0x4a5a4a, 0x6b4a35];
+	let sdD = 777; const rndD = () => { sdD = (sdD * 16807) % 2147483647; return sdD / 2147483647; };
+	const bangunanDekor = (x, z, sisiPintu) => {
+		const w = 8 + rndD() * 3, d = 7 + rndD() * 2, h = 4.5 + rndD() * 8.5;
+		const warna = WARNA_DEKOR[Math.floor(rndD() * WARNA_DEKOR.length)];
+		const atap = WARNA_ATAP_DEKOR[Math.floor(rndD() * WARNA_ATAP_DEKOR.length)];
+		kotakDetail(x, 0.25, z, 13, 0.5, 13, 0x9a958a); // pad
+		kotakDetail(x, 0.5 + h / 2, z, w, h, d, warna); // badan
+		kotakDetail(x, 0.5 + h + 0.42, z, w + 0.9, 0.85, d + 0.9, atap); // atap lapis 1
+		kotakDetail(x, 0.5 + h + 1.27, z, w - 0.8, 0.85, d - 0.8, atap); // atap lapis 2
+		const lantai = Math.max(1, Math.round(h / 3.2));
+		for (let i = 0; i < lantai; i++) { // strip jendela di muka bangunan
+			const y = 2.2 + i * 3.1; if (y > h) break;
+			if (sisiPintu === "S") kotakDetail(x, y, z + d / 2 + 0.06, w * 0.72, 1.1, 0.12, 0x2e3a42);
+			else if (sisiPintu === "E") kotakDetail(x + w / 2 + 0.06, y, z, 0.12, 1.1, d * 0.72, 0x2e3a42);
+			else kotakDetail(x - w / 2 - 0.06, y, z, 0.12, 1.1, d * 0.72, 0x2e3a42);
+		}
+		if (sisiPintu === "S") { kotakDetail(x, 1.6, z + d / 2 + 0.08, 1.6, 3.2, 0.16, 0x5a4230); kotakDetail(x, 3.3, z + d / 2 + 1.1, w * 0.8, 0.35, 2.2, 0xd8574a); }
+		else if (sisiPintu === "E") { kotakDetail(x + w / 2 + 0.08, 1.6, z, 0.16, 3.2, 1.6, 0x5a4230); kotakDetail(x + w / 2 + 1.1, 3.3, z, 2.2, 0.35, d * 0.8, 0xd8574a); }
+		else { kotakDetail(x - w / 2 - 0.08, 1.6, z, 0.16, 3.2, 1.6, 0x5a4230); kotakDetail(x - w / 2 - 1.1, 3.3, z, 2.2, 0.35, d * 0.8, 0xd8574a); }
+		const infoD = { judul: "🏠 Bangunan Warga", pemilik: "Warga Kota Dhiks", kode: "RUKO", jid: null, nilai: 0, penghuni: 0, contoh: true, dekor: true, x, z };
+		COLLIDERS.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, info: infoD });
+	};
+	// deret barat & timur permukiman (menghadap Jl. Barat/Timur), sebagian slot dikosongkan buat pohon
+	for (let i = 0; i < 9; i++) { const z = -6 - i * PITCH_BARIS; if (i % 4 === 3) { POHON_KOTA.push([-74, z, 1.5], [-70, z + 5, 1.2]); continue; } bangunanDekor(-74, z, "E"); }
+	for (let i = 0; i < 8; i++) { const z = -28 - i * PITCH_BARIS; if (i % 4 === 2) { POHON_KOTA.push([74, z, 1.5], [70, z - 5, 1.2]); continue; } bangunanDekor(74, z, "W"); }
+	// deret gudang/ruko dekoratif di Jl. Selatan, penyangga sebelum sabuk hijau industri
+	for (let i = 0; i < 6; i++) bangunanDekor(-42.5 + i * CELL, 78, "S");
+	for (let x = -60; x <= 60; x += 15) POHON_KOTA.push([x + ((x / 15) % 2) * 4, 94, 1.45]); // sabuk hijau pemisah industri
+	const lbSabuk = labelSprite("SABUK HIJAU", { color: "#8fce9f", size: 34, h: 1.3, maxW: 10 }); lbSabuk.position.set(0, 9, 94); grupKota.add(lbSabuk);
+
+	// halte bus: tiang + atap + bangku + papan kecil
+	const halte = (x, z, hadapUtara) => {
+		const sgn = hadapUtara ? -1 : 1;
+		for (const dx of [-2.6, 2.6]) kotakDetail(x + dx, 1.5, z + sgn * 1.1, 0.28, 3, 0.28, 0x3a4a63);
+		kotakDetail(x, 3.15, z, 6.4, 0.3, 2.8, 0x1e5631);
+		kotakDetail(x, 0.85, z + sgn * 0.9, 4.6, 0.22, 0.9, 0x8a6242);
+		kotakDetail(x, 2.1, z - sgn * 1.25, 1.5, 1.1, 0.14, 0xf2e3a1);
+	};
+	halte(-30, 17.5, true); halte(30, 2.5, false); halte(-24, 61.5, true); halte(24, 103.5, false);
+	// tong sampah + pot tanaman di trotoar jalan utama/niaga/alun-alun
+	for (let x = -72; x <= 72; x += 24) { kotakDetail(x, 0.55, 15.4, 0.9, 1.1, 0.9, 0x2e6b3e); kotakDetail(x + 12, 0.55, 4.6, 0.9, 1.1, 0.9, 0x2e6b3e); }
+	for (let x = -48; x <= 48; x += 24) kotakDetail(x, 0.55, 59.8, 0.9, 1.1, 0.9, 0x2e6b3e);
+	for (const [px, pz] of [[72, 26], [112, 26], [72, -6], [112, -6], [-58, 20], [-110, 20], [-58, 48], [-110, 48]]) {
+		kotakDetail(px, 0.5, pz, 1.5, 1, 1.5, 0xa85a3a); kotakDetail(px, 1.45, pz, 1.25, 0.95, 1.25, 0x4c8f31);
+	}
+	// pagar kayu keliling taman kota (celah gerbang di sisi timur)
+	for (let x = -110; x <= -58; x += 4) { kotakDetail(x, 0.6, 17.5, 0.24, 1.2, 0.24, 0x8a6242); kotakDetail(x, 0.6, 50.5, 0.24, 1.2, 0.24, 0x8a6242); }
+	for (let z = 21.5; z <= 46.5; z += 4) { kotakDetail(-111.5, 0.6, z, 0.24, 1.2, 0.24, 0x8a6242); if (Math.abs(z - 34) > 3) kotakDetail(-56.5, 0.6, z, 0.24, 1.2, 0.24, 0x8a6242); }
+	// bangku alun-alun menghadap plaza
+	for (const [bx, bz] of [[80, 22], [104, 22], [80, -2], [104, -2]]) { kotakDetail(bx, 0.75, bz, 3.2, 0.22, 0.9, 0x8a6242); kotakDetail(bx, 0.38, bz, 2.8, 0.75, 0.7, 0x6b4a35); }
+	// air mancur alun-alun (bak + tiang + permukaan air biru flat)
+	{
+		const bak = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.7, 1, 10), new THREE.MeshLambertMaterial({ color: 0xb8ae96 }));
+		bak.position.set(104, 0.5, 10); bak.castShadow = true; grupKota.add(bak);
+		const air = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 0.25, 10), new THREE.MeshLambertMaterial({ color: 0x4a90c2 }));
+		air.position.set(104, 1.05, 10); grupKota.add(air);
+		kotakDetail(104, 2, 10, 0.7, 2.2, 0.7, 0xb8ae96); kotakDetail(104, 3.35, 10, 1.7, 0.5, 1.7, 0x4a90c2);
+	}
+	// warung/kios kecil: badan + atap + meja depan + label
+	const warung = (x, z, nama) => {
+		kotakDetail(x, 1.4, z, 4.6, 2.8, 3.6, 0xe8dcc0);
+		kotakDetail(x, 3.05, z, 5.6, 0.35, 4.8, 0xd8574a);
+		kotakDetail(x, 1.05, z + 2.4, 4.2, 0.22, 1.1, 0x8a6242);
+		kotakDetail(x - 1.4, 0.55, z + 3.4, 0.8, 1.1, 0.8, 0x2e6b3e); kotakDetail(x + 1.5, 0.4, z + 3.4, 0.7, 0.8, 0.7, 0xa85a3a);
+		const lb = labelSprite(nama, { color: "#ffd9a0", size: 36, h: 0.95, maxW: 5 }); lb.position.set(x, 4.3, z + 1); grupKota.add(lb);
+		const infoW = { judul: "🍜 " + nama, pemilik: "Warga Kota Dhiks", kode: "RUKO", jid: null, nilai: 0, penghuni: 0, contoh: true, dekor: true, x, z };
+		COLLIDERS.push({ minX: x - 2.3, maxX: x + 2.3, minZ: z - 1.8, maxZ: z + 1.8, info: infoW });
+	};
+	warung(-62, 24, "WARUNG TAMAN"); warung(66, 17, "WARUNG ALUN-ALUN"); warung(-38, 61.5, "WARUNG NIAGA");
+	// parkiran motor dekat niaga + motor parkir sederhana
+	SEG_TROTOAR.push([66, 44, 16, 15]);
+	for (let i = 0; i < 5; i++) GARIS_JALAN.push([60 + i * 3, 44, 0.35, 5]);
+	for (let i = 0; i < 4; i++) {
+		const mx = 61.5 + i * 3, mz = 42 + (i % 2) * 4, cMotor = [0xd0342c, 0x2e4a8a, 0x3a3a3a, 0xd9b36c][i];
+		kotakDetail(mx, 0.75, mz, 0.55, 0.7, 2, cMotor); kotakDetail(mx, 1.25, mz - 0.5, 0.5, 0.5, 0.9, 0x222222);
+		kotakDetail(mx, 0.32, mz - 0.95, 0.3, 0.64, 0.3, 0x222222); kotakDetail(mx, 0.32, mz + 0.95, 0.3, 0.64, 0.3, 0x222222);
+	}
+	const lbParkir = labelSprite("PARKIR", { color: "#d8dde2", size: 34, h: 1, maxW: 6 }); lbParkir.position.set(66, 5.5, 50); grupKota.add(lbParkir);
 }
 
 // ---- panel UI ----
@@ -1072,6 +1171,7 @@ function statusInfoTeks(inf) {
 	if (inf.toko) return "Toko asli member ✅ — klik 2x buat masuk & belanja";
 	if (inf.pabrik) return "Pabrik asli perusahaan member ✅ — klik 2x masuk, kerja dari tombol 💼";
 	if (inf.landmark) return "Bangunan publik kota — klik 2x buat masuk";
+	if (inf.dekor) return "Bangunan warga kota (dekorasi kota, bukan properti member)";
 	return "Properti asli member ✅";
 }
 function tampilInfo(inf) {
@@ -1095,7 +1195,7 @@ function tampilInfo(inf) {
 	if (inf.papan) tombolInfo("💬 Lihat Grup WhatsApp", bukaPanelGrup);
 	infoBox.style.display = "block";
 	infoKlik = inf;
-	document.getElementById("btnMasuk").style.display = (!inf.proyek && BISA_MASUK.includes(inf.kode)) ? "block" : "none";
+	document.getElementById("btnMasuk").style.display = (!inf.proyek && !inf.dekor && BISA_MASUK.includes(inf.kode)) ? "block" : "none";
 }
 
 terapkanWaktu();
@@ -1431,7 +1531,7 @@ function tampilDalam(inf, unit, ruang, daftarPintu) {
 }
 
 function masukBangunan(inf) {
-	if (!inf || inf.proyek || !BISA_MASUK.includes(inf.kode)) return; // proyek belum jadi: ga bisa dimasuki
+	if (!inf || inf.proyek || !BISA_MASUK.includes(inf.kode) || inf.dekor) return; // proyek/dekorasi: ga bisa dimasuki
 	lepasPointerLock();
 	infoBox.style.display = "none";
 	bukaPanelPintu(inf); // [PINTU-IZIN] semua bangunan: daftar pintu teks dulu
@@ -1882,7 +1982,7 @@ function updateGame(dt) {
 		const px = pemain.position.x, pz = pemain.position.z;
 		if (!tabrak(px + dx, pz)) pemain.position.x += dx;
 		if (!tabrak(pemain.position.x, pz + dz)) pemain.position.z += dz;
-		if (mode3D === "kota") { pemain.position.x = Math.min(135, Math.max(-135, pemain.position.x)); pemain.position.z = Math.min(108, Math.max(jalanUtaraZ - 24, pemain.position.z)); }
+		if (mode3D === "kota") { pemain.position.x = Math.min(135, Math.max(-135, pemain.position.x)); pemain.position.z = Math.min(152, Math.max(jalanUtaraZ - 24, pemain.position.z)); }
 		// putar badan ke arah jalan (halus, jalur terpendek)
 		const target = Math.atan2(dx, dz);
 		let beda = target - pemain.rotation.y;
@@ -2255,6 +2355,13 @@ function finalisasiInstans() {
 	// [TATA-LETAK] semua jalan lingkungan/akses + trotoarnya: 2 draw call, warna flat anti-slop
 	buat(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0x3c3c40 }), SEG_JALAN.map(([x, z, w, d]) => ({ x, y: 0.02, z, rx: -Math.PI / 2, sx: w, sy: d })), true);
 	buat(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0xb8b4a8 }), SEG_TROTOAR.map(([x, z, w, d]) => ({ x, y: 0.035, z, rx: -Math.PI / 2, sx: w, sy: d })), true);
+	buat(new THREE.PlaneGeometry(1, 1), matZebra, ZEBRA.map(([x, z, w, d]) => ({ x, y: 0.05, z, rx: -Math.PI / 2, sx: w, sy: d })));
+	// [DETAIL-RP] kotak detail kota + bangunan dekoratif: 1 InstancedMesh per warna
+	{
+		const perWarna = new Map();
+		for (const k of KOTAK_DETAIL) { if (!perWarna.has(k.c)) perWarna.set(k.c, []); perWarna.get(k.c).push(k); }
+		for (const [c, daftar] of perWarna) buat(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: c }), daftar.map((k) => ({ x: k.x, y: k.y, z: k.z, sx: k.sx, sy: k.sy, sz: k.sz })), true);
+	}
 	buat(new THREE.BoxGeometry(0.34, 4.6, 0.34), matKayu, LAMPU_KOTA.map(([x, z]) => ({ x, y: 2.3, z })));
 	buat(new THREE.BoxGeometry(0.85, 0.85, 0.85), new THREE.MeshBasicMaterial({ color: 0xffd9a0 }), LAMPU_KOTA.map(([x, z]) => ({ x, y: 5.05, z })));
 	buat(new THREE.BoxGeometry(1.25, 0.3, 1.25), matKayu, LAMPU_KOTA.map(([x, z]) => ({ x, y: 5.62, z })));
