@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797936927964,
+	"updated": 1797936988169,
 	"apiBase": "",
 	"toko": [
 		{
@@ -43,7 +43,7 @@ var KOTA = {
 					"id": "besi",
 					"nama": "Besi Beton",
 					"harga": 127500,
-					"stok": 100
+					"stok": 40
 				},
 				{
 					"id": "kayu",
@@ -182,6 +182,12 @@ var KOTA = {
 			"jenis": "berat"
 		},
 		{
+			"kode": "ZC",
+			"perusahaan": "Zuto Corporation",
+			"owner": "wae0c4cf08c54",
+			"jenis": "berat"
+		},
+		{
 			"kode": "MAYO",
 			"perusahaan": "Mayora",
 			"owner": "wdf804cfc56a2",
@@ -219,16 +225,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 25237768,
-		"KONTRAKAN": 5027333,
-		"KOS": 2510677,
-		"RUKO": 16755345,
-		"APARTEMEN": 41960028,
-		"KOSPREM": 109143864,
-		"RUKOPREM": 193017560,
-		"APARTPREM": 526841827,
-		"KANTOR": 1705869037,
-		"RUMAH": 167717086
+		"TANAH": 25221416,
+		"KONTRAKAN": 5024897,
+		"KOS": 2509796,
+		"RUKO": 16768992,
+		"APARTEMEN": 41947613,
+		"KOSPREM": 109156339,
+		"RUKOPREM": 192919766,
+		"APARTPREM": 526821823,
+		"KANTOR": 1704771675,
+		"RUMAH": 167728803
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -256,7 +262,7 @@ var KOTA = {
 				"KOSPREM": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 7138420096
+			"totalNilai": 7137005233
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -272,7 +278,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 2542394637
+			"totalNilai": 2541237847
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -281,7 +287,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 1705869037
+			"totalNilai": 1704771675
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -291,7 +297,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 10
 			},
-			"totalNilai": 755034452
+			"totalNilai": 754933736
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -300,7 +306,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 25237768
+			"totalNilai": 25221416
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -309,7 +315,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 25237768
+			"totalNilai": 25221416
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -318,7 +324,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 2510677
+			"totalNilai": 2509796
 		}
 	],
 	"listings": [],
