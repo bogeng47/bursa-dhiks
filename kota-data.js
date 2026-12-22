@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1797937892992,
+	"updated": 1797938132254,
 	"apiBase": "",
 	"toko": [
 		{
@@ -92,6 +92,21 @@ var KOTA = {
 					"nama": "Headset Kabel",
 					"harga": 18000,
 					"stok": 100
+				}
+			]
+		},
+		{
+			"kode": "MJR",
+			"perusahaan": "MUJAER CORP.",
+			"nama": "TOKO SERBADA",
+			"jenis": "bangunan",
+			"owner": "w5ccb6284d248",
+			"rak": [
+				{
+					"id": "bata",
+					"nama": "Bata Merah (100)",
+					"harga": 50000,
+					"stok": 200
 				}
 			]
 		}
@@ -225,16 +240,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 25205694,
-		"KONTRAKAN": 5016978,
-		"KOS": 2507856,
-		"RUKO": 16767473,
-		"APARTEMEN": 41934609,
-		"KOSPREM": 109038940,
-		"RUKOPREM": 192889587,
-		"APARTPREM": 526494918,
-		"KANTOR": 1705654900,
-		"RUMAH": 167702921
+		"TANAH": 25197195,
+		"KONTRAKAN": 5011310,
+		"KOS": 2507649,
+		"RUKO": 16760017,
+		"APARTEMEN": 41922917,
+		"KOSPREM": 108924346,
+		"RUKOPREM": 192941608,
+		"APARTPREM": 525838725,
+		"KANTOR": 1704515700,
+		"RUMAH": 167589052
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -262,7 +277,7 @@ var KOTA = {
 				"KOSPREM": 1,
 				"TANAH": 20
 			},
-			"totalNilai": 7135728650
+			"totalNilai": 7130023883
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -278,7 +293,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 2541696737
+			"totalNilai": 2539736955
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -287,7 +302,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 1705654900
+			"totalNilai": 1704515700
 		},
 		{
 			"jid": "w9f5198c5a27e",
@@ -297,7 +312,7 @@ var KOTA = {
 				"RUMAH": 2,
 				"APARTEMEN": 10
 			},
-			"totalNilai": 754751932
+			"totalNilai": 754407274
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -306,7 +321,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 25205694
+			"totalNilai": 25197195
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -315,7 +330,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 25205694
+			"totalNilai": 25197195
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -324,7 +339,7 @@ var KOTA = {
 			"items": {
 				"KOS": 1
 			},
-			"totalNilai": 2507856
+			"totalNilai": 2507649
 		}
 	],
 	"listings": [],
