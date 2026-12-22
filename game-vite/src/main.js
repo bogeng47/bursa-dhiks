@@ -664,7 +664,6 @@ function papanJalan(teks, x, z) {
 	g.position.set(x, 0, z); scene.add(g);
 }
 papanJalan("Jl. Utama", 7, 15.4); papanJalan("Jl. Niaga", 7, 59.8); papanJalan("Jl. Selatan", 7, 69.8); papanJalan("Jl. Industri", 7, 111.8); papanJalan("Jl. Barat", -55, 15.4); papanJalan("Jl. Timur", 55, 15.4);
-zebraCross(-52, 10, true); zebraCross(52, 10, true); zebraCross(0, 56, false); zebraCross(-52, 56, true);
 for (let x = -96; x <= 96; x += 32) { lampuJalan(x, 52.4); }
 for (let z = -76; z <= 44; z += 24) { lampuJalan(-48.4, z); lampuJalan(48.4, z); }
 // [TATA-LETAK 2026-12-22] jalan lingkungan/akses per segmen: aspal + trotoar + garis tengah,
@@ -674,6 +673,7 @@ const KOTAK_DETAIL = []; // [DETAIL-RP 2026-12-22] kotak kecil kota (halte, tong
 const kotakDetail = (x, y, z, sx, sy, sz, c) => KOTAK_DETAIL.push({ x, y, z, sx, sy, sz, c });
 const ZEBRA = []; // zebra cross tambahan -> 1 InstancedMesh
 const zebraCross = (x, z, vertikal) => { for (let i = -2; i <= 2; i++) ZEBRA.push(vertikal ? [x, z + i * 2.1, 6.2, 1.1] : [x + i * 2.1, z, 1.1, 6.2]); };
+zebraCross(-52, 10, true); zebraCross(52, 10, true); zebraCross(0, 56, false); zebraCross(-52, 56, true); // [FIX 2026-12-22] dulu dipanggil sebelum const ini ada -> ReferenceError, kota kosong
 function jalanSeg(z, x1 = -52, x2 = 52, w = 6) {
 	const mid = (x1 + x2) / 2, len = x2 - x1;
 	SEG_JALAN.push([mid, z, len, w]);
