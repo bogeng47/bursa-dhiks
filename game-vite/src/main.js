@@ -905,17 +905,20 @@ for (const [bx, bz] of [[-72, 28], [-96, 28], [-72, 42], [-96, 42]]) {
 }
 // [LUNA 2026-12-13] LANDMARK KOTA di timur: Balai Kota, Bank Negara, Gedung Bursa + plaza.
 // Bangunan publik kota (bukan properti member), bisa dimasuki, interiornya nyambung fungsi bot-nya.
-const plaza = new THREE.Mesh(new THREE.PlaneGeometry(46, 30), matTanah(0xcac2ae, 0xb8ae96, 23, 12, "rgba(0,0,0,.15)"));
-plaza.rotation.x = -Math.PI / 2; plaza.position.set(92, 0.03, 10); plaza.receiveShadow = true; grupKota.add(plaza);
-const lbPlaza = labelSprite("ALUN-ALUN KOTA", { color: "#ffd9a0", size: 38, h: 1.5, maxW: 12 }); lbPlaza.position.set(92, 8, 22); grupKota.add(lbPlaza);
-for (const [px, pz] of [[76, 0], [108, 0], [76, 17], [108, 17]]) // z=17: jangan nabrak jalan akses Bank (z=24) { POHON_KOTA.push([px, pz, 1.35]); lampuJalan(px + 3, pz + 2); }
+// [PINDAH-ALUN-ALUN 2026-12-22] dulu plaza di (92,10) persis di tengah Jl. Utama (z=10) — protes Dhika.
+// Sekarang blok sendiri di utara Balai Kota (98,-39), diapit deret dekor timur z=-28/-50, akses jalan z=-39 dari Jl. Timur berhenti di tepi barat plaza.
+const plaza = new THREE.Mesh(new THREE.PlaneGeometry(38, 22), matTanah(0xcac2ae, 0xb8ae96, 19, 11, "rgba(0,0,0,.15)"));
+plaza.rotation.x = -Math.PI / 2; plaza.position.set(98, 0.03, -39); plaza.receiveShadow = true; grupKota.add(plaza);
+const lbPlaza = labelSprite("ALUN-ALUN KOTA", { color: "#ffd9a0", size: 38, h: 1.5, maxW: 12 }); lbPlaza.position.set(98, 8, -27); grupKota.add(lbPlaza);
+for (const [px, pz] of [[82, -48], [114, -48], [82, -30], [114, -30]]) // pohon sudut alun-alun baru { POHON_KOTA.push([px, pz, 1.35]); lampuJalan(px + 3, pz + 2); }
 { // tiang bendera alun-alun
-	const tiangB = new THREE.Mesh(new THREE.BoxGeometry(0.3, 13, 0.3), new THREE.MeshLambertMaterial({ color: 0xd8dde2 })); tiangB.position.set(92, 6.5, 10); grupKota.add(tiangB);
-	const bendera = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.1, 0.08), new THREE.MeshLambertMaterial({ color: 0xd0342c })); bendera.position.set(93.9, 12.2, 10); grupKota.add(bendera);
-	const bendera2 = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.1, 0.08), new THREE.MeshLambertMaterial({ color: 0xf5f2e8 })); bendera2.position.set(93.9, 11.1, 10); grupKota.add(bendera2);
+	const tiangB = new THREE.Mesh(new THREE.BoxGeometry(0.3, 13, 0.3), new THREE.MeshLambertMaterial({ color: 0xd8dde2 })); tiangB.position.set(98, 6.5, -39); grupKota.add(tiangB);
+	const bendera = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.1, 0.08), new THREE.MeshLambertMaterial({ color: 0xd0342c })); bendera.position.set(99.9, 12.2, -39); grupKota.add(bendera);
+	const bendera2 = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.1, 0.08), new THREE.MeshLambertMaterial({ color: 0xf5f2e8 })); bendera2.position.set(99.9, 11.1, -39); grupKota.add(bendera2);
 }
 jalanSeg(-4, 52, 112); // [TATA-LETAK] akses timur ke Balai Kota dari Jl. Timur (x=52)
-jalanSeg(24, 52, 112); // akses timur ke Bank Negara, nyambung alun-alun
+jalanSeg(24, 52, 112); // akses timur ke Bank Negara
+jalanSeg(-39, 52, 80); // akses alun-alun dari Jl. Timur, berhenti di tepi barat plaza (ga motong plaza)
 const LANDMARK = [
 	["BALAI", 92, -16, "🏛️ Balai Kota", "Pemerintah Kota Dhiks"],
 	["BANK", 92, 34, "🏦 Bank Negara", "Bank sentral + Bank Antonesia"],
@@ -929,10 +932,10 @@ const LANDMARK = [
 	papanMesh.position.y = 4.6; papanMesh.castShadow = true; papanG.add(papanMesh);
 	const lbPapan = labelSprite("💬 GRUP WHATSAPP", { color: "#ffffff", size: 42, h: 1.05, maxW: 5.8 }); lbPapan.position.set(0, 5.3, 0.4); papanG.add(lbPapan);
 	const lbPapan2 = labelSprite("Roleplay Bot — klik papan ini", { color: "#d8f3e3", size: 34, h: 0.8, maxW: 5.8 }); lbPapan2.position.set(0, 4.1, 0.4); papanG.add(lbPapan2);
-	papanG.position.set(80, 0, 16); papanG.rotation.y = Math.PI / 5; grupKota.add(papanG);
-	const infoPapan = { judul: "💬 Papan Grup WhatsApp", pemilik: "Grup Roleplay Bot", kode: "PAPAN", jid: null, nilai: 0, penghuni: 0, contoh: false, papan: true, x: 80, z: 16 };
+	papanG.position.set(84, 0, -33); papanG.rotation.y = Math.PI / 5; grupKota.add(papanG);
+	const infoPapan = { judul: "💬 Papan Grup WhatsApp", pemilik: "Grup Roleplay Bot", kode: "PAPAN", jid: null, nilai: 0, penghuni: 0, contoh: false, papan: true, x: 84, z: -33 };
 	papanG.traverse((o) => { if (o.isMesh) { o.userData.info = infoPapan; klikTarget.push(o); } });
-	COLLIDERS.push({ minX: 77, maxX: 83, minZ: 15, maxZ: 17, info: infoPapan });
+	COLLIDERS.push({ minX: 81, maxX: 87, minZ: -34, maxZ: -32, info: infoPapan });
 	SEMUA_INFO.push(infoPapan);
 }
 for (const [kodeL, lx, lz, judulL, pemilikL] of LANDMARK) {
@@ -945,7 +948,7 @@ for (const [kodeL, lx, lz, judulL, pemilikL] of LANDMARK) {
 // [PROYEK-KONSTRUKSI] proyek kota (event) lagi jalan: perancah + kuli di Alun-Alun
 if (KOTA.proyekKota) {
 	const pk = KOTA.proyekKota;
-	const gPk = new THREE.Group(); gPk.position.set(92, 0, 10); grupKota.add(gPk);
+	const gPk = new THREE.Group(); gPk.position.set(98, 0, -39); grupKota.add(gPk);
 	for (const sx of [-3.4, 3.4]) for (const sz of [-3.4, 3.4]) kotakPr(gPk, matProyek.besi, 0.18, 9, 0.18, sx, 4.5, sz);
 	for (const y of [2.6, 5.2, 7.8]) {
 		kotakPr(gPk, matProyek.besi, 7.2, 0.15, 0.15, 0, y, -3.4); kotakPr(gPk, matProyek.besi, 7.2, 0.15, 0.15, 0, y, 3.4);
@@ -961,11 +964,11 @@ if (KOTA.proyekKota) {
 	kotakPr(kPkAngkat.grup, matProyek.bata, 0.85, 0.5, 0.55, 0, 1.15, 0.42, true);
 	kuliPk("palu", 1.8, 5.45, 3.4, Math.PI);
 	kuliPk("mandor", -2.2, 0, 7.6, Math.PI + 0.5);
-	const infoPk = { judul: "🏗️ " + pk.nama, pemilik: "Proyek Kota Dhiks", kode: "PROYEKKOTA", jid: null, nilai: 0, penghuni: 0, contoh: false, proyek: true, proyekKota: pk, x: 92, z: 10 };
+	const infoPk = { judul: "🏗️ " + pk.nama, pemilik: "Proyek Kota Dhiks", kode: "PROYEKKOTA", jid: null, nilai: 0, penghuni: 0, contoh: false, proyek: true, proyekKota: pk, x: 98, z: -39 };
 	gPk.traverse((o) => { if (o.isMesh) { o.userData.info = infoPk; klikTarget.push(o); } });
-	COLLIDERS.push({ minX: 88.4, maxX: 95.6, minZ: 6.4, maxZ: 13.6, info: infoPk });
+	COLLIDERS.push({ minX: 94.4, maxX: 101.6, minZ: -42.6, maxZ: -35.4, info: infoPk });
 	SEMUA_INFO.push(infoPk);
-	fokusMap["proyekkota"] = { x: 92, z: 10, tinggi: 24, jarak: 34 };
+	fokusMap["proyekkota"] = { x: 98, z: -39, tinggi: 24, jarak: 34 };
 }
 
 // [DETAIL-RP + BANGUNAN ACAK 2026-12-22] perintah Dhika: kota dikasih detail kecil selayaknya
@@ -1017,21 +1020,21 @@ if (KOTA.proyekKota) {
 	// tong sampah + pot tanaman di trotoar jalan utama/niaga/alun-alun
 	for (let x = -72; x <= 72; x += 24) { kotakDetail(x, 0.55, 15.4, 0.9, 1.1, 0.9, 0x2e6b3e); kotakDetail(x + 12, 0.55, 4.6, 0.9, 1.1, 0.9, 0x2e6b3e); }
 	for (let x = -48; x <= 48; x += 24) kotakDetail(x, 0.55, 59.8, 0.9, 1.1, 0.9, 0x2e6b3e);
-	for (const [px, pz] of [[72, 26], [112, 26], [72, -6], [112, -6], [-58, 20], [-110, 20], [-58, 48], [-110, 48]]) {
+	for (const [px, pz] of [[80, -28], [116, -28], [80, -50], [116, -50], [-58, 20], [-110, 20], [-58, 48], [-110, 48]]) {
 		kotakDetail(px, 0.5, pz, 1.5, 1, 1.5, 0xa85a3a); kotakDetail(px, 1.45, pz, 1.25, 0.95, 1.25, 0x4c8f31);
 	}
 	// pagar kayu keliling taman kota (celah gerbang di sisi timur)
 	for (let x = -110; x <= -58; x += 4) { kotakDetail(x, 0.6, 17.5, 0.24, 1.2, 0.24, 0x8a6242); kotakDetail(x, 0.6, 50.5, 0.24, 1.2, 0.24, 0x8a6242); }
 	for (let z = 21.5; z <= 46.5; z += 4) { kotakDetail(-111.5, 0.6, z, 0.24, 1.2, 0.24, 0x8a6242); if (Math.abs(z - 34) > 3) kotakDetail(-56.5, 0.6, z, 0.24, 1.2, 0.24, 0x8a6242); }
 	// bangku alun-alun menghadap plaza
-	for (const [bx, bz] of [[80, 22], [104, 22], [80, -2], [104, -2]]) { kotakDetail(bx, 0.75, bz, 3.2, 0.22, 0.9, 0x8a6242); kotakDetail(bx, 0.38, bz, 2.8, 0.75, 0.7, 0x6b4a35); }
+	for (const [bx, bz] of [[92, -30], [104, -30], [92, -48], [104, -48]]) { kotakDetail(bx, 0.75, bz, 3.2, 0.22, 0.9, 0x8a6242); kotakDetail(bx, 0.38, bz, 2.8, 0.75, 0.7, 0x6b4a35); }
 	// air mancur alun-alun (bak + tiang + permukaan air biru flat)
 	{
 		const bak = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.7, 1, 10), new THREE.MeshLambertMaterial({ color: 0xb8ae96 }));
-		bak.position.set(104, 0.5, 10); bak.castShadow = true; grupKota.add(bak);
+		bak.position.set(112, 0.5, -39); bak.castShadow = true; grupKota.add(bak);
 		const air = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 0.25, 10), new THREE.MeshLambertMaterial({ color: 0x4a90c2 }));
-		air.position.set(104, 1.05, 10); grupKota.add(air);
-		kotakDetail(104, 2, 10, 0.7, 2.2, 0.7, 0xb8ae96); kotakDetail(104, 3.35, 10, 1.7, 0.5, 1.7, 0x4a90c2);
+		air.position.set(112, 1.05, -39); grupKota.add(air);
+		kotakDetail(112, 2, -39, 0.7, 2.2, 0.7, 0xb8ae96); kotakDetail(112, 3.35, -39, 1.7, 0.5, 1.7, 0x4a90c2);
 	}
 	// warung/kios kecil: badan + atap + meja depan + label
 	const warung = (x, z, nama) => {
@@ -1043,7 +1046,7 @@ if (KOTA.proyekKota) {
 		const infoW = { judul: "🍜 " + nama, pemilik: "Warga Kota Dhiks", kode: "RUKO", jid: null, nilai: 0, penghuni: 0, contoh: true, dekor: true, x, z };
 		COLLIDERS.push({ minX: x - 2.3, maxX: x + 2.3, minZ: z - 1.8, maxZ: z + 1.8, info: infoW });
 	};
-	warung(-62, 24, "WARUNG TAMAN"); warung(66, 17, "WARUNG ALUN-ALUN"); warung(-38, 61.5, "WARUNG NIAGA");
+	warung(-62, 24, "WARUNG TAMAN"); warung(83, -45, "WARUNG ALUN-ALUN"); warung(-38, 61.5, "WARUNG NIAGA");
 	// parkiran motor dekat niaga + motor parkir sederhana
 	SEG_TROTOAR.push([66, 44, 16, 15]);
 	for (let i = 0; i < 5; i++) GARIS_JALAN.push([60 + i * 3, 44, 0.35, 5]);
