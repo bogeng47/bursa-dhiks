@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1798044351612,
+	"updated": 1798046091530,
 	"apiBase": "",
 	"toko": [
 		{
@@ -243,16 +243,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 29491720,
-		"KONTRAKAN": 5903808,
-		"KOS": 2963332,
-		"RUKO": 19766486,
-		"APARTEMEN": 49366455,
-		"KOSPREM": 127852096,
-		"RUKOPREM": 227280219,
-		"APARTPREM": 620810415,
-		"KANTOR": 2003074321,
-		"RUMAH": 196490995
+		"TANAH": 29466156,
+		"KONTRAKAN": 5900900,
+		"KOS": 2960392,
+		"RUKO": 19749779,
+		"APARTEMEN": 49458504,
+		"KOSPREM": 127804356,
+		"RUKOPREM": 227357845,
+		"APARTPREM": 620917741,
+		"KANTOR": 2004805116,
+		"RUMAH": 196516208
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -280,7 +280,7 @@ var KOTA = {
 				"KOSPREM": 1,
 				"TANAH": 7
 			},
-			"totalNilai": 5608989223
+			"totalNilai": 5611041272
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -296,7 +296,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 2986850972
+			"totalNilai": 2988707108
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -305,7 +305,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 2003074321
+			"totalNilai": 2004805116
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -315,7 +315,7 @@ var KOTA = {
 				"KOS": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 32455052
+			"totalNilai": 32426548
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -324,7 +324,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 29491720
+			"totalNilai": 29466156
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -333,7 +333,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 29491720
+			"totalNilai": 29466156
 		}
 	],
 	"listings": [],
@@ -436,7 +436,7 @@ var KOTA = {
 			"mulai": 1797940640800,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 60
+			"persen": 61
 		},
 		{
 			"id": 1797940648587,
@@ -446,7 +446,7 @@ var KOTA = {
 			"mulai": 1797940648587,
 			"butuhJam": 48,
 			"progres": 0,
-			"persen": 60
+			"persen": 61
 		}
 	],
 	"proyekPabrik": [
@@ -457,7 +457,7 @@ var KOTA = {
 			"jenis": "berat",
 			"mulai": 1797936648434,
 			"selesai": 1798195848434,
-			"persen": 41
+			"persen": 42
 		}
 	],
 	"proyekKota": {
