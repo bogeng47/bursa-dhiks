@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1798193272361,
+	"updated": 1798195852319,
 	"apiBase": "",
 	"toko": [
 		{
@@ -243,16 +243,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 29480542,
-		"KONTRAKAN": 5915384,
-		"KOS": 2961783,
-		"RUKO": 19709120,
-		"APARTEMEN": 49080783,
-		"KOSPREM": 128297679,
-		"RUKOPREM": 226443880,
-		"APARTPREM": 619956164,
-		"KANTOR": 2004887277,
-		"RUMAH": 197363325
+		"TANAH": 29554578,
+		"KONTRAKAN": 5899963,
+		"KOS": 2953558,
+		"RUKO": 19744499,
+		"APARTEMEN": 49153581,
+		"KOSPREM": 128096911,
+		"RUKOPREM": 225928921,
+		"APARTPREM": 620559567,
+		"KANTOR": 2006167605,
+		"RUMAH": 197105715
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -280,7 +280,7 @@ var KOTA = {
 				"KOSPREM": 1,
 				"TANAH": 7
 			},
-			"totalNilai": 5613002855
+			"totalNilai": 5614342032
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -296,7 +296,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 2988315462
+			"totalNilai": 2990248222
 		},
 		{
 			"jid": "wcc95a402ed01",
@@ -305,7 +305,7 @@ var KOTA = {
 			"items": {
 				"KANTOR": 1
 			},
-			"totalNilai": 2004887277
+			"totalNilai": 2006167605
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -315,7 +315,7 @@ var KOTA = {
 				"KOS": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 32442325
+			"totalNilai": 32508136
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -324,7 +324,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 29480542
+			"totalNilai": 29554578
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -333,7 +333,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 29480542
+			"totalNilai": 29554578
 		}
 	],
 	"listings": [],
@@ -449,17 +449,7 @@ var KOTA = {
 			"persen": 99
 		}
 	],
-	"proyekPabrik": [
-		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"owner": "w5ccb6284d248",
-			"jenis": "berat",
-			"mulai": 1797936648434,
-			"selesai": 1798195848434,
-			"persen": 99
-		}
-	],
+	"proyekPabrik": [],
 	"proyekKota": {
 		"nama": "Perbaikan Jalan Utama Kota",
 		"persen": 0,
