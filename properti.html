@@ -252,6 +252,11 @@
   table.ob th{ text-align:left; color:var(--muted); font-size:11px; letter-spacing:.08em; padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
   table.ob td{ padding:7px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
   table.ob th.r, table.ob td.r{ text-align:right; }
+.prop-yield{font-size:12.5px;color:var(--muted);margin-top:6px}
+.prop-yield b{color:var(--amber)}
+.prop-cmd{margin-top:10px;width:100%;background:transparent;border:1px solid var(--border-strong);color:var(--text);padding:8px;font-family:var(--mono);font-size:12.5px;cursor:pointer}
+.prop-cmd:hover{border-color:var(--amber);color:var(--amber)}
+.reset-note{padding:12px 14px;border:1px solid var(--amber);color:var(--text);margin:14px;font-size:13.5px;background:#141005}
 </style>
 
 <style id="kiro-redesign">
@@ -300,7 +305,7 @@ table td{border-bottom:1px solid #1a1a1a}
     <div class="brand">
       <div>
         <h1>BURSA DHIKS</h1>
-        <div class="brand-sub">Properti grup — harga per snapshot terakhir</div>
+        <div class="brand-sub">Harga properti live — musim baru, semua kosong lagi</div>
       </div>
     </div>
     <div class="top-meta">
@@ -322,8 +327,9 @@ table td{border-bottom:1px solid #1a1a1a}
   <section class="panel" aria-label="Properti">
     <div class="panel-head">
       <h2 style="color:var(--amber)">PROPERTI</h2>
-      <span class="hint">Harga berubah tiap 12 jam • sewa masuk tiap hari</span>
+      <span class="hint">Harga live dari bot • sewa masuk tiap hari • beli lewat WA</span>
     </div>
+    <div class="reset-note"><b>Musim baru:</b> properti &amp; kota direset, semua warga mulai Rp10.000. Harga di bawah harga live katalog — penghuni masih 0, yang gerak duluan dapat tempat.</div>
     <div class="prop-grid" id="propGrid"><div style="padding:14px;color:var(--muted)">Memuat data terbaru…</div></div>
     <div class="panel-body">
       <p class="div-rules">Sewa dihitung <b>per penghuni</b>: total sewa per hari = sewa dasar × jumlah penghuni. Jumlah penghuni bisa naik-turun sendiri tiap 12 jam (maks: Kontrakan 5, Kos 8, Ruko 4, Apartemen 10). Beli/jual properti lewat <code style="font-family:var(--mono)">.properti</code> di grup.</p>
@@ -380,11 +386,24 @@ function boot(S){
     } else {
       sewaHtml = '<span style="color:var(--muted-2)">Belum ada sewa</span>';
     }
+    var yld = (pr.sewa > 0 && pr.harga > 0) ? (pr.sewa * 30 / pr.harga * 100) : 0;
+    var yieldHtml = pr.sewa > 0
+      ? '<div class="prop-yield">Imbal sewa kasar <b class="num">' + yld.toFixed(2).replace('.', ',') + '%</b> / bulan per penghuni (sebelum pajak properti)</div>'
+      : '<div class="prop-yield">Tanpa sewa — nilai dari jual lagi / bangun di atasnya</div>';
     return '<div class="prop-card">' +
       '<div class="prop-top"><span class="prop-nama">' + esc(pr.nama) + '</span><span class="prop-kode">' + esc(pr.kode) + '</span></div>' +
       '<div class="prop-harga num"><span class="rp">Rp </span>' + fmtNum(pr.harga) + '</div>' +
-      '<div class="prop-sewa">' + sewaHtml + '</div>' + spark + '</div>';
+      '<div class="prop-sewa">' + sewaHtml + '</div>' + yieldHtml + spark +
+      '<button class="prop-cmd" data-cmd=".properti beli ' + esc(pr.kode) + '">Salin: .properti beli ' + esc(pr.kode) + '</button></div>';
   }).join('');
+  document.querySelectorAll('.prop-cmd').forEach(function(b){
+    b.onclick = function(){
+      var t = b.getAttribute('data-cmd');
+      if (navigator.clipboard) navigator.clipboard.writeText(t);
+      b.textContent = 'Kesalin — tempel di grup WA';
+      setTimeout(function(){ b.textContent = 'Salin: ' + t; }, 2000);
+    };
+  });
 }
 </script>
 
