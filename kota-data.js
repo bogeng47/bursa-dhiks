@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1798885241805,
+	"updated": 1798885481160,
 	"apiBase": "",
 	"toko": [
 		{
@@ -123,16 +123,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 15000000,
-		"KONTRAKAN": 3000000,
-		"KOS": 1500000,
-		"RUKO": 10000000,
-		"APARTEMEN": 25000000,
-		"KOSPREM": 65000000,
-		"RUKOPREM": 115000000,
-		"APARTPREM": 315000000,
-		"KANTOR": 1015000000,
-		"RUMAH": 100000000
+		"TANAH": 14998367,
+		"KONTRAKAN": 3000303,
+		"KOS": 1500264,
+		"RUKO": 10001349,
+		"APARTEMEN": 25002444,
+		"KOSPREM": 65000710,
+		"RUKOPREM": 114997788,
+		"APARTPREM": 315000072,
+		"KANTOR": 1014950463,
+		"RUMAH": 99990791
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -150,5 +150,9 @@ var KOTA = {
 	"listings": [],
 	"proyek": [],
 	"proyekPabrik": [],
-	"proyekKota": null
+	"proyekKota": {
+		"nama": "Renovasi Alun-Alun Kota",
+		"persen": 0,
+		"deadline": 1799490261103
+	}
 };
