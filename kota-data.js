@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1798872043083,
+	"updated": 1798885241805,
 	"apiBase": "",
 	"toko": [
 		{
@@ -7,7 +7,7 @@ var KOTA = {
 			"perusahaan": "PT Jawanis Tbk",
 			"nama": "Toko BUMN Jawanis",
 			"jenis": "bangunan",
-			"owner": "w9dc19e6a2e6e",
+			"owner": "we3b0c44298fc",
 			"rak": [
 				{
 					"id": "sabun",
@@ -112,235 +112,42 @@ var KOTA = {
 		{
 			"kode": "JAWA",
 			"perusahaan": "PT Jawanis Tbk",
-			"owner": "w9dc19e6a2e6e",
+			"owner": "we3b0c44298fc",
 			"jenis": "berat"
 		},
 		{
 			"kode": "JAWA",
 			"perusahaan": "PT Jawanis Tbk",
-			"owner": "w9dc19e6a2e6e",
+			"owner": "we3b0c44298fc",
 			"jenis": "teknologi"
-		},
-		{
-			"kode": "KMY",
-			"perusahaan": "Kamiya Group",
-			"owner": "wcc95a402ed01",
-			"jenis": "teknologi"
-		},
-		{
-			"kode": "KMY",
-			"perusahaan": "Kamiya Group",
-			"owner": "wcc95a402ed01",
-			"jenis": "berat"
-		},
-		{
-			"kode": "KMY",
-			"perusahaan": "Kamiya Group",
-			"owner": "wcc95a402ed01",
-			"jenis": "berat"
-		},
-		{
-			"kode": "KMY",
-			"perusahaan": "Kamiya Group",
-			"owner": "wcc95a402ed01",
-			"jenis": "berat"
-		},
-		{
-			"kode": "KMY",
-			"perusahaan": "Kamiya Group",
-			"owner": "wcc95a402ed01",
-			"jenis": "berat"
-		},
-		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"owner": "w5ccb6284d248",
-			"jenis": "teknologi"
-		},
-		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"owner": "w5ccb6284d248",
-			"jenis": "berat"
-		},
-		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"owner": "w5ccb6284d248",
-			"jenis": "berat"
-		},
-		{
-			"kode": "MJR",
-			"perusahaan": "MUJAER CORP.",
-			"owner": "w5ccb6284d248",
-			"jenis": "berat"
-		},
-		{
-			"kode": "ZC",
-			"perusahaan": "Zuto Corporation",
-			"owner": "wae0c4cf08c54",
-			"jenis": "teknologi"
-		},
-		{
-			"kode": "ZC",
-			"perusahaan": "Zuto Corporation",
-			"owner": "wae0c4cf08c54",
-			"jenis": "teknologi"
-		},
-		{
-			"kode": "ZC",
-			"perusahaan": "Zuto Corporation",
-			"owner": "wae0c4cf08c54",
-			"jenis": "berat"
-		},
-		{
-			"kode": "ZC",
-			"perusahaan": "Zuto Corporation",
-			"owner": "wae0c4cf08c54",
-			"jenis": "berat"
-		},
-		{
-			"kode": "ZC",
-			"perusahaan": "Zuto Corporation",
-			"owner": "wae0c4cf08c54",
-			"jenis": "berat"
-		},
-		{
-			"kode": "MAYO",
-			"perusahaan": "Mayora",
-			"owner": "wdf804cfc56a2",
-			"jenis": "makanan"
-		},
-		{
-			"kode": "MND",
-			"perusahaan": "KMY Entertainment",
-			"owner": "w9f5198c5a27e",
-			"jenis": "berat"
-		},
-		{
-			"kode": "MND",
-			"perusahaan": "KMY Entertainment",
-			"owner": "w9f5198c5a27e",
-			"jenis": "berat"
-		},
-		{
-			"kode": "MND",
-			"perusahaan": "KMY Entertainment",
-			"owner": "w9f5198c5a27e",
-			"jenis": "berat"
-		},
-		{
-			"kode": "MND",
-			"perusahaan": "KMY Entertainment",
-			"owner": "w9f5198c5a27e",
-			"jenis": "berat"
-		},
-		{
-			"kode": "MND",
-			"perusahaan": "KMY Entertainment",
-			"owner": "w9f5198c5a27e",
-			"jenis": "berat"
 		}
 	],
 	"harga": {
-		"TANAH": 17409444,
-		"KONTRAKAN": 3466338,
-		"KOS": 1737976,
-		"RUKO": 11565953,
-		"APARTEMEN": 28954039,
-		"KOSPREM": 75126567,
-		"RUKOPREM": 132708177,
-		"APARTPREM": 362748841,
-		"KANTOR": 1175571401,
-		"RUMAH": 116172874
+		"TANAH": 15000000,
+		"KONTRAKAN": 3000000,
+		"KOS": 1500000,
+		"RUKO": 10000000,
+		"APARTEMEN": 25000000,
+		"KOSPREM": 65000000,
+		"RUKOPREM": 115000000,
+		"APARTPREM": 315000000,
+		"KANTOR": 1015000000,
+		"RUMAH": 100000000
 	},
 	"penghuni": {
 		"TANAH": 0,
-		"KONTRAKAN": 5,
-		"KOS": 6,
-		"RUKO": 3,
-		"APARTEMEN": 9,
-		"KOSPREM": 10,
-		"RUKOPREM": 5,
-		"APARTPREM": 8,
+		"KONTRAKAN": 0,
+		"KOS": 0,
+		"RUKO": 0,
+		"APARTEMEN": 0,
+		"KOSPREM": 0,
+		"RUKOPREM": 0,
+		"APARTPREM": 0,
 		"KANTOR": 0,
-		"RUMAH": 1
+		"RUMAH": 0
 	},
-	"owners": [
-		{
-			"jid": "w5ccb6284d248",
-			"nama": "mawas aja",
-			"bot": false,
-			"items": {
-				"KANTOR": 1,
-				"APARTPREM": 14,
-				"KOS": 1,
-				"RUMAH": 6,
-				"RUKOPREM": 1,
-				"KOSPREM": 1,
-				"TANAH": 6
-			},
-			"totalNilai": 7265121803
-		},
-		{
-			"jid": "wae0c4cf08c54",
-			"nama": "Zut",
-			"bot": false,
-			"items": {
-				"KOS": 1,
-				"RUMAH": 1,
-				"APARTEMEN": 1,
-				"RUKO": 1,
-				"KONTRAKAN": 1,
-				"KANTOR": 1,
-				"APARTPREM": 1,
-				"TANAH": 3
-			},
-			"totalNilai": 1752445754
-		},
-		{
-			"jid": "wdf804cfc56a2",
-			"nama": "Dhika",
-			"bot": false,
-			"items": {
-				"KOS": 1,
-				"TANAH": 1
-			},
-			"totalNilai": 19147420
-		},
-		{
-			"jid": "w542f7bbb551e",
-			"nama": "Kizora",
-			"bot": false,
-			"items": {
-				"TANAH": 1
-			},
-			"totalNilai": 17409444
-		},
-		{
-			"jid": "wc022eddd6004",
-			"nama": "Rad_S",
-			"bot": false,
-			"items": {
-				"TANAH": 1
-			},
-			"totalNilai": 17409444
-		}
-	],
-	"listings": [
-		{
-			"id": "W97T",
-			"kode": "KANTOR",
-			"harga": 1000,
-			"penjual": "Kamiya"
-		},
-		{
-			"id": "GW27",
-			"kode": "TANAH",
-			"harga": 1000,
-			"penjual": "mawas aja"
-		}
-	],
+	"owners": [],
+	"listings": [],
 	"proyek": [],
 	"proyekPabrik": [],
 	"proyekKota": null
