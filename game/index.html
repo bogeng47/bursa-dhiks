@@ -483,13 +483,14 @@ window.__cekAksesGame = function () {
 
 <button id="hpbtn">📱 HP Trading</button>
 <div id="phone">
- <header><b>HP Trading — WA-first</b><button id="hpclose">×</button></header>
+ <header><b>HP Trading — beneran fungsi</b><button id="hpclose">×</button></header>
  <div class="tabs"><button data-t="saham" class="on">Saham</button><button data-t="crypto">Crypto</button><button data-t="properti">Properti</button><button data-t="lain">Lainnya</button></div>
  <div id="hplist"></div>
+ <div class="note" id="hpsaldo">Login .web dulu…</div>
  <div class="amt" id="hpamtrow"><label style="align-self:center;font-size:13px">Nominal (Rp)</label><input id="hpnominal" inputmode="numeric" type="number" value="10000" min="100" step="100"></div>
- <div class="amt" id="hpbtnrow" style="padding-top:0"><button class="buy" id="hpbeli">Salin perintah Beli</button><button class="sell" id="hpjual">Salin perintah Jual</button></div><div class="note" id="hpest"></div>
- <div class="cmd" id="hpcmd">Pilih aset dulu</div>
- <div class="note">Tombol menyalin perintah buat ditempel di grup WA bot. Transaksi tetap di WhatsApp. Harga properti lengkap: <a href="../properti.html" style="color:#c9a84c">peralis.my.id/properti.html</a></div>
+ <div class="amt" id="hpbtnrow" style="padding-top:0"><button class="buy" id="hpbeli">Beli</button><button class="sell" id="hpjual">Jual</button></div><div class="note" id="hpest"></div>
+ <div class="cmd" id="hpcmd" style="display:none"></div>
+ <div class="note">Beli/jual langsung dieksekusi bot (saldo & pegangan asli, login .web). Harga properti: <a href="../properti.html" style="color:#c9a84c">peralis.my.id/properti.html</a></div>
 </div>
 <div id="hptoast"></div>
 <script>
@@ -498,31 +499,35 @@ window.__cekAksesGame = function () {
  var fmt=function(n){n=+n||0;return 'Rp'+n.toLocaleString('id-ID',{maximumFractionDigits:n<10?4:0})};
  var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
  var phone=document.getElementById('phone'),list=document.getElementById('hplist'),cmd=document.getElementById('hpcmd');
- var tab='saham',sel=null;
- function toast(t){var e=document.getElementById('hptoast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},2200)}
- document.getElementById('hpbtn').onclick=function(){phone.classList.toggle('open')};
+ var tab='saham',sel=null,me=null,sibuk=false,konf=null,terakhir=0;
+ function toast(t){var e=document.getElementById('hptoast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},3500)}
+ function token(){try{return localStorage.getItem('bursaDhiksWebToken')}catch(e){return null}}
+ function base(){return (window.SNAPSHOT&&SNAPSHOT.bridgeUrl)?String(SNAPSHOT.bridgeUrl).replace(/\/+$/,''):null}
+ function api(path,opts){opts=opts||{};opts.headers={'X-Pinggy-No-Screen':'1','Authorization':'Bearer '+token(),'Content-Type':'application/json'};
+  return fetch(base()+path,opts).then(function(r){return r.json().catch(function(){return{ok:false,pesan:'Jembatan error'}})})}
+ function punya(a){if(!me||!me.portofolio||!a)return 0;var p=me.portofolio;
+  return a.jenis==='saham'?((p.saham||{})[a.kode]||0):a.jenis==='crypto'?((p.kripto||{})[a.kode]||0):((p.properti||{})[a.kode]||0)}
+ function saldoUpd(){var e=document.getElementById('hpsaldo');
+  e.textContent=!token()?'Login dulu: ketik .web di WA bot, tap link Game.':me?(me.nama+' · Saldo '+fmt(me.saldo)+(sel?' · Pegangan '+sel.kode+': '+punya(sel).toLocaleString('id-ID',{maximumFractionDigits:4}):'')):'Nyambung ke bot…'}
+ function refreshMe(){if(!token()||!base()){saldoUpd();return}
+  api('/api/me').then(function(j){if(j&&j.ok)me=j;saldoUpd();render()}).catch(function(){saldoUpd()})}
+ document.getElementById('hpbtn').onclick=function(){phone.classList.toggle('open');if(phone.classList.contains('open'))refreshMe()};
  document.getElementById('hpclose').onclick=function(){phone.classList.remove('open')};
  function assets(){
   if(tab==='saham')return (S.saham||[]).map(function(a){return{kode:a.kode,nama:a.nama,harga:a.harga,prev:a.prev,jenis:'saham'}});
   if(tab==='crypto')return (S.kripto||[]).map(function(a){return{kode:a.kode,nama:a.nama,harga:a.harga,prev:a.prev,jenis:'crypto'}});
   if(tab==='properti')return (S.properti||[]).map(function(a){return{kode:a.kode,nama:a.nama+' · sewa '+fmt(a.sewa)+'/penghuni',harga:a.harga,prev:a.harga,jenis:'properti'}});
   return[]}
- function command(aksi){var n=Math.max(100,+document.getElementById('hpnominal').value||10000);
-  if(!sel)return tab==='lain'?'.premium':'Pilih aset dulu';
-  if(sel.jenis==='saham')return '.invest '+aksi+' '+sel.kode+' '+n;
-  if(sel.jenis==='crypto')return '.crypto '+aksi+' '+sel.kode+' '+n;
-  return '.properti '+aksi+' '+sel.kode}
- function upd(){cmd.textContent=command('beli');
-  var est=document.getElementById('hpest'),n=Math.max(100,+document.getElementById('hpnominal').value||10000);
-  var jam=S.updated?new Date(S.updated).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'?';
-  est.textContent=sel&&sel.harga?('≈ '+(n/sel.harga).toLocaleString('id-ID',{maximumFractionDigits:2})+' unit @ '+fmt(sel.harga)+' · snapshot '+jam+' WIB · cek lagi di WA sebelum kirim'):'Snapshot '+jam+' WIB';
-  document.getElementById('hpbeli').textContent='Salin Beli '+(sel?sel.kode:'');
-  document.getElementById('hpjual').textContent='Salin Jual '+(sel?sel.kode:'')}
+ function upd(){var est=document.getElementById('hpest'),n=Math.max(100,+document.getElementById('hpnominal').value||10000);
+  est.textContent=sel&&sel.harga?('≈ '+(n/sel.harga).toLocaleString('id-ID',{maximumFractionDigits:2})+' unit @ '+fmt(sel.harga)+' · pegangan '+punya(sel).toLocaleString('id-ID',{maximumFractionDigits:4})):'';
+  document.getElementById('hpbeli').textContent='Beli '+(sel?sel.kode:'');
+  document.getElementById('hpjual').textContent='Jual '+(sel?sel.kode:'');
+  saldoUpd()}
  function render(){list.innerHTML='';
   document.getElementById('hpamtrow').style.display=tab==='lain'?'none':'flex';document.getElementById('hpbtnrow').style.display=tab==='lain'?'none':'flex';
   if(tab==='lain'){list.innerHTML=
    '<div class="row"><span>Premium (diskon fee & pajak)</span><span class="p">.premium</span></div>'+
-   '<div class="row"><span>Sponsor papan kota</span><span class="p">.sponsor</span></div>'+
+   '<div class="row"><span>Sponsor papan/gedung kota</span><span class="p">.sponsor gedung</span></div>'+
    '<div class="row"><span>Harga properti</span><span class="p">.properti</span></div>'+
    '<div class="row"><span>Kerja</span><span class="p">.kerja</span></div>'+
    '<div class="row"><span>Donasi sukarela</span><span class="p">.donasi</span></div>';sel=null;upd();return}
@@ -531,19 +536,40 @@ window.__cekAksesGame = function () {
   arr.forEach(function(a){var ch=(a.prev&&Math.abs(a.harga/a.prev-1)<2)?((a.harga-a.prev)/a.prev*100):0;
    var d=document.createElement('div');d.className='row';d.style.cursor='pointer';
    if(sel.kode===a.kode)d.style.background='#1a1a1a';
-   d.innerHTML='<span><b>'+esc(a.kode)+'</b><br><small>'+esc(a.nama||'')+'</small></span><span class="p">'+fmt(a.harga)+'<br><span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>';
-   d.onclick=function(){sel=a;render()};list.appendChild(d)});
+   d.innerHTML='<span><b>'+esc(a.kode)+'</b><br><small>'+esc(a.nama||'')+' · punya '+punya(a).toLocaleString('id-ID',{maximumFractionDigits:4})+'</small></span><span class="p">'+fmt(a.harga)+'<br><span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>';
+   d.onclick=function(){sel=a;konf=null;cmd.style.display='none';render()};list.appendChild(d)});
   upd()}
- document.getElementById('hpnominal').oninput=upd;
- function copyCmd(aksi){var t=command(aksi);cmd.textContent=t;
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Kesalin: '+t)}).catch(function(){toast('Salin manual: '+t)});
-  else toast('Salin manual: '+t)}
- document.getElementById('hpbeli').onclick=function(){copyCmd('beli')};
- document.getElementById('hpjual').onclick=function(){copyCmd('jual')};
+ document.getElementById('hpnominal').oninput=function(){konf=null;cmd.style.display='none';upd()};
+ function eksekusi(aksi){
+  if(sibuk||!sel)return;
+  if(!token()){toast('Login .web dulu di WA');return}
+  if(Date.now()-terakhir<3000){toast('Tunggu bentar, jangan spam');return}
+  var n=Math.max(100,+document.getElementById('hpnominal').value||10000);
+  var payload;
+  if(sel.jenis==='properti')payload={aksi:aksi==='beli'?'properti_beli':'properti_jual',kode:sel.kode,qty:1};
+  else if(aksi==='beli')payload={aksi:sel.jenis==='saham'?'saham_beli':'kripto_beli',kode:sel.kode,nominal:n};
+  else{var lembar=sel.harga?n/sel.harga:0;var p=punya(sel);
+   payload={aksi:sel.jenis==='saham'?'saham_jual':'kripto_jual',kode:sel.kode,lembar:Math.min(lembar,p),semua:p>0&&lembar>=p}}
+  var label=(aksi==='beli'?'Beli ':'Jual ')+sel.kode+(sel.jenis==='properti'?' 1 unit':' senilai '+fmt(n))+' @ '+fmt(sel.harga)+'? Saldo '+(me?fmt(me.saldo):'?');
+  if(!konf||konf!==label){konf=label;cmd.style.display='block';cmd.textContent='Konfirmasi: '+label+' — tap tombol yang sama sekali lagi buat eksekusi.';return}
+  konf=null;cmd.style.display='none';sibuk=true;terakhir=Date.now();
+  payload.clientId='hp-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  toast('Mengirim ke bot…');
+  api('/api/aksi',{method:'POST',body:JSON.stringify(payload)}).then(function(j){
+   if(!j||!j.ok)throw new Error((j&&j.pesan)||'Gagal kirim');
+   var tries=0;
+   (function poll(){api('/api/aksi/'+j.aksiId).then(function(r){
+     if(r&&r.status&&r.status!=='pending'){sibuk=false;toast(r.pesan||r.status);refreshMe();return}
+     if(++tries>30){sibuk=false;toast('Bot belum jawab, cek portofolio di WA');refreshMe();return}
+     setTimeout(poll,1000)}).catch(function(){if(++tries>30){sibuk=false;toast('Jembatan putus')}else setTimeout(poll,1500)})})();
+  }).catch(function(e){sibuk=false;toast(e.message||'Gagal')});
+ }
+ document.getElementById('hpbeli').onclick=function(){eksekusi('beli')};
+ document.getElementById('hpjual').onclick=function(){eksekusi('jual')};
  document.querySelectorAll('#phone .tabs button').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('#phone .tabs button').forEach(function(x){x.classList.remove('on')});
-  b.classList.add('on');tab=b.dataset.t;sel=null;render()}});
- render();
+  b.classList.add('on');tab=b.dataset.t;sel=null;konf=null;cmd.style.display='none';render()}});
+ render();refreshMe();
 })();
 </script>
 </body>
