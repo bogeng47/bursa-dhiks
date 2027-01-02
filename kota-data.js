@@ -1,5 +1,5 @@
 var KOTA = {
-	"updated": 1798863513454,
+	"updated": 1798869761588,
 	"apiBase": "",
 	"toko": [
 		{
@@ -243,16 +243,16 @@ var KOTA = {
 		}
 	],
 	"harga": {
-		"TANAH": 17828732,
-		"KONTRAKAN": 3576568,
-		"KOS": 1787789,
-		"RUKO": 11936716,
-		"APARTEMEN": 29786529,
-		"KOSPREM": 77178827,
-		"RUKOPREM": 136830521,
-		"APARTPREM": 375476550,
-		"KANTOR": 1211430667,
-		"RUMAH": 119538408
+		"TANAH": 17515592,
+		"KONTRAKAN": 3498770,
+		"KOS": 1750914,
+		"RUKO": 11676339,
+		"APARTEMEN": 29219176,
+		"KOSPREM": 75886911,
+		"RUKOPREM": 133969737,
+		"APARTPREM": 366403289,
+		"KANTOR": 1188888736,
+		"RUMAH": 117084201
 	},
 	"penghuni": {
 		"TANAH": 0,
@@ -280,7 +280,7 @@ var KOTA = {
 				"KOSPREM": 1,
 				"TANAH": 7
 			},
-			"totalNilai": 7525931076
+			"totalNilai": 7355256694
 		},
 		{
 			"jid": "wae0c4cf08c54",
@@ -296,7 +296,7 @@ var KOTA = {
 				"APARTPREM": 1,
 				"TANAH": 3
 			},
-			"totalNilai": 1807019423
+			"totalNilai": 1771068201
 		},
 		{
 			"jid": "wdf804cfc56a2",
@@ -306,7 +306,7 @@ var KOTA = {
 				"KOS": 1,
 				"TANAH": 1
 			},
-			"totalNilai": 19616521
+			"totalNilai": 19266506
 		},
 		{
 			"jid": "w542f7bbb551e",
@@ -315,7 +315,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 17828732
+			"totalNilai": 17515592
 		},
 		{
 			"jid": "wc022eddd6004",
@@ -324,7 +324,7 @@ var KOTA = {
 			"items": {
 				"TANAH": 1
 			},
-			"totalNilai": 17828732
+			"totalNilai": 17515592
 		}
 	],
 	"listings": [
@@ -337,9 +337,5 @@ var KOTA = {
 	],
 	"proyek": [],
 	"proyekPabrik": [],
-	"proyekKota": {
-		"nama": "Perbaikan Jalan Utama Kota",
-		"persen": 0,
-		"deadline": 1798554002512
-	}
+	"proyekKota": null
 };
